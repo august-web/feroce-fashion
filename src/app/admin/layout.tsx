@@ -10,6 +10,7 @@ import {
   ShoppingBag,
   Users,
   Mail,
+  Tag,
   Settings,
   ArrowLeft,
   LogOut,
@@ -24,7 +25,8 @@ const NAV_ITEMS = [
   { label: 'Products & Inventory', href: '/admin/products', icon: Package },
   { label: 'Orders & Pre-Orders', href: '/admin/orders', icon: ShoppingBag },
   { label: 'Customers', href: '/admin/customers', icon: Users },
-  { label: 'Emails & Broadcasts', href: '/admin/emails', icon: Mail },
+  { label: 'Discounts', href: '/admin/discounts', icon: Tag },
+  { label: 'Emails & Broadcasts', href: '/admin/emails', icon: Mail, tab: false },
   { label: 'Key Access & Settings', href: '/admin/settings', icon: Settings, tab: false },
 ]
 
