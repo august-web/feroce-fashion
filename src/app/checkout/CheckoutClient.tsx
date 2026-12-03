@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCartStore } from '@/store/cart'
@@ -33,8 +33,8 @@ const US_STATES = [
 
 const DEMO_ITEMS: CartItem[] = [
   {
-    productId: 'demo-1',
-    name: 'Naji Gold Fur Bag (XL)',
+    productId: '00000001-0000-0000-0000-000000000003',
+    name: 'Naji - Gold Fur  (XL)',
     slug: 'naji-gold-fur-xl',
     price: 443.0,
     image: '/images/products/Naji Collection/Gold Fur Bag/Naji Collection -- Golden Fur.jpg',
@@ -43,8 +43,8 @@ const DEMO_ITEMS: CartItem[] = [
     preorder: false,
   },
   {
-    productId: 'demo-2',
-    name: 'FÉROCE Satchel Bag',
+    productId: 'c16dbae9-9c2c-4cc1-884c-08c793fd392b',
+    name: 'Feroce Satchel Bag',
     slug: 'feroce-satchel-bag',
     price: 300.0,
     image: '/images/products/Satchel/Mens -- Satchel bag.jpg',
@@ -59,7 +59,7 @@ export function CheckoutClient() {
   const searchParams = useSearchParams()
   const isDemo = searchParams.get('demo') === '1'
 
-  const { items: storeItems, clearCart } = useCartStore()
+  const { items: storeItems, clearCart, promoCode: storedPromoCode, setPromoCode: setStoredPromoCode } = useCartStore()
   const items = storeItems.length > 0 ? storeItems : (isDemo ? DEMO_ITEMS : [])
 
   // Form states
@@ -78,8 +78,11 @@ export function CheckoutClient() {
   const [shippingMethod, setShippingMethod] = useState<'standard' | 'white_glove'>('standard')
 
   // Promo Code
-  const [promoCode, setPromoCode] = useState('')
-  const [promoApplied, setPromoApplied] = useState(false)
+  const [promoCode, setPromoCode] = useState(storedPromoCode || '')
+  const [appliedPromoCode, setAppliedPromoCode] = useState<string | null>(storedPromoCode)
+  const [promoMessage, setPromoMessage] = useState<string | null>(null)
+  const [promoError, setPromoError] = useState<string | null>(null)
+  const [applyingPromo, setApplyingPromo] = useState(false)
   const [discountCents, setDiscountCents] = useState(0)
 
   // Pre-order checkout options
@@ -107,12 +110,13 @@ export function CheckoutClient() {
   const fullSubtotal = inStockSubtotal + preorderSubtotal
 
   // Shipping cost
-  const baseShippingCost = fullSubtotal >= 200 ? 0 : 15
+  const discountedSubtotal = Math.max(0, fullSubtotal - discountCents / 100)
+  const baseShippingCost = discountedSubtotal >= 200 ? 0 : 15
   const shippingCost = shippingMethod === 'white_glove' ? 25 : baseShippingCost
 
   // Tax and Grand Total
-  const estimatedTax = Math.round(fullSubtotal * 0.0825 * 100) / 100
-  const fullOrderTotal = Math.max(0, fullSubtotal + shippingCost + estimatedTax - discountCents / 100)
+  const estimatedTax = Math.round(discountedSubtotal * 0.0825 * 100) / 100
+  const fullOrderTotal = Math.max(0, discountedSubtotal + shippingCost + estimatedTax)
 
   // Amount due today vs due upon dispatch
   let dueToday = fullOrderTotal
@@ -124,20 +128,67 @@ export function CheckoutClient() {
       dueUponDispatch = fullOrderTotal
     } else {
       // Mixed: Charge only in-stock today; defer pre-order until atelier completion
-      const inStockTax = Math.round(inStockSubtotal * 0.0825 * 100) / 100
-      dueToday = inStockSubtotal + shippingCost + inStockTax - discountCents / 100
+      const discountedInStock = Math.max(0, inStockSubtotal - discountCents / 100)
+      const inStockTax = Math.round(discountedInStock * 0.0825 * 100) / 100
+      dueToday = discountedInStock + shippingCost + inStockTax
       dueUponDispatch = Math.max(0, fullOrderTotal - dueToday)
     }
   }
 
-  const handleApplyPromo = () => {
-    if (promoCode.trim().toUpperCase() === 'FEROCE10' || promoCode.trim().toUpperCase() === 'ATELIER') {
-      setPromoApplied(true)
-      setDiscountCents(Math.round(fullSubtotal * 0.1 * 100))
-    } else if (promoCode.trim()) {
-      setPromoApplied(true)
-      setDiscountCents(2500) // $25 courtesy credit
+  const validatePromo = async (codeToValidate: string) => {
+    const trimmed = codeToValidate.trim().toUpperCase()
+    if (!trimmed || !items.length) return
+    setApplyingPromo(true)
+    setPromoError(null)
+    try {
+      const res = await fetch('/api/promo/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: trimmed,
+          items: items.map((i) => ({ productId: i.productId, quantity: i.quantity })),
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.valid) {
+        setAppliedPromoCode(null)
+        setPromoMessage(null)
+        setDiscountCents(0)
+        setPromoError(data.error || 'Invalid promo code.')
+        setStoredPromoCode(null)
+      } else {
+        setAppliedPromoCode(data.code)
+        setPromoCode(data.code)
+        setPromoMessage(data.message || `${data.code} applied`)
+        setPromoError(null)
+        setDiscountCents(Number(data.discountCents) || 0)
+        setStoredPromoCode(data.code)
+      }
+    } catch {
+      setPromoError('Could not verify promo code. Please try again.')
+    } finally {
+      setApplyingPromo(false)
     }
+  }
+
+  useEffect(() => {
+    if (storedPromoCode && items.length > 0) {
+      validatePromo(storedPromoCode)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items.length, fullSubtotal])
+
+  const handleApplyPromo = () => {
+    validatePromo(promoCode)
+  }
+
+  const handleRemovePromo = () => {
+    setPromoCode('')
+    setAppliedPromoCode(null)
+    setPromoMessage(null)
+    setPromoError(null)
+    setDiscountCents(0)
+    setStoredPromoCode(null)
   }
 
   const handleConfirmOrder = async (e: React.FormEvent) => {
@@ -210,6 +261,7 @@ export function CheckoutClient() {
             })),
             preorderPaymentChoice: paymentChoice,
             shippingMethod,
+            promoCode: appliedPromoCode || undefined,
           }),
         })
 
@@ -835,21 +887,42 @@ export function CheckoutClient() {
                           type="text"
                           value={promoCode}
                           onChange={(e) => setPromoCode(e.target.value)}
-                          placeholder="Promo or gift code"
-                          className="w-full rounded-full bg-white border border-gray-200/90 pl-4 pr-20 py-2.5 text-xs font-sans text-navy placeholder:text-navy/35 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy shadow-xs min-h-[42px]"
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault()
+                              handleApplyPromo()
+                            }
+                          }}
+                          placeholder="Promo code (e.g. HANDMADE)"
+                          className="w-full rounded-full bg-white border border-gray-200/90 pl-4 pr-20 py-2.5 text-xs font-sans text-navy placeholder:text-navy/35 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy shadow-xs min-h-[42px] uppercase"
                         />
                         <button
                           type="button"
                           onClick={handleApplyPromo}
-                          className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#4A4D52] hover:bg-navy text-white rounded-full px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs"
+                          disabled={applyingPromo}
+                          className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#4A4D52] hover:bg-navy text-white rounded-full px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs disabled:opacity-50"
                         >
-                          Apply
+                          {applyingPromo ? '...' : 'Apply'}
                         </button>
                       </div>
-                      {promoApplied && (
-                        <p className="mt-1.5 text-[11px] text-emerald-700 font-medium font-sans flex items-center gap-1 pl-2">
-                          <Check size={12} strokeWidth={2.5} />
-                          Promo applied successfully
+                      {promoMessage && (
+                        <div className="mt-1.5 flex items-center justify-between text-[11px] text-emerald-700 font-medium font-sans pl-2 pr-1">
+                          <span className="flex items-center gap-1">
+                            <Check size={12} strokeWidth={2.5} />
+                            {promoMessage}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={handleRemovePromo}
+                            className="text-navy/50 hover:text-navy text-[10px] font-semibold uppercase cursor-pointer"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      )}
+                      {promoError && (
+                        <p className="mt-1.5 text-[11px] text-rose-600 font-medium font-sans pl-2">
+                          {promoError}
                         </p>
                       )}
                     </div>
@@ -881,7 +954,7 @@ export function CheckoutClient() {
 
                       {discountCents > 0 && (
                         <div className="flex justify-between items-center text-emerald-800">
-                          <span>Promotional Courtesy</span>
+                          <span>Promo ({appliedPromoCode})</span>
                           <span className="font-semibold">-{formatPrice(discountCents / 100)}</span>
                         </div>
                       )}
