@@ -5,6 +5,7 @@ import { AnnouncementBar } from '@/components/AnnouncementBar'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { MiniCartDrawer } from '@/components/MiniCartDrawer'
+import { WelcomeAuthModal } from '@/components/WelcomeAuthModal'
 
 export function StoreShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -21,6 +22,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
       <main className="min-h-screen">{children}</main>
       <Footer />
       <MiniCartDrawer />
+      <WelcomeAuthModal />
     </>
   )
 }
