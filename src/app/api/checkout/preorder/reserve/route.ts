@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { createClient as createServerSupabase } from '@/lib/supabase/server'
 
 interface ReserveRequestItem {
   productId: string
@@ -92,11 +93,20 @@ export async function POST(request: NextRequest) {
     // The balance is due upon dispatch when the Dallas atelier finishes crafting.
     const chargedToday = 0
 
+    let currentUserId: string | null = null
+    try {
+      const authClient = await createServerSupabase()
+      const { data: { user } } = await authClient.auth.getUser()
+      currentUserId = user?.id ?? null
+    } catch {
+      // Guest reservation continues with user_id: null
+    }
+
     // Insert order record into Supabase orders
     const { data: order, error: orderError } = await supabase
       .from('orders')
       .insert({
-        user_id: null,
+        user_id: currentUserId,
         payment_method: 'card',
         payment_provider: 'stripe',
         total: chargedToday,
