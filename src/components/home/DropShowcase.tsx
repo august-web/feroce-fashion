@@ -15,7 +15,7 @@ export function DropShowcase() {
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
                 <div className="relative aspect-[3/4] rounded-[24px] sm:rounded-[32px] overflow-hidden bg-white shadow-sm group">
                   <img
-                    src="/images/products/Denim De Ville Collection/Cream & Gold/Preview 2.jpg"
+                    src="/images/products/Denim De Ville Collection/Cream %26 Gold/Preview 2.jpg"
                     alt="Denim De Ville Cream and Gold styling"
                     className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
@@ -28,7 +28,7 @@ export function DropShowcase() {
 
                 <div className="relative aspect-[3/4] rounded-[24px] sm:rounded-[32px] overflow-hidden bg-white shadow-sm mt-6 sm:mt-10 group">
                   <img
-                    src="/images/products/Denim De Ville Collection/Blue & Gold/Preserve_the_EXACT_F_ROCE_hand_5.jpg"
+                    src="/images/products/Denim De Ville Collection/Blue %26 Gold/Preserve_the_EXACT_F_ROCE_hand_5.jpg"
                     alt="Denim De Ville Blue and Gold on figure"
                     className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
