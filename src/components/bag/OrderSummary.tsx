@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { formatPrice } from '@/lib/types'
 import { useCartStore } from '@/store/cart'
+import { createClient } from '@/lib/supabase/client'
 import { ArrowRight, ShieldCheck, Check, Sparkles, Lock, X } from 'lucide-react'
 
 import type { CartItem } from '@/lib/types'
@@ -17,6 +18,20 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
   const [discountCents, setDiscountCents] = useState(0)
   const [applyingPromo, setApplyingPromo] = useState(false)
   const [checkingOut, setCheckingOut] = useState(false)
+  const [isSignedIn, setIsSignedIn] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    const supabase = createClient()
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      setIsSignedIn(Boolean(user))
+    })
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsSignedIn(Boolean(session?.user))
+    })
+    return () => subscription.unsubscribe()
+  }, [])
 
   const hasPreorders = items.some((i) => i.preorder)
   const allPreorders = items.length > 0 && items.every((i) => i.preorder)
@@ -57,6 +72,7 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
         setPromoMessage(null)
         setPromoError(data.error || 'Invalid promo code.')
         setStoredPromoCode(null)
+        if (data.requiresAuth) setIsSignedIn(false)
       } else {
         setDiscountCents(Number(data.discountCents) || 0)
         setPromoMessage(data.message || `${data.code} applied`)
@@ -72,14 +88,14 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
   }
 
   useEffect(() => {
-    if (storedPromoCode && items.length > 0) {
+    if (isSignedIn && storedPromoCode && items.length > 0) {
       validatePromo(storedPromoCode)
-    } else if (!storedPromoCode) {
+    } else if (isSignedIn === false || !storedPromoCode) {
       setDiscountCents(0)
       setPromoMessage(null)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items.length, subtotalDollars])
+  }, [isSignedIn, items.length, subtotalDollars])
 
   const handleApplyPromo = () => {
     validatePromo(promoInput)
@@ -221,51 +237,79 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
         </div>
       </div>
 
-      {/* Promo Code Input */}
+      {/* Promo Code Input (Registered Members Only) */}
       <div>
-        <div className="relative flex items-center">
-          <input
-            type="text"
-            value={promoInput}
-            onChange={(e) => setPromoInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault()
-                handleApplyPromo()
-              }
-            }}
-            placeholder="Enter promo code (e.g. HANDMADE)"
-            className="w-full rounded-full bg-white border border-gray-200/90 pl-5 pr-24 py-3.5 text-xs font-sans text-navy placeholder:text-navy/35 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy shadow-xs transition-all duration-200 min-h-[46px] uppercase"
-          />
-          <button
-            type="button"
-            onClick={handleApplyPromo}
-            disabled={applyingPromo}
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#4A4D52] hover:bg-navy text-white rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs disabled:opacity-50"
-          >
-            {applyingPromo ? '...' : 'Apply'}
-          </button>
-        </div>
-        {promoMessage && (
-          <div className="mt-2 flex items-center justify-between text-[11px] text-emerald-700 font-medium font-sans pl-2 pr-1">
-            <span className="flex items-center gap-1">
-              <Check size={12} strokeWidth={2.5} />
-              {promoMessage}
-            </span>
-            <button
-              type="button"
-              onClick={handleRemovePromo}
-              className="text-navy/45 hover:text-navy inline-flex items-center gap-0.5 cursor-pointer"
-              aria-label="Remove promo code"
-            >
-              <X size={12} />
-            </button>
+        {isSignedIn === false ? (
+          <div className="rounded-[24px] bg-white border border-gray-200/90 p-4 space-y-2.5 shadow-2xs">
+            <div className="flex items-center gap-2 text-xs font-bold text-navy uppercase tracking-wider">
+              <Lock size={13} className="text-gold" />
+              <span>Member-Only Promo Offers</span>
+            </div>
+            <p className="text-[11px] text-navy/65 leading-relaxed">
+              Sign in or create an account to unlock promo codes on eligible bags.
+            </p>
+            <div className="flex items-center gap-2 pt-0.5">
+              <Link
+                href="/login?next=/bag"
+                className="flex-1 text-center rounded-full bg-navy hover:bg-gold hover:text-navy text-white text-[10px] font-semibold uppercase tracking-wider py-2 px-3 transition-colors"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/register?next=/bag"
+                className="flex-1 text-center rounded-full bg-[#F6F6F8] hover:bg-gray-200 border border-gray-200/80 text-navy text-[10px] font-semibold uppercase tracking-wider py-2 px-3 transition-colors"
+              >
+                Create Account
+              </Link>
+            </div>
           </div>
-        )}
-        {promoError && (
-          <p className="mt-2 text-[11px] text-rose-600 font-medium font-sans pl-2">
-            {promoError}
-          </p>
+        ) : (
+          <>
+            <div className="relative flex items-center">
+              <input
+                type="text"
+                value={promoInput}
+                onChange={(e) => setPromoInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault()
+                    handleApplyPromo()
+                  }
+                }}
+                placeholder="Enter promo code (e.g. HANDMADE)"
+                className="w-full rounded-full bg-white border border-gray-200/90 pl-5 pr-24 py-3.5 text-xs font-sans text-navy placeholder:text-navy/35 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy shadow-xs transition-all duration-200 min-h-[46px] uppercase"
+              />
+              <button
+                type="button"
+                onClick={handleApplyPromo}
+                disabled={applyingPromo || isSignedIn === null}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#4A4D52] hover:bg-navy text-white rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs disabled:opacity-50"
+              >
+                {applyingPromo ? '...' : 'Apply'}
+              </button>
+            </div>
+            {promoMessage && (
+              <div className="mt-2 flex items-center justify-between text-[11px] text-emerald-700 font-medium font-sans pl-2 pr-1">
+                <span className="flex items-center gap-1">
+                  <Check size={12} strokeWidth={2.5} />
+                  {promoMessage}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleRemovePromo}
+                  className="text-navy/45 hover:text-navy inline-flex items-center gap-0.5 cursor-pointer"
+                  aria-label="Remove promo code"
+                >
+                  <X size={12} />
+                </button>
+              </div>
+            )}
+            {promoError && (
+              <p className="mt-2 text-[11px] text-rose-600 font-medium font-sans pl-2">
+                {promoError}
+              </p>
+            )}
+          </>
         )}
       </div>
 
