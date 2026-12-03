@@ -25,10 +25,18 @@ async function triggerEmail(type: string, to: string, params: Record<string, unk
   }
 }
 
+function safeNextPath(raw: FormDataEntryValue | null): string | null {
+  if (typeof raw !== 'string') return null
+  const trimmed = raw.trim()
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return null
+  return trimmed
+}
+
 export async function registerAction(formData: FormData) {
   const name = formData.get("name") as string
   const email = formData.get("email") as string
   const password = formData.get("password") as string
+  const nextPath = safeNextPath(formData.get("next"))
 
   if (!name || !email || !password) {
     return { error: "All fields are required." }
@@ -51,10 +59,11 @@ export async function registerAction(formData: FormData) {
   }
 
   if (data.user) {
-    // Create profile row
-    const { error: profileError } = await supabase
+    // Create profile row (update full_name if auth trigger inserted first)
+    const adminClient = createAdminClient()
+    const { error: profileError } = await adminClient
       .from("profiles")
-      .insert({ id: data.user.id, email: data.user.email!, role: "customer" } as never)
+      .upsert({ id: data.user.id, email: data.user.email!, full_name: name.trim(), role: "customer" } as never)
     if (profileError) console.error("Profile creation error:", profileError)
 
     // Generate verification link via Supabase admin API. This requires the
@@ -86,11 +95,11 @@ export async function registerAction(formData: FormData) {
     // password sign-in. If confirmation is still pending, let them browse
     // the shop — the branded verification email is already on its way.
     if (data.session) {
-      redirect("/account")
+      redirect(nextPath || "/account")
     }
     const { data: signIn } = await supabase.auth.signInWithPassword({ email, password })
     if (signIn.session) {
-      redirect("/account")
+      redirect(nextPath || "/account")
     }
     redirect("/shop")
   }
@@ -121,6 +130,7 @@ export async function resendVerificationEmail(email: string) {
 export async function loginAction(formData: FormData) {
   const email = formData.get("email") as string
   const password = formData.get("password") as string
+  const nextPath = safeNextPath(formData.get("next"))
 
   if (!email || !password) {
     return { error: "Email and password are required." }
@@ -142,11 +152,11 @@ export async function loginAction(formData: FormData) {
       .single()
 
     if (profile && (profile as { role: string }).role === "admin") {
-      redirect("/admin")
+      redirect(nextPath && nextPath !== "/account" ? nextPath : "/admin")
     }
   }
 
-  redirect("/account")
+  redirect(nextPath || "/account")
 }
 
 export async function logoutAction() {
