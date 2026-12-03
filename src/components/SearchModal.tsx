@@ -275,7 +275,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                   const imageSrc =
                     p.image_urls && p.image_urls.length > 0
                       ? p.image_urls[0]
-                      : '/images/products/Denim De Ville Collection/Blue & Gold/Denim De Ville Collection --Blue & Gold.jpg'
+                      : '/images/products/Denim De Ville Collection/Blue %26 Gold/Denim De Ville Collection --Blue %26 Gold.jpg'
 
                   return (
                     <Link
