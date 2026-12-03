@@ -2,13 +2,21 @@
 
 import Link from 'next/link'
 import { Eye, EyeOff, ArrowRight } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { loginAction } from '@/lib/auth-actions'
 
 export function LoginForm() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+  const [nextPath, setNextPath] = useState('')
+
+  useEffect(() => {
+    const next = new URLSearchParams(window.location.search).get('next') || ''
+    if (next.startsWith('/') && !next.startsWith('//')) {
+      setNextPath(next)
+    }
+  }, [])
 
   const handleSubmit = async (formData: FormData) => {
     setLoading(true)
@@ -22,6 +30,7 @@ export function LoginForm() {
 
   return (
     <form action={handleSubmit} className="space-y-5" noValidate>
+      {nextPath && <input type="hidden" name="next" value={nextPath} />}
       {/* Heading */}
       <div className="text-center mb-6">
         <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-white border border-gray-200/80 text-[10px] font-semibold tracking-wider uppercase text-navy/70 mb-3 shadow-2xs">
@@ -135,7 +144,7 @@ export function LoginForm() {
         <p className="text-xs text-navy/60 font-sans">
           Not yet a member of The Circle?{' '}
           <Link
-            href="/register"
+            href={nextPath ? `/register?next=${encodeURIComponent(nextPath)}` : '/register'}
             className="font-semibold text-navy hover:text-gold transition-colors underline underline-offset-4"
           >
             Create an Account
