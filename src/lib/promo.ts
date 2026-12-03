@@ -13,6 +13,7 @@ export interface PromoCodeRow {
   starts_at: string
   expires_at: string | null
   active: boolean
+  members_only?: boolean
   description: string
   created_at: string
 }
@@ -49,17 +50,18 @@ export type PromoEvaluation =
   | {
       valid: false
       error: string
+      requiresAuth?: boolean
     }
 
 /**
  * Evaluates a promo code against authoritative DB-verified cart lines.
- * Applies discounts only to eligible products and respects expiry and
- * per-product / total redemption limits.
+ * Applies discounts only to eligible products and respects expiry,
+ * signed-up member restriction, and per-product / total redemption limits.
  */
 export async function evaluatePromoCode(
   rawCode: string,
   lines: PromoCartLine[],
-  options: { isSplitPreorder?: boolean } = {},
+  options: { isSplitPreorder?: boolean; userId?: string | null } = {},
 ): Promise<PromoEvaluation> {
   const code = rawCode.trim().toUpperCase()
   if (!code) {
@@ -83,6 +85,14 @@ export async function evaluatePromoCode(
   }
 
   const row = promo as PromoCodeRow
+
+  if (row.members_only !== false && !options.userId) {
+    return {
+      valid: false,
+      requiresAuth: true,
+      error: 'Please sign in or create an account to use promo offers.',
+    }
+  }
   const now = new Date()
 
   if (row.starts_at && new Date(row.starts_at) > now) {
