@@ -11,7 +11,7 @@ export function MemberBanner() {
           {/* Subtle Atelier Photography Backdrop */}
           <div className="absolute inset-0 pointer-events-none">
             <img
-              src="/images/products/Denim De Ville Collection/Cream & Gold/Preview 3.jpg"
+              src="/images/products/Denim De Ville Collection/Cream %26 Gold/Preview 3.jpg"
               alt="Féroce Inner Circle"
               className="h-full w-full object-cover object-center filter brightness-[0.28]"
             />
