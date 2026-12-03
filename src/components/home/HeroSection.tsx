@@ -7,8 +7,8 @@ import { useCartStore } from '@/store/cart'
 
 const FEATURED_HERO_PRODUCTS = [
   {
-    id: 'hero-card-1',
-    name: 'Naji - Gold Fur (XL)',
+    id: '00000001-0000-0000-0000-000000000003',
+    name: 'Naji - Gold Fur  (XL)',
     price: 443,
     slug: 'naji-gold-fur-xl',
     image: '/images/products/naji-gold-fur-hero.jpg',
@@ -16,8 +16,8 @@ const FEATURED_HERO_PRODUCTS = [
     preorder: false,
   },
   {
-    id: 'hero-card-2',
-    name: 'Feroce Luxury Satchel',
+    id: 'c16dbae9-9c2c-4cc1-884c-08c793fd392b',
+    name: 'Feroce Satchel Bag',
     price: 300,
     slug: 'feroce-satchel-bag',
     image: '/images/products/mens-satchel-hero.jpg',
@@ -25,8 +25,8 @@ const FEATURED_HERO_PRODUCTS = [
     preorder: true,
   },
   {
-    id: 'hero-card-3',
-    name: 'Feroce Luxury Fanny Pack',
+    id: '33718fac-9a18-44e6-a73b-32f49e24df78',
+    name: 'Feroce Fanny Pack (Black)',
     price: 250,
     slug: 'feroce-fanny-pack-black',
     image: '/images/products/Fanny Pack/Mens -- Fanny Pack 2.jpg',
