@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { ChangePasswordForm } from './ChangePasswordForm'
 
 export const metadata: Metadata = {
-  title: 'Settings & Security — FÉROCE Admin',
-  description: 'Manage Dallas atelier administrative credentials.',
+  title: 'Settings & Security — FÉROCE Fashion Admin',
+  description: 'Manage FÉROCE Fashion administrative credentials.',
 }
 
 export default function AdminSettingsPage() {
@@ -15,16 +15,16 @@ export default function AdminSettingsPage() {
           {/* Pill Badge */}
           <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-[#F6F6F8] border border-gray-200/80 text-[11px] font-semibold tracking-wider uppercase text-navy/70 mb-4 sm:mb-5 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gold inline-block" />
-            Director Security · Dallas, TX
+            Admin Security · Dallas, TX
           </div>
 
           {/* Large display heading */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-bold text-navy tracking-[-0.035em] leading-[1.05]">
-            Atelier Security & Key Access
+            Féroce Fashion Security & Key Access
           </h1>
 
           <p className="mt-4 text-sm sm:text-base text-navy/60 max-w-2xl leading-relaxed font-normal">
-            Maintain Dallas headquarters authentication security and master account credentials.
+            Maintain Féroce Fashion headquarters authentication security and admin account credentials.
           </p>
         </div>
 
