@@ -34,12 +34,12 @@ const nextConfig: NextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              // Next.js injects inline scripts; Stripe.js needs inline script access
-              "script-src 'self' 'unsafe-inline' " + devScriptSrc + "https://js.stripe.com",
-              "style-src 'self' 'unsafe-inline'",
+              // Next.js injects inline scripts; Stripe.js and GA4 need script access
+              "script-src 'self' 'unsafe-inline' " + devScriptSrc + "https://js.stripe.com https://www.googletagmanager.com",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "img-src 'self' data: blob: https:",
-              "font-src 'self' data:",
-              "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com",
+              "font-src 'self' data: https://fonts.gstatic.com",
+              "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://www.google-analytics.com https://region1.google-analytics.com",
               "frame-src https://js.stripe.com https://hooks.stripe.com",
               "form-action 'self' https://checkout.stripe.com",
               "frame-ancestors 'none'",
