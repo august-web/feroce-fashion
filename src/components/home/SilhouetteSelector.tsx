@@ -16,7 +16,7 @@ const SILHOUETTES: SilhouetteItem[] = [
     name: 'Denim De Ville',
     subtitle: 'Quilted Indigo & Cream Mini Flap Bags',
     href: '/shop/womens',
-    image: '/images/products/Denim De Ville Collection/Cream & Gold/Preview 1.jpg',
+    image: '/images/products/Denim De Ville Collection/Cream %26 Gold/Preview 1.jpg',
     badge: 'In Stock',
   },
   {
