@@ -187,7 +187,8 @@ export function AccountClient({
   }
 
   // Pre-order calculations
-  const preOrderOrders = orders.filter((o) => {
+  const isPreorderOrder = (o: OrderData) => {
+    const hasFlag = Boolean((o.shipping_address as Record<string, unknown> | null)?.preorder_reservation)
     const hasNote = Boolean(
       o.notes?.toLowerCase().includes('pre-order') || o.notes?.toLowerCase().includes('preorder')
     )
@@ -197,8 +198,10 @@ export function AccountClient({
         (it.product_name && it.product_name.toLowerCase().includes('pre-order'))
       )
     )
-    return hasNote || hasItemPreorder
-  })
+    return hasFlag || hasNote || hasItemPreorder
+  }
+
+  const preOrderOrders = orders.filter(isPreorderOrder)
 
   const paidOrders = orders.filter((o) => o.status === 'paid')
   const shippedOrders = orders.filter((o) => o.status === 'shipped')
@@ -212,7 +215,10 @@ export function AccountClient({
   })
 
   // Latest shipping address from orders
-  const latestOrderWithAddress = orders.find((o) => o.shipping_address && Object.keys(o.shipping_address).length > 0)
+  const latestOrderWithAddress = orders.find((o) => {
+    const addr = o.shipping_address as Record<string, unknown> | null | undefined
+    return Boolean(addr && (addr.city || addr.address || addr.street))
+  })
   const savedAddress = latestOrderWithAddress?.shipping_address as Record<string, string> | undefined
 
   const initials = initialsOf(currentDisplayName, user.email)
@@ -269,7 +275,7 @@ export function AccountClient({
                   <span className="text-navy/20">•</span>
                   <span className="text-emerald-700 font-medium inline-flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse" />
-                    Dallas Atelier Access Active
+                    FÉROCE Fashion Account Active
                   </span>
                 </div>
               </div>
@@ -311,10 +317,10 @@ export function AccountClient({
                 </div>
               </div>
               <div className="text-2xl sm:text-3xl font-bold text-navy tracking-tight">
-                {orders.length} Pieces
+                {orders.length} {orders.length === 1 ? 'Order' : 'Orders'}
               </div>
               <div className="text-xs text-navy/50 font-sans mt-1">
-                Recorded atelier orders
+                Recorded FÉROCE Fashion orders
               </div>
             </div>
 
@@ -337,7 +343,7 @@ export function AccountClient({
             {/* Lifetime Investment */}
             <div className="rounded-[28px] sm:rounded-[32px] bg-[#F6F6F8] border border-gray-200/80 p-5 sm:p-6 shadow-2xs">
               <div className="flex items-center justify-between text-navy/50 mb-3">
-                <span className="text-[11px] font-semibold uppercase tracking-wider font-sans">Atelier Total</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider font-sans">Total Spend</span>
                 <div className="w-8 h-8 rounded-xl bg-white border border-gray-200/70 flex items-center justify-center text-navy shadow-2xs">
                   <CreditCard size={15} />
                 </div>
@@ -367,10 +373,10 @@ export function AccountClient({
                 </div>
               </div>
               <a
-                href="mailto:ferocefashionff@gmail.com?subject=FÉROCE%20Circle%20Concierge%20Inquiry"
+                href="mailto:ferocefashionff@gmail.com?subject=FÉROCE%20Fashion%20Concierge%20Inquiry"
                 className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-navy/70 hover:text-navy inline-flex items-center gap-1 transition-colors"
               >
-                Inquire With Atelier <ArrowRight size={11} />
+                Contact Concierge <ArrowRight size={11} />
               </a>
             </div>
           </div>
@@ -387,7 +393,7 @@ export function AccountClient({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-navy tracking-[-0.03em]">
-                  Atelier Acquisitions &amp; Dispatches
+                  Orders &amp; Dispatches
                 </h2>
                 <p className="text-xs sm:text-sm text-navy/55 mt-1 font-sans">
                   Real-time status of your Dallas handbag handcrafted dispatches and pre-order drops.
@@ -463,17 +469,7 @@ export function AccountClient({
             ) : (
               <div className="space-y-6">
                 {filteredOrders.map((order) => {
-                  const isPreorder =
-                    Boolean(
-                      order.notes?.toLowerCase().includes('pre-order') ||
-                      order.notes?.toLowerCase().includes('preorder')
-                    ) ||
-                    (order.order_items || []).some((it) =>
-                      Boolean(
-                        (it.name && it.name.toLowerCase().includes('pre-order')) ||
-                        (it.product_name && it.product_name.toLowerCase().includes('pre-order'))
-                      )
-                    )
+                  const isPreorder = isPreorderOrder(order)
 
                   const statusBadges: Record<string, { label: string; style: string }> = {
                     paid: {
@@ -645,12 +641,12 @@ export function AccountClient({
                       <div className="pt-4 border-t border-gray-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-navy/60 font-sans">
                         <div className="flex items-center gap-2">
                           <MapPin size={13} className="text-navy/40 shrink-0" />
-                          {addr && addr.city ? (
+                          {addr && (addr.city || addr.address || addr.street) ? (
                             <span>
-                              Delivering to: <strong className="text-navy">{addr.name || 'Patron'}</strong> ({addr.city}, {addr.state} {addr.country})
+                              Delivering to: <strong className="text-navy">{addr.fullName || addr.name || 'Customer'}</strong> ({[addr.city, addr.state, addr.country].filter(Boolean).join(', ')})
                             </span>
                           ) : (
-                            <span>Destination: Dallas Atelier Dispatch Queue</span>
+                            <span>Destination: FÉROCE Fashion Dispatch Queue</span>
                           )}
                         </div>
 
@@ -727,16 +723,22 @@ export function AccountClient({
                     Delivery Destination
                   </h3>
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/70">
-                  On File
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                    savedAddress
+                      ? 'text-emerald-700 bg-emerald-50 border-emerald-200/70'
+                      : 'text-navy/50 bg-white border-gray-200/70'
+                  }`}
+                >
+                  {savedAddress ? 'On File' : 'Not Set'}
                 </span>
               </div>
 
               {savedAddress ? (
                 <div className="p-4 rounded-2xl bg-white border border-gray-200/70 shadow-2xs text-xs text-navy/70 space-y-1 font-sans">
-                  <p className="font-bold text-navy text-sm">{savedAddress.name || currentDisplayName}</p>
-                  <p>{savedAddress.address}</p>
-                  {savedAddress.apartment && <p>{savedAddress.apartment}</p>}
+                  <p className="font-bold text-navy text-sm">{savedAddress.fullName || savedAddress.name || currentDisplayName}</p>
+                  <p>{savedAddress.address || savedAddress.street}</p>
+                  {(savedAddress.apartment || savedAddress.suite) && <p>{savedAddress.apartment || savedAddress.suite}</p>}
                   <p>
                     {savedAddress.city}, {savedAddress.state} {savedAddress.zip}
                   </p>
@@ -751,10 +753,10 @@ export function AccountClient({
               )}
             </div>
 
-            {/* Quick Atelier Navigation */}
+            {/* Quick Navigation */}
             <div className="rounded-[32px] bg-[#F6F6F8] border border-gray-200/80 p-6 sm:p-7 shadow-2xs">
               <h3 className="font-bold text-navy text-sm uppercase tracking-wider mb-3">
-                Atelier Directory
+                Quick Navigation
               </h3>
               <div className="space-y-1.5 font-sans">
                 <Link
@@ -785,7 +787,7 @@ export function AccountClient({
                 >
                   <span className="flex items-center gap-2">
                     <Mail size={14} className="text-navy/70" />
-                    Contact Atelier Support
+                    Contact Support
                   </span>
                   <ChevronRight size={14} className="text-navy/40" />
                 </Link>
