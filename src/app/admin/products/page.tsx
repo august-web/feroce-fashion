@@ -7,8 +7,8 @@ import { Sparkles, Package, Check, Layers } from 'lucide-react'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Products & Inventory — FÉROCE Admin',
-  description: 'Manage handcrafted Dallas atelier handbag catalog and inventory.',
+  title: 'Products & Inventory — FÉROCE Fashion Admin',
+  description: 'Manage FÉROCE Fashion handbag catalog and inventory.',
 }
 
 type ProductRow = {
@@ -70,16 +70,16 @@ export default async function AdminProductsPage() {
           {/* Pill Badge */}
           <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-[#F6F6F8] border border-gray-200/80 text-[11px] font-semibold tracking-wider uppercase text-navy/70 mb-4 sm:mb-5 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gold inline-block" />
-            Atelier Archive & Inventory · Dallas, TX
+            Féroce Fashion Catalog · Dallas, TX
           </div>
 
           {/* Large display heading */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-bold text-navy tracking-[-0.035em] leading-[1.05]">
-            Products & Workshop Inventory
+            Products & Inventory
           </h1>
 
           <p className="mt-4 text-sm sm:text-base text-navy/60 max-w-2xl leading-relaxed font-normal">
-            Manage your Dallas atelier handbag silhouettes, pricing, inventory stock, and pre-order drops.
+            Manage your Féroce Fashion handbag silhouettes, pricing, inventory stock, and pre-order drops.
           </p>
         </div>
 
@@ -210,7 +210,7 @@ export default async function AdminProductsPage() {
                         {product.preorder ? (
                           <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 bg-amber-50 border border-amber-200/80 text-[10px] font-bold uppercase tracking-wider text-amber-900 shadow-2xs">
                             <Sparkles size={11} className="text-amber-600" />
-                            ✦ Pre-Order Allocation
+                            Pre-Order Allocation
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold uppercase tracking-wider text-emerald-800 shadow-2xs">
