@@ -134,6 +134,26 @@ export async function POST(request: NextRequest) {
           }
         }
 
+        const promoCodeMeta = session.metadata?.promo_code;
+        const promoQtyMeta = session.metadata?.promo_product_quantities;
+        if (promoCodeMeta) {
+          let parsedQuantities: Record<string, number> = {};
+          if (promoQtyMeta) {
+            try {
+              parsedQuantities = JSON.parse(promoQtyMeta);
+            } catch {
+              parsedQuantities = {};
+            }
+          }
+          const { error: promoError } = await supabase.rpc('record_promo_redemption', {
+            p_code: promoCodeMeta,
+            p_product_quantities: parsedQuantities,
+          });
+          if (promoError) {
+            console.error('Promo redemption recording failed:', promoError.message);
+          }
+        }
+
         // Fetch order details
         const { data: order } = await supabase
           .from('orders')
