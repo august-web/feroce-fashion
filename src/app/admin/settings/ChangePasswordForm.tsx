@@ -94,7 +94,7 @@ export function ChangePasswordForm() {
             <KeyRound size={20} />
           </div>
           <div>
-            <h2 className="font-sans font-bold text-lg text-navy tracking-tight">Update Director Passkey</h2>
+            <h2 className="font-sans font-bold text-lg text-navy tracking-tight">Update Admin Passkey</h2>
             <div className="flex items-center gap-1.5 mt-0.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <p className="text-xs text-navy/60 font-sans">
@@ -167,7 +167,7 @@ export function ChangePasswordForm() {
         {success && (
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-700 flex items-center gap-2.5 animate-in fade-in">
             <CheckCircle2 size={16} className="shrink-0" />
-            <span>Master credentials updated successfully. Please retain your new passkey.</span>
+            <span>Admin credentials updated successfully. Please retain your new passkey.</span>
           </div>
         )}
 
