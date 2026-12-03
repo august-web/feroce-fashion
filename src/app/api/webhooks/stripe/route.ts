@@ -150,6 +150,16 @@ export async function POST(request: NextRequest) {
 
           const shippingAddr = order.shipping_address as Record<string, string>;
 
+          const subtotalDollars =
+            session.amount_subtotal != null
+              ? session.amount_subtotal / 100
+              : order.total - Math.round(order.total * 0.0825)
+          const shippingDollars = (session.total_details?.amount_shipping ?? 0) / 100
+          const taxDollars =
+            session.total_details?.amount_tax != null
+              ? session.total_details.amount_tax / 100
+              : Math.round(order.total * 0.0825)
+
           // Send confirmation email
           await sendOrderConfirmation({
             orderId: order.id,
@@ -161,9 +171,9 @@ export async function POST(request: NextRequest) {
               price: item.price,
               quantity: item.quantity,
             })),
-            subtotal: order.total - Math.round(order.total * 0.0825),
-            shipping: 0,
-            tax: Math.round(order.total * 0.0825),
+            subtotal: subtotalDollars,
+            shipping: shippingDollars,
+            tax: taxDollars,
             total: order.total,
             preorderBalanceDue: splitPreorder ? preorderBalance : undefined,
             shippingAddress: {
