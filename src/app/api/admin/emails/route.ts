@@ -9,6 +9,54 @@ const EMAIL_FUNCTION_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
 
 export const dynamic = 'force-dynamic'
 
+function matchCustomerOrders(
+  profile: { id: string; email?: string | null },
+  orders: Array<{ user_id?: string | null; status?: string | null; shipping_address?: Record<string, unknown> | null }>
+) {
+  const email = (profile.email || '').trim().toLowerCase()
+  return orders.filter((o) => {
+    if (o.status === 'cancelled') return false
+    if (o.user_id && o.user_id === profile.id) return true
+    const addrEmail = o.shipping_address?.email
+    return Boolean(email && typeof addrEmail === 'string' && addrEmail.trim().toLowerCase() === email)
+  })
+}
+
+export async function GET() {
+  if (!(await isAdminRequest())) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  try {
+    const supabase = createAdminClient()
+    const [{ data: profiles }, { data: orders }] = await Promise.all([
+      supabase
+        .from('profiles')
+        .select('id, email, full_name, role, created_at')
+        .eq('role', 'customer')
+        .order('created_at', { ascending: false }),
+      supabase.from('orders').select('id, user_id, status, shipping_address'),
+    ])
+
+    const orderList = (orders || []) as Array<{
+      user_id?: string | null
+      status?: string | null
+      shipping_address?: Record<string, unknown> | null
+    }>
+
+    const customers = (profiles || []).map((p: { id: string; email: string; full_name?: string | null; role: string; created_at: string }) => ({
+      ...p,
+      orderCount: matchCustomerOrders(p, orderList).length,
+    }))
+
+    return NextResponse.json({ customers })
+  } catch (err: unknown) {
+    console.error('Admin email GET error:', err)
+    const message = err instanceof Error ? err.message : 'Internal server error'
+    return NextResponse.json({ error: message }, { status: 500 })
+  }
+}
+
 export async function POST(req: NextRequest) {
   if (!(await isAdminRequest())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -29,17 +77,22 @@ export async function POST(req: NextRequest) {
 
     if (recipientFilter === 'all') {
       const { data: profiles } = await supabase.from('profiles').select('email').eq('role', 'customer')
-      if (profiles) recipients = profiles.map((p: { email: string }) => p.email)
+      if (profiles) recipients = profiles.map((p: { email: string }) => p.email).filter(Boolean)
     } else if (recipientFilter === 'has_orders') {
-      const { data: profiles } = await supabase.from('profiles').select('email, id').eq('role', 'customer')
+      const [{ data: profiles }, { data: orders }] = await Promise.all([
+        supabase.from('profiles').select('email, id').eq('role', 'customer'),
+        supabase.from('orders').select('user_id, status, shipping_address'),
+      ])
       if (profiles) {
-        const withOrders = await Promise.all(
-          profiles.map(async (p: { email: string; id: string }) => {
-            const { count } = await supabase.from('orders').select('id', { count: 'exact', head: true }).eq('user_id', p.id)
-            return { ...p, orderCount: count || 0 }
-          })
-        )
-        recipients = withOrders.filter(c => c.orderCount > 0).map(c => c.email)
+        const orderList = (orders || []) as Array<{
+          user_id?: string | null
+          status?: string | null
+          shipping_address?: Record<string, unknown> | null
+        }>
+        recipients = profiles
+          .filter((p: { email: string; id: string }) => matchCustomerOrders(p, orderList).length > 0)
+          .map((p: { email: string }) => p.email)
+          .filter(Boolean)
       }
     } else if (recipientFilter === 'specific' && recipientEmails?.length) {
       recipients = recipientEmails
