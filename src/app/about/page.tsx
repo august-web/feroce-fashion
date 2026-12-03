@@ -214,7 +214,7 @@ export default function AboutPage() {
           <ScrollReveal delay={100}>
             <div className="relative rounded-[28px] sm:rounded-[36px] overflow-hidden aspect-[4/5] bg-navy group shadow-[0_15px_35px_rgba(0,0,0,0.05)]">
               <img
-                src="/images/products/Denim De Ville Collection/Blue & Gold/Preserve_the_EXACT_F_ROCE_hand_2.jpg"
+                src="/images/products/Denim De Ville Collection/Blue %26 Gold/Preserve_the_EXACT_F_ROCE_hand_2.jpg"
                 alt="FÉROCE Denim De Ville collection"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
