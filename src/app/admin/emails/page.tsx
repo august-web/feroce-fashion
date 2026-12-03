@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import { createClient } from '@/lib/supabase/client'
 import {
   Send,
   Eye,
@@ -10,7 +9,6 @@ import {
   Tag,
   CheckCircle,
   AlertCircle,
-  Sparkles,
   Users,
   Search,
   Code2,
@@ -19,8 +17,10 @@ import {
 interface Customer {
   id: string
   email: string
+  full_name?: string | null
   role: string
   created_at: string
+  orderCount?: number
 }
 type RecipientFilter = 'all' | 'has_orders' | 'specific'
 
@@ -28,19 +28,19 @@ const EMAIL_TYPES = [
   {
     value: 'custom',
     label: 'Custom Dispatch',
-    desc: 'Bespoke client memo or targeted atelier notice',
+    desc: 'Custom client memo or targeted Féroce Fashion notice',
     icon: Mail,
   },
   {
     value: 'newsletter',
-    label: 'Atelier Gazette',
-    desc: 'Editorial seasonal drop with FÉROCE luxury branding',
+    label: 'Féroce Gazette',
+    desc: 'Editorial seasonal drop with FÉROCE Fashion branding',
     icon: Megaphone,
   },
   {
     value: 'welcome',
-    label: 'Circle Welcome',
-    desc: 'Introduction to Dallas atelier private access',
+    label: 'Client Welcome',
+    desc: 'Introduction to FÉROCE Fashion private access',
     icon: Tag,
   },
 ]
@@ -48,19 +48,19 @@ const EMAIL_TYPES = [
 const TEMPLATES: Record<string, { subject: string; body: string }> = {
   custom: { subject: '', body: '<p>Compose your exclusive client correspondence...</p>' },
   newsletter: {
-    subject: 'Atelier Seasonal Dispatch — FÉROCE Dallas',
-    body: `<h2>Your exclusive FÉROCE preview.</h2>
-<p>Crafted in Dallas with uncompromising attention to detail, our latest pieces are now available for allocation.</p>
+    subject: 'Seasonal Dispatch — FÉROCE Fashion',
+    body: `<h2>Your exclusive FÉROCE Fashion preview.</h2>
+<p>Designed in Dallas with uncompromising attention to detail, our latest pieces are now available.</p>
 <div class="divider"></div>
-<p>Each silhouette represents our signature architectural aesthetic and refined leatherwork.</p>
+<p>Each silhouette represents our signature architectural aesthetic and refined craftsmanship.</p>
 <div style="text-align:center;margin:32px 0;">
   <a href="https://www.ferocefashionff.com/shop" class="btn btn-gold">EXPLORE NEW PIECES</a>
 </div>`,
   },
   welcome: {
-    subject: 'Welcome to the Circle — FÉROCE Dallas Atelier',
-    body: `<h2>Welcome to the FÉROCE Circle.</h2>
-<p>Thank you for joining our private registry. You now have priority access to limited edition drops, bespoke allocations, and Dallas atelier viewings.</p>
+    subject: 'Welcome to FÉROCE Fashion',
+    body: `<h2>Welcome to FÉROCE Fashion.</h2>
+<p>Thank you for joining our client registry. You now have priority access to limited edition drops, early releases, and Dallas studio updates.</p>
 <div class="divider"></div>
 <div style="text-align:center;margin:32px 0;">
   <a href="https://www.ferocefashionff.com/shop" class="btn">VIEW THE CATALOG</a>
@@ -90,14 +90,12 @@ export default function AdminEmailsPage() {
   const [sent, setSent] = useState<{ success: boolean; count?: number; error?: string } | null>(null)
 
   useEffect(() => {
-    const s = createClient()
-    s.from('profiles')
-      .select('id, email, role, created_at')
-      .eq('role', 'customer')
-      .order('created_at', { ascending: false })
-      .then(({ data }) => {
-        if (data) setCustomers(data)
+    fetch('/api/admin/emails')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.customers) setCustomers(data.customers)
       })
+      .catch(() => {})
   }, [])
 
   const handleTypeChange = useCallback((type: string) => {
@@ -109,15 +107,18 @@ export default function AdminEmailsPage() {
     }
   }, [])
 
-  const fc = customers.filter((c) => c.email.toLowerCase().includes(searchQuery.toLowerCase()))
+  const fc = customers.filter((c) => (c.email || '').toLowerCase().includes(searchQuery.toLowerCase()))
   const toggle = (email: string) =>
     setSelectedEmails((p) =>
       p.includes(email) ? p.filter((e) => e !== email) : [...p, email]
     )
-  const selAll = () => setSelectedEmails((p) => [...new Set([...p, ...fc.map((c) => c.email)])])
+  const selAll = () => setSelectedEmails((p) => [...new Set([...p, ...fc.map((c) => c.email).filter(Boolean)])])
+  const customersWithOrdersCount = customers.filter((c) => (c.orderCount ?? 0) > 0).length
   const est =
-    recipientFilter === 'all' || recipientFilter === 'has_orders'
+    recipientFilter === 'all'
       ? customers.length
+      : recipientFilter === 'has_orders'
+      ? customersWithOrdersCount
       : selectedEmails.length
   const currentTypeObj = EMAIL_TYPES.find((t) => t.value === selectedType)
 
@@ -161,7 +162,7 @@ export default function AdminEmailsPage() {
           {/* Pill Badge */}
           <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-[#F6F6F8] border border-gray-200/80 text-[11px] font-semibold tracking-wider uppercase text-navy/70 mb-4 sm:mb-5 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gold inline-block" />
-            Atelier Communications · Dallas, TX
+            Féroce Fashion Communications · Dallas, TX
           </div>
 
           {/* Large display heading */}
@@ -266,7 +267,7 @@ export default function AdminEmailsPage() {
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              placeholder="e.g. Atelier Seasonal Dispatch — FÉROCE Dallas"
+              placeholder="e.g. Seasonal Dispatch — FÉROCE Fashion"
               className="w-full rounded-2xl border border-gray-200/90 bg-white px-5 py-3.5 text-sm text-navy placeholder:text-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all font-sans shadow-2xs"
             />
           </div>
@@ -290,7 +291,7 @@ export default function AdminEmailsPage() {
             {showPreview ? (
               <div className="rounded-[24px] border border-gray-200 p-6 bg-white min-h-[340px] shadow-xs">
                 <div className="text-[10px] uppercase tracking-wider font-semibold text-navy/40 mb-3 pb-2 border-b border-gray-100 flex items-center justify-between">
-                  <span>Dallas Atelier Digital Paper Preview</span>
+                  <span>Féroce Fashion Digital Paper Preview</span>
                   <span className="font-mono text-emerald-600">Formatted Ready</span>
                 </div>
                 <div className="bg-[#FDFDFD] p-8 rounded-2xl border border-gray-100 max-w-xl mx-auto shadow-xs">
@@ -298,7 +299,7 @@ export default function AdminEmailsPage() {
                     Subject: <span className="text-navy font-bold">{subject || '(Untitled)'}</span>
                   </div>
                   <div className="text-xs font-mono text-navy/40 mb-4 pb-3 border-b border-gray-100">
-                    From: FEROCE Dallas &lt;hello@ferocefashionff.com&gt;
+                    From: FÉROCE Fashion &lt;hello@ferocefashionff.com&gt;
                   </div>
                   <style dangerouslySetInnerHTML={{ __html: PREVIEW_STYLES }} />
                   <div className="preview-container" dangerouslySetInnerHTML={{ __html: body }} />
@@ -347,14 +348,18 @@ export default function AdminEmailsPage() {
                     />
                     <span className="text-xs font-bold uppercase tracking-wider text-navy">
                       {opt === 'all'
-                        ? 'All Circle Members'
+                        ? 'All Customers'
                         : opt === 'has_orders'
-                        ? 'Collectors with Orders'
+                        ? 'Customers with Orders'
                         : 'Specific Accounts'}
                     </span>
                   </div>
                   <span className="text-xs font-bold text-navy/50 font-mono">
-                    {opt === 'specific' ? selectedEmails.length : customers.length}
+                    {opt === 'specific'
+                      ? selectedEmails.length
+                      : opt === 'has_orders'
+                      ? customersWithOrdersCount
+                      : customers.length}
                   </span>
                 </label>
               ))}
@@ -474,7 +479,7 @@ export default function AdminEmailsPage() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-gold font-bold">•</span>
-                <span>The official FÉROCE Dallas letterhead and unsubscribe links are appended automatically.</span>
+                <span>The official FÉROCE Fashion letterhead and unsubscribe links are appended automatically.</span>
               </li>
             </ul>
           </div>
