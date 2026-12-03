@@ -15,6 +15,7 @@ export async function PATCH(
   const updates: Record<string, unknown> = {}
 
   if (typeof body.active === 'boolean') updates.active = body.active
+  if (typeof body.members_only === 'boolean') updates.members_only = body.members_only
   if (typeof body.description === 'string') updates.description = body.description.trim()
   if (body.expires_at !== undefined) {
     updates.expires_at = body.expires_at ? new Date(String(body.expires_at)).toISOString() : null
