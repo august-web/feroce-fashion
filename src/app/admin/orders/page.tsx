@@ -7,8 +7,8 @@ import { ShoppingBag, Truck, CheckCircle2, Clock, Sparkles } from 'lucide-react'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Orders & Dispatches — FÉROCE Admin',
-  description: 'Manage client dispatches and pre-order allocations.',
+  title: 'Orders & Dispatches — FÉROCE Fashion Admin',
+  description: 'Manage FÉROCE Fashion client dispatches and pre-order allocations.',
 }
 
 async function getOrdersWithItems() {
@@ -41,7 +41,7 @@ async function getOrdersWithItems() {
       .in('order_id', orderIds)
 
     for (const it of (items || []) as Array<Record<string, unknown>>) {
-      const base = String(it.product_name || it.name || 'Atelier Piece')
+      const base = String(it.product_name || it.name || 'Féroce Piece')
       const color = String(it.color || '')
       const key = String(it.order_id)
       const list = itemsByOrder[key] ?? (itemsByOrder[key] = [])
@@ -62,7 +62,11 @@ export default async function AdminOrdersPage() {
   const paidCount = orders.filter((o) => o.status === 'paid').length
   const shippedCount = orders.filter((o) => o.status === 'shipped').length
   const preorderCount = orders.filter((o) =>
-    Boolean(o.notes?.toLowerCase().includes('pre-order') || o.notes?.toLowerCase().includes('preorder'))
+    Boolean(
+      (o.shipping_address as Record<string, unknown>)?.preorder_reservation ||
+      o.notes?.toLowerCase().includes('pre-order') ||
+      o.notes?.toLowerCase().includes('preorder')
+    )
   ).length
 
   return (
@@ -73,7 +77,7 @@ export default async function AdminOrdersPage() {
           {/* Pill Badge */}
           <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-[#F6F6F8] border border-gray-200/80 text-[11px] font-semibold tracking-wider uppercase text-navy/70 mb-4 sm:mb-5 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gold inline-block" />
-            Atelier Fulfillment · Dallas, TX
+            Féroce Fashion Fulfillment · Dallas, TX
           </div>
 
           {/* Large display heading */}
@@ -159,7 +163,7 @@ export default async function AdminOrdersPage() {
               <tr className="bg-[#F6F6F8] border-b border-gray-200/80 text-[10px] font-bold uppercase tracking-[0.14em] text-navy/55">
                 <th className="px-5 py-4">Manifest ID</th>
                 <th className="px-5 py-4">Client</th>
-                <th className="px-5 py-4">Atelier Pieces</th>
+                <th className="px-5 py-4">Items Ordered</th>
                 <th className="px-5 py-4">Total</th>
                 <th className="px-5 py-4">Payment Method</th>
                 <th className="px-5 py-4">Status</th>
@@ -170,13 +174,13 @@ export default async function AdminOrdersPage() {
               {orders.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center text-navy/40 text-xs">
-                    No orders registered in the atelier yet.
+                    No orders registered yet.
                   </td>
                 </tr>
               ) : (
                 orders.map((order) => {
                   const addr = (order.shipping_address || {}) as Record<string, string>
-                  const clientName = addr?.fullName || addr?.name || 'Private Client'
+                  const clientName = addr?.fullName || addr?.name || 'Guest Client'
                   const clientCity = [addr?.city, addr?.state].filter(Boolean).join(', ')
                   const isPre =
                     Boolean(addr?.preorder_reservation) ||
@@ -194,7 +198,7 @@ export default async function AdminOrdersPage() {
                         {isPre && (
                           <span className="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80 text-[9px] font-bold uppercase tracking-wider shadow-2xs">
                             <Sparkles size={10} className="text-amber-600" />
-                            ✦ Pre-Order
+                            Pre-Order
                           </span>
                         )}
                       </td>
@@ -217,7 +221,7 @@ export default async function AdminOrdersPage() {
                       {/* Items */}
                       <td className="px-5 py-4 align-top max-w-[280px]">
                         {items.length === 0 ? (
-                          <span className="text-navy/40 text-xs italic">1× Atelier Handbag</span>
+                          <span className="text-navy/40 text-xs italic">Order details unavailable</span>
                         ) : (
                           <div className="space-y-1">
                             {items.map((it, idx) => (
@@ -250,6 +254,8 @@ export default async function AdminOrdersPage() {
                         <span className="inline-block px-3 py-1 rounded-full bg-[#F6F6F8] text-[10px] font-bold uppercase tracking-wider text-navy/70 border border-gray-200/60 shadow-2xs">
                           {order.payment_method === 'card'
                             ? 'Credit Card'
+                            : order.payment_method === 'automatic'
+                            ? 'Stripe Checkout'
                             : order.payment_method === 'apple_pay'
                             ? 'Apple Pay'
                             : order.payment_method === 'google_pay'
