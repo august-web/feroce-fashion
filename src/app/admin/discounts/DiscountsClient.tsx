@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Tag, Plus, Trash2, CheckCircle2, PauseCircle, Sparkles, Calendar, Package } from 'lucide-react'
+import { Tag, Plus, Trash2, CheckCircle2, PauseCircle, Sparkles, Calendar, Package, Lock } from 'lucide-react'
 import type { PromoCodeRow } from '@/lib/promo'
 import { formatPrice } from '@/lib/types'
 
@@ -32,6 +32,7 @@ export function DiscountsClient({ initialPromoCodes, products }: DiscountsClient
   const [maxUses, setMaxUses] = useState('')
   const [expiresAt, setExpiresAt] = useState('')
   const [description, setDescription] = useState('')
+  const [membersOnly, setMembersOnly] = useState(true)
 
   const productNameMap = new Map(products.map((p) => [p.id, p.name]))
 
@@ -59,6 +60,7 @@ export function DiscountsClient({ initialPromoCodes, products }: DiscountsClient
           max_uses: maxUses ? Number(maxUses) : null,
           expires_at: expiresAt ? new Date(`${expiresAt}T23:59:59-06:00`).toISOString() : null,
           description,
+          members_only: membersOnly,
           active: true,
         }),
       })
@@ -74,6 +76,7 @@ export function DiscountsClient({ initialPromoCodes, products }: DiscountsClient
         setMaxUses('')
         setExpiresAt('')
         setDescription('')
+        setMembersOnly(true)
         setShowForm(false)
       }
     } catch {
@@ -277,6 +280,23 @@ export function DiscountsClient({ initialPromoCodes, products }: DiscountsClient
             />
           </div>
 
+          <label className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-gray-200/80 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={membersOnly}
+              onChange={(e) => setMembersOnly(e.target.checked)}
+              className="accent-[#D4AF37] rounded cursor-pointer"
+            />
+            <div>
+              <div className="text-xs font-bold text-navy uppercase tracking-wider">
+                Restrict to Signed-Up Customers Only
+              </div>
+              <div className="text-[11px] text-navy/55">
+                Customers must sign in or create an account to apply this promo code.
+              </div>
+            </div>
+          </label>
+
           <div className="flex justify-end gap-3">
             <button
               type="button"
@@ -343,6 +363,12 @@ export function DiscountsClient({ initialPromoCodes, products }: DiscountsClient
                       >
                         {isExpired ? 'Expired' : promo.active ? 'Active' : 'Paused'}
                       </span>
+                      {promo.members_only !== false && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-gray-200/80 text-[10px] font-semibold uppercase tracking-wider text-navy/70">
+                          <Lock size={10} className="text-gold-dark" />
+                          Signed-Up Members Only
+                        </span>
+                      )}
                     </div>
 
                     {promo.description && (
