@@ -3,6 +3,7 @@ import Stripe from 'stripe'
 import { createClient } from '@supabase/supabase-js'
 import { createClient as createServerSupabase } from '@/lib/supabase/server'
 import { getStripe } from '@/lib/stripe'
+import { evaluatePromoCode } from '@/lib/promo'
 
 // The client only sends productId + quantity (+ optional color preference).
 // Names, slugs, images, and especially PRICES are always resolved from the
@@ -17,6 +18,7 @@ interface CheckoutRequest {
   items: CartItem[]
   preorderPaymentChoice?: 'zero_down' | 'pay_full'
   shippingMethod?: 'standard' | 'white_glove'
+  promoCode?: string
 }
 
 // Prices are stored and displayed in DOLLARS (e.g. 350 = $350.00).
@@ -38,6 +40,7 @@ export async function POST(request: NextRequest) {
       items,
       preorderPaymentChoice = 'pay_full',
       shippingMethod = 'standard',
+      promoCode,
     }: CheckoutRequest = await request.json()
 
     if (!Array.isArray(items) || !items.length) {
@@ -86,6 +89,33 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    const hasPreorders = [...quantities.keys()].some((id) => productMap.get(id)?.preorder)
+    const hasInStock = [...quantities.keys()].some((id) => !productMap.get(id)?.preorder)
+    const isSplitPreorder = hasPreorders && hasInStock && preorderPaymentChoice === 'zero_down'
+
+    const promoEval = promoCode?.trim()
+      ? await evaluatePromoCode(
+          promoCode,
+          [...quantities.entries()].map(([productId, qty]) => {
+            const product = productMap.get(productId)!
+            return {
+              productId,
+              name: product.name,
+              unitPriceDollars: Number(product.price),
+              quantity: qty,
+              preorder: Boolean(product.preorder),
+            }
+          }),
+          { isSplitPreorder },
+        )
+      : null
+
+    if (promoEval && !promoEval.valid) {
+      return NextResponse.json({ error: promoEval.error }, { status: 400 })
+    }
+
+    const appliedPromo = promoEval && promoEval.valid ? promoEval : null
+
     let currentUserId: string | null = null
     try {
       const authClient = await createServerSupabase()
@@ -104,6 +134,8 @@ export async function POST(request: NextRequest) {
         payment_provider: 'stripe',
         total: 0,
         status: 'pending',
+        promo_code: appliedPromo ? appliedPromo.promo.code : null,
+        discount_amount: appliedPromo ? appliedPromo.totalDiscountCents / 100 : 0,
         shipping_address: {},
       })
       .select('id')
@@ -114,21 +146,32 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to create order' }, { status: 500 })
     }
 
-    const hasPreorders = [...quantities.keys()].some((id) => productMap.get(id)?.preorder)
-    const hasInStock = [...quantities.keys()].some((id) => !productMap.get(id)?.preorder)
-    const isSplitPreorder = hasPreorders && hasInStock && preorderPaymentChoice === 'zero_down'
     const preorderSubtotalCents = [...quantities.entries()].reduce((sum, [productId, qty]) => {
       const product = productMap.get(productId)!
-      return sum + (product.preorder ? Math.round(product.price * 100) * qty : 0)
+      if (!product.preorder) return sum
+      const lineDisc = appliedPromo?.lineDiscounts[productId]
+      if (lineDisc) {
+        return sum + lineDisc.discountedUnitPriceCents * lineDisc.discountedQty + lineDisc.unitPriceCents * lineDisc.fullPriceQty
+      }
+      return sum + Math.round(product.price * 100) * qty
     }, 0)
     const preorderBalanceCents = preorderSubtotalCents + Math.round(preorderSubtotalCents * 0.0825)
-    const fullSubtotalCents = [...quantities.entries()].reduce(
-      (sum, [productId, qty]) => sum + Math.round(productMap.get(productId)!.price * 100) * qty,
-      0,
-    )
+    const fullSubtotalCents = [...quantities.entries()].reduce((sum, [productId, qty]) => {
+      const product = productMap.get(productId)!
+      const lineDisc = appliedPromo?.lineDiscounts[productId]
+      if (lineDisc) {
+        return sum + lineDisc.discountedUnitPriceCents * lineDisc.discountedQty + lineDisc.unitPriceCents * lineDisc.fullPriceQty
+      }
+      return sum + Math.round(product.price * 100) * qty
+    }, 0)
     const inStockSubtotalCents = [...quantities.entries()].reduce((sum, [productId, qty]) => {
       const product = productMap.get(productId)!
-      return sum + (!product.preorder ? Math.round(product.price * 100) * qty : 0)
+      if (product.preorder) return sum
+      const lineDisc = appliedPromo?.lineDiscounts[productId]
+      if (lineDisc) {
+        return sum + lineDisc.discountedUnitPriceCents * lineDisc.discountedQty + lineDisc.unitPriceCents * lineDisc.fullPriceQty
+      }
+      return sum + Math.round(product.price * 100) * qty
     }, 0)
 
     // Persist the line items from DB-verified data so the dashboard,
@@ -136,13 +179,19 @@ export async function POST(request: NextRequest) {
     const { error: itemsError } = await supabase.from('order_items').insert(
       [...quantities.entries()].map(([productId, qty]) => {
         const product = productMap.get(productId)!
+        const lineDisc = appliedPromo?.lineDiscounts[productId]
+        const effectiveUnitDollars = lineDisc
+          ? (lineDisc.discountedUnitPriceCents * lineDisc.discountedQty + lineDisc.unitPriceCents * lineDisc.fullPriceQty) /
+            qty /
+            100
+          : product.price
         return {
           order_id: order.id,
           product_id: productId,
           name: product.name + (product.preorder ? ' [Pre-Order Allocation]' : ''),
           product_name: product.name,
           color: product.color || '',
-          price: product.price,
+          price: Math.round(effectiveUnitDollars * 100) / 100,
           quantity: qty,
         }
       }),
@@ -155,29 +204,74 @@ export async function POST(request: NextRequest) {
 
     try {
       // Build Stripe Checkout line items from DB-verified prices (dollars → cents)
-      const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] =
-        [...quantities.entries()]
-          .filter(([productId]) => {
-            const product = productMap.get(productId)!
-            return !isSplitPreorder || !product.preorder
-          })
-          .map(([productId, qty]) => {
-          const product = productMap.get(productId)!
-          const image = product.image_urls?.[0]
-          const isPreorder = Boolean(product.preorder)
-          const descParts: string[] = []
-          if (product.color) descParts.push(product.color)
-          if (isPreorder) descParts.push('Dallas Atelier Pre-Order Allocation · Made to Order (Est. Dispatch 3-4 Weeks)')
+      const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = []
+      for (const [productId, qty] of quantities.entries()) {
+        const product = productMap.get(productId)!
+        if (isSplitPreorder && product.preorder) continue
 
-          return {
+        const image = product.image_urls?.[0]
+        const imageList = image
+          ? [image.startsWith('http') ? image : `${SITE_ORIGIN}${image}`]
+          : undefined
+        const isPreorder = Boolean(product.preorder)
+        const baseDescParts: string[] = []
+        if (product.color) baseDescParts.push(product.color)
+        if (isPreorder) baseDescParts.push('Dallas Atelier Pre-Order Allocation · Made to Order (Est. Dispatch 3-4 Weeks)')
+
+        const lineDisc = appliedPromo?.lineDiscounts[productId]
+        if (lineDisc && lineDisc.discountedQty > 0) {
+          const promoLabel =
+            appliedPromo!.promo.discount_type === 'percentage'
+              ? `${Number(appliedPromo!.promo.discount_value)}% off`
+              : `$${Number(appliedPromo!.promo.discount_value).toFixed(2)} off`
+          const discDesc = [...baseDescParts, `Promo ${appliedPromo!.promo.code} (${promoLabel})`].join(' · ')
+
+          lineItems.push({
             price_data: {
               currency: 'usd',
               product_data: {
                 name: product.name + (isPreorder ? ' [Pre-Order Allocation]' : ''),
-                description: descParts.length > 0 ? descParts.join(' · ') : undefined,
-                images: image
-                  ? [image.startsWith('http') ? image : `${SITE_ORIGIN}${image}`]
-                  : undefined,
+                description: discDesc,
+                images: imageList,
+                metadata: {
+                  productId,
+                  slug: product.slug,
+                  preorder: isPreorder ? 'true' : 'false',
+                  promoCode: appliedPromo!.promo.code,
+                },
+              },
+              unit_amount: lineDisc.discountedUnitPriceCents,
+            },
+            quantity: lineDisc.discountedQty,
+          })
+
+          if (lineDisc.fullPriceQty > 0) {
+            lineItems.push({
+              price_data: {
+                currency: 'usd',
+                product_data: {
+                  name: product.name + (isPreorder ? ' [Pre-Order Allocation]' : ''),
+                  description: baseDescParts.length > 0 ? baseDescParts.join(' · ') : undefined,
+                  images: imageList,
+                  metadata: {
+                    productId,
+                    slug: product.slug,
+                    preorder: isPreorder ? 'true' : 'false',
+                  },
+                },
+                unit_amount: lineDisc.unitPriceCents,
+              },
+              quantity: lineDisc.fullPriceQty,
+            })
+          }
+        } else {
+          lineItems.push({
+            price_data: {
+              currency: 'usd',
+              product_data: {
+                name: product.name + (isPreorder ? ' [Pre-Order Allocation]' : ''),
+                description: baseDescParts.length > 0 ? baseDescParts.join(' · ') : undefined,
+                images: imageList,
                 metadata: {
                   productId,
                   slug: product.slug,
@@ -187,8 +281,9 @@ export async function POST(request: NextRequest) {
               unit_amount: Math.round(product.price * 100),
             },
             quantity: qty,
-          }
-        })
+          })
+        }
+      }
 
       const shippingCents = shippingMethod === 'white_glove'
         ? 2500
@@ -214,6 +309,15 @@ export async function POST(request: NextRequest) {
       const tax = Math.round(chargedSubtotalCents / 100 * 0.0825)
       const shippingDollars = shippingCents / 100
 
+      const baseNote = hasPreorders
+        ? isSplitPreorder
+          ? `Split payment: in-stock items charged today; pre-order balance of $${(preorderBalanceCents / 100).toFixed(2)} due at dispatch.`
+          : 'Stripe Checkout Order (Includes Dallas Atelier Pre-Order Allocation - Ships in 3-4 Weeks)'
+        : 'Standard in-stock order'
+      const promoNote = appliedPromo
+        ? ` | Promo ${appliedPromo.promo.code} applied (-$${(appliedPromo.totalDiscountCents / 100).toFixed(2)})`
+        : ''
+
       const orderUpdate = await supabase
         .from('orders')
         .update({
@@ -226,11 +330,7 @@ export async function POST(request: NextRequest) {
                 estimated_dispatch: '3–4 Weeks from Dallas Atelier',
               }
             : {},
-          notes: hasPreorders
-            ? isSplitPreorder
-              ? `Split payment: in-stock items charged today; pre-order balance of $${(preorderBalanceCents / 100).toFixed(2)} due at dispatch.`
-              : 'Stripe Checkout Order (Includes Dallas Atelier Pre-Order Allocation - Ships in 3-4 Weeks)'
-            : 'Standard in-stock order',
+          notes: baseNote + promoNote,
         })
         .eq('id', order.id)
       if (orderUpdate.error) {
@@ -255,6 +355,9 @@ export async function POST(request: NextRequest) {
           split_preorder: isSplitPreorder ? 'true' : 'false',
           preorder_balance_cents: isSplitPreorder ? String(preorderBalanceCents) : '0',
           shipping_method: shippingMethod,
+          promo_code: appliedPromo ? appliedPromo.promo.code : '',
+          promo_discount_cents: appliedPromo ? String(appliedPromo.totalDiscountCents) : '0',
+          promo_product_quantities: appliedPromo ? JSON.stringify(appliedPromo.redeemedQuantities) : '',
           items: [...quantities.entries()]
             .map(([productId, qty]) => `${productMap.get(productId)!.name}${productMap.get(productId)!.preorder ? ' (Pre-Order)' : ''} x${qty}`)
             .join(', '),
