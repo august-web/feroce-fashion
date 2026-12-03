@@ -10,8 +10,8 @@ import { ShoppingBag, Trash2, Heart, Check, ArrowRight, Sparkles } from 'lucide-
 
 const DEMO_ITEMS: WishlistItem[] = [
   {
-    productId: 'demo-1',
-    name: 'Naji Gold Fur Bag (XL)',
+    productId: '00000001-0000-0000-0000-000000000003',
+    name: 'Naji - Gold Fur  (XL)',
     slug: 'naji-gold-fur-xl',
     price: 443.0,
     image: '/images/products/Naji Collection/Gold Fur Bag/Naji Collection -- Golden Fur.jpg',
@@ -19,8 +19,8 @@ const DEMO_ITEMS: WishlistItem[] = [
     preorder: false,
   },
   {
-    productId: 'demo-2',
-    name: 'FÉROCE Satchel Bag',
+    productId: 'c16dbae9-9c2c-4cc1-884c-08c793fd392b',
+    name: 'Feroce Satchel Bag',
     slug: 'feroce-satchel-bag',
     price: 300.0,
     image: '/images/products/Satchel/Mens -- Satchel bag.jpg',
@@ -28,10 +28,10 @@ const DEMO_ITEMS: WishlistItem[] = [
     preorder: true,
   },
   {
-    productId: 'demo-3',
-    name: 'Denim De Ville (Cream & Gold)',
+    productId: '00000001-0000-0000-0000-000000000002',
+    name: 'Denim De Ville - Cream & Gold',
     slug: 'denim-de-ville-cream-gold',
-    price: 250.0,
+    price: 350.0,
     image: '/images/products/Denim De Ville Collection/Cream & Gold/Preview 1.jpg',
     color: 'Cream & Gold',
     preorder: false,
