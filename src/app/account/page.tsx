@@ -7,8 +7,8 @@ import { AccountClient, type OrderData } from './AccountClient'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Client Atelier Dashboard — FÉROCE',
-  description: 'Manage your Dallas atelier acquisitions, pre-order allocations, and private Circle privileges.',
+  title: 'My Account — FÉROCE Fashion',
+  description: 'Manage your FÉROCE Fashion orders, pre-order allocations, and account privileges.',
 }
 
 const PAID_STATUSES = ['paid', 'shipped', 'delivered']
@@ -40,20 +40,38 @@ export default async function AccountPage() {
     } | null
   }
 
-  // Fetch orders with order_items and joined products
-  const { data: rawOrders } = (await admin
-    .from('orders')
-    .select(`
+  const orderSelect = `
       id, total, status, payment_method, payment_provider, tracking_number, notes, shipping_address, created_at,
       order_items (
         id, name, product_name, price, quantity, color,
         products (slug, image_urls, name)
       )
-    `)
-    .eq('user_id', user.id)
-    .order('created_at', { ascending: false })) as { data: OrderData[] | null }
+    `
 
-  const orders = rawOrders || []
+  // Fetch orders linked by user_id or matching checkout email
+  const [byUserRes, byEmailRes] = (await Promise.all([
+    admin
+      .from('orders')
+      .select(orderSelect)
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false }),
+    user.email
+      ? admin
+          .from('orders')
+          .select(orderSelect)
+          .eq('shipping_address->>email', user.email)
+          .order('created_at', { ascending: false })
+      : Promise.resolve({ data: [] }),
+  ])) as [{ data: OrderData[] | null }, { data: OrderData[] | null }]
+
+  const seenOrderIds = new Set<string>()
+  const orders = [...(byUserRes.data || []), ...(byEmailRes.data || [])]
+    .filter((o) => {
+      if (seenOrderIds.has(o.id)) return false
+      seenOrderIds.add(o.id)
+      return true
+    })
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
 
   // Count product reviews authored by this patron
   const { count: reviewCount } = await admin
