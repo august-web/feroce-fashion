@@ -32,7 +32,7 @@ const DEMO_ITEMS: WishlistItem[] = [
     name: 'Denim De Ville - Cream & Gold',
     slug: 'denim-de-ville-cream-gold',
     price: 350.0,
-    image: '/images/products/Denim De Ville Collection/Cream & Gold/Preview 1.jpg',
+    image: '/images/products/Denim De Ville Collection/Cream %26 Gold/Preview 1.jpg',
     color: 'Cream & Gold',
     preorder: false,
   },
