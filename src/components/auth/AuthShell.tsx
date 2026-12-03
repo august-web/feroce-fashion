@@ -8,7 +8,7 @@ interface AuthShellProps {
   children: React.ReactNode
 }
 
-const CAMPAIGN_IMAGE = '/images/products/Denim De Ville Collection/Cream & Gold/Preview 1.jpg'
+const CAMPAIGN_IMAGE = '/images/products/Denim De Ville Collection/Cream %26 Gold/Preview 1.jpg'
 
 export function AuthShell({ children }: AuthShellProps) {
   return (
