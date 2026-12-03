@@ -89,6 +89,15 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    let currentUserId: string | null = null
+    try {
+      const authClient = await createServerSupabase()
+      const { data: { user } } = await authClient.auth.getUser()
+      currentUserId = user?.id ?? null
+    } catch {
+      // Guest checkout continues with user_id: null
+    }
+
     const hasPreorders = [...quantities.keys()].some((id) => productMap.get(id)?.preorder)
     const hasInStock = [...quantities.keys()].some((id) => !productMap.get(id)?.preorder)
     const isSplitPreorder = hasPreorders && hasInStock && preorderPaymentChoice === 'zero_down'
@@ -106,24 +115,18 @@ export async function POST(request: NextRequest) {
               preorder: Boolean(product.preorder),
             }
           }),
-          { isSplitPreorder },
+          { isSplitPreorder, userId: currentUserId },
         )
       : null
 
     if (promoEval && !promoEval.valid) {
-      return NextResponse.json({ error: promoEval.error }, { status: 400 })
+      return NextResponse.json(
+        { error: promoEval.error, requiresAuth: promoEval.requiresAuth },
+        { status: promoEval.requiresAuth ? 401 : 400 },
+      )
     }
 
     const appliedPromo = promoEval && promoEval.valid ? promoEval : null
-
-    let currentUserId: string | null = null
-    try {
-      const authClient = await createServerSupabase()
-      const { data: { user } } = await authClient.auth.getUser()
-      currentUserId = user?.id ?? null
-    } catch {
-      // Guest checkout continues with user_id: null
-    }
 
     // Create the order first (pending) so the webhook can find it.
     const { data: order, error: orderError } = await supabase
