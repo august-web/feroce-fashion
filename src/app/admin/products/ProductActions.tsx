@@ -106,15 +106,19 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
     setSaving(true)
     const form = new FormData(e.currentTarget)
     const supabase = createClient()
+    const rawName = (form.get('name') as string).trim()
+    const generatedSlug = rawName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')
+    const parsedPrice = parseFloat(form.get('price') as string)
+    const parsedCompareAt = hasSale ? parseFloat(form.get('compare_at_price') as string) : NaN
     const productData = {
-      name: form.get('name') as string,
-      slug: (form.get('name') as string)
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, ''),
+      name: rawName,
+      slug: mode === 'edit' && product?.slug ? product.slug : generatedSlug,
       description: (form.get('description') as string) || '',
-      price: parseInt(form.get('price') as string) || 0,
-      compare_at_price: hasSale ? parseInt(form.get('compare_at_price') as string) || null : null,
+      price: Number.isFinite(parsedPrice) ? parsedPrice : 0,
+      compare_at_price: hasSale && Number.isFinite(parsedCompareAt) ? parsedCompareAt : null,
       preorder: isPreorder,
       collection: (form.get('collection') as string) || null,
       materials: (form.get('materials') as string) || null,
@@ -124,17 +128,24 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
       image_urls: imageUrls,
       model_image_urls: modelImageUrls,
       color: (form.get('color') as string) || '',
-      stock: parseInt(form.get('stock') as string) || 0,
+      stock: parseInt(form.get('stock') as string, 10) || 0,
       active: form.get('active') === 'on',
       is_new: form.get('is_new') === 'on',
       category_id: form.get('category_id') as string,
     }
+    let saveError: { message: string } | null = null
     if (mode === 'create') {
-      await supabase.from('products').insert(productData as never)
+      const { error } = await supabase.from('products').insert(productData as never)
+      saveError = error
     } else if (product) {
-      await supabase.from('products').update(productData as never).eq('id', product.id)
+      const { error } = await supabase.from('products').update(productData as never).eq('id', product.id)
+      saveError = error
     }
     setSaving(false)
+    if (saveError) {
+      alert('Failed to save product: ' + saveError.message)
+      return
+    }
     setOpen(false)
     window.location.reload()
   }
@@ -239,10 +250,10 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
             <div className="w-14 h-14 rounded-full bg-red-50 text-red-600 mx-auto flex items-center justify-center mb-4 border border-red-100">
               <AlertTriangle size={24} />
             </div>
-            <h3 className="font-sans font-bold text-lg text-navy tracking-tight">Decommission Silhouette?</h3>
+            <h3 className="font-sans font-bold text-lg text-navy tracking-tight">Remove Product?</h3>
             <p className="text-xs text-navy/60 mt-2 leading-relaxed font-sans">
               Are you sure you want to permanently remove <strong>{product?.name}</strong> from the
-              FÉROCE Dallas atelier catalog?
+              FÉROCE Fashion catalog?
             </p>
             <div className="flex gap-2.5 mt-6">
               <button
@@ -298,10 +309,10 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/10 text-gold-dark text-[10px] font-semibold uppercase tracking-wider font-sans">
                     <Sparkles size={11} className="text-gold" />
-                    <span>Atelier Silhouette Specification</span>
+                    <span>Féroce Fashion Product</span>
                   </div>
                   <h2 className="font-sans font-bold text-lg sm:text-xl text-navy mt-0.5">
-                    {mode === 'create' ? 'Create New Atelier Silhouette' : `Edit: ${product?.name}`}
+                    {mode === 'create' ? 'Create New Product' : `Edit: ${product?.name}`}
                   </h2>
                 </div>
               </div>
@@ -609,7 +620,7 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
                     className="h-4 w-4 rounded accent-navy"
                   />
                   <span className="text-xs font-sans uppercase tracking-wider font-semibold text-navy">
-                    Mark as Atelier New Release
+                    Mark as New Release
                   </span>
                 </label>
               </div>
