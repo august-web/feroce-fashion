@@ -70,6 +70,7 @@ export async function POST(request: NextRequest) {
         max_uses: maxUses && Number.isInteger(maxUses) && maxUses > 0 ? maxUses : null,
         expires_at: expiresAt,
         description,
+        members_only: body.members_only !== false,
         active: body.active !== false,
       })
       .select()
