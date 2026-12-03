@@ -26,7 +26,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const mainImage =
     product.image_urls && product.image_urls.length > 0
       ? product.image_urls[0]
-      : '/images/products/Denim De Ville Collection/Blue & Gold/Denim De Ville Collection --Blue & Gold.jpg'
+      : '/images/products/Denim De Ville Collection/Blue %26 Gold/Denim De Ville Collection --Blue %26 Gold.jpg'
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault()
