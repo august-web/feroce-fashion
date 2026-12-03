@@ -1,18 +1,21 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { formatPrice } from '@/lib/types'
 import { useCartStore } from '@/store/cart'
-import { ArrowRight, ShieldCheck, Check, Sparkles, Lock } from 'lucide-react'
+import { ArrowRight, ShieldCheck, Check, Sparkles, Lock, X } from 'lucide-react'
 
 import type { CartItem } from '@/lib/types'
 
 export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) {
-  const { items: storeItems, subtotal } = useCartStore()
+  const { items: storeItems, subtotal, promoCode: storedPromoCode, setPromoCode: setStoredPromoCode } = useCartStore()
   const items = propItems || storeItems
-  const [promoCode, setPromoCode] = useState('')
-  const [promoApplied, setPromoApplied] = useState(false)
+  const [promoInput, setPromoInput] = useState(storedPromoCode || '')
+  const [promoMessage, setPromoMessage] = useState<string | null>(null)
+  const [promoError, setPromoError] = useState<string | null>(null)
+  const [discountCents, setDiscountCents] = useState(0)
+  const [applyingPromo, setApplyingPromo] = useState(false)
   const [checkingOut, setCheckingOut] = useState(false)
 
   const hasPreorders = items.some((i) => i.preorder)
@@ -29,14 +32,65 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
   const subtotalDollars = propItems
     ? propItems.reduce((acc, i) => acc + i.price * i.quantity, 0)
     : subtotal()
-  const shippingDollars = subtotalDollars >= 200 ? 0 : 15
-  const taxDollars = Math.round(subtotalDollars * 0.0825 * 100) / 100
-  const totalDollars = subtotalDollars + shippingDollars + taxDollars
+  const discountedSubtotalDollars = Math.max(0, subtotalDollars - discountCents / 100)
+  const shippingDollars = discountedSubtotalDollars >= 200 ? 0 : 15
+  const taxDollars = Math.round(discountedSubtotalDollars * 0.0825 * 100) / 100
+  const totalDollars = discountedSubtotalDollars + shippingDollars + taxDollars
+
+  const validatePromo = async (codeToCheck: string) => {
+    const trimmed = codeToCheck.trim().toUpperCase()
+    if (!trimmed || !items.length) return
+    setApplyingPromo(true)
+    setPromoError(null)
+    try {
+      const res = await fetch('/api/promo/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: trimmed,
+          items: items.map((i) => ({ productId: i.productId, quantity: i.quantity })),
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.valid) {
+        setDiscountCents(0)
+        setPromoMessage(null)
+        setPromoError(data.error || 'Invalid promo code.')
+        setStoredPromoCode(null)
+      } else {
+        setDiscountCents(Number(data.discountCents) || 0)
+        setPromoMessage(data.message || `${data.code} applied`)
+        setPromoError(null)
+        setPromoInput(data.code)
+        setStoredPromoCode(data.code)
+      }
+    } catch {
+      setPromoError('Could not verify promo code. Please try again.')
+    } finally {
+      setApplyingPromo(false)
+    }
+  }
+
+  useEffect(() => {
+    if (storedPromoCode && items.length > 0) {
+      validatePromo(storedPromoCode)
+    } else if (!storedPromoCode) {
+      setDiscountCents(0)
+      setPromoMessage(null)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items.length, subtotalDollars])
 
   const handleApplyPromo = () => {
-    if (promoCode.trim()) {
-      setPromoApplied(true)
-    }
+    validatePromo(promoInput)
+  }
+
+  const handleRemovePromo = () => {
+    setPromoInput('')
+    setPromoMessage(null)
+    setPromoError(null)
+    setDiscountCents(0)
+    setStoredPromoCode(null)
   }
 
   const handleCheckout = async () => {
@@ -57,6 +111,7 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
             color: item.color,
             quantity: item.quantity,
           })),
+          promoCode: storedPromoCode || undefined,
         }),
       })
 
@@ -139,6 +194,13 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
           </span>
         </div>
 
+        {discountCents > 0 && (
+          <div className="flex justify-between items-center text-emerald-700">
+            <span>Promo ({storedPromoCode})</span>
+            <span className="font-bold">-{formatPrice(discountCents / 100)}</span>
+          </div>
+        )}
+
         <div className="flex justify-between items-center text-navy/70">
           <span>Estimated Sales Tax (TX 8.25%)</span>
           <span className="font-bold text-navy">{formatPrice(taxDollars)}</span>
@@ -164,23 +226,45 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
         <div className="relative flex items-center">
           <input
             type="text"
-            value={promoCode}
-            onChange={(e) => setPromoCode(e.target.value)}
-            placeholder="Enter promo or gift code"
-            className="w-full rounded-full bg-white border border-gray-200/90 pl-5 pr-24 py-3.5 text-xs font-sans text-navy placeholder:text-navy/35 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy shadow-xs transition-all duration-200 min-h-[46px]"
+            value={promoInput}
+            onChange={(e) => setPromoInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                handleApplyPromo()
+              }
+            }}
+            placeholder="Enter promo code (e.g. HANDMADE)"
+            className="w-full rounded-full bg-white border border-gray-200/90 pl-5 pr-24 py-3.5 text-xs font-sans text-navy placeholder:text-navy/35 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy shadow-xs transition-all duration-200 min-h-[46px] uppercase"
           />
           <button
             type="button"
             onClick={handleApplyPromo}
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#4A4D52] hover:bg-navy text-white rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs"
+            disabled={applyingPromo}
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#4A4D52] hover:bg-navy text-white rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs disabled:opacity-50"
           >
-            Apply
+            {applyingPromo ? '...' : 'Apply'}
           </button>
         </div>
-        {promoApplied && (
-          <p className="mt-2 text-[11px] text-emerald-700 font-medium font-sans flex items-center gap-1 pl-2">
-            <Check size={12} strokeWidth={2.5} />
-            Promo applied successfully
+        {promoMessage && (
+          <div className="mt-2 flex items-center justify-between text-[11px] text-emerald-700 font-medium font-sans pl-2 pr-1">
+            <span className="flex items-center gap-1">
+              <Check size={12} strokeWidth={2.5} />
+              {promoMessage}
+            </span>
+            <button
+              type="button"
+              onClick={handleRemovePromo}
+              className="text-navy/45 hover:text-navy inline-flex items-center gap-0.5 cursor-pointer"
+              aria-label="Remove promo code"
+            >
+              <X size={12} />
+            </button>
+          </div>
+        )}
+        {promoError && (
+          <p className="mt-2 text-[11px] text-rose-600 font-medium font-sans pl-2">
+            {promoError}
           </p>
         )}
       </div>
