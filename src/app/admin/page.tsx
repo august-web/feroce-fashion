@@ -17,8 +17,8 @@ import {
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Atelier Dashboard — FÉROCE Admin',
-  description: 'FÉROCE Dallas atelier operations and performance command center.',
+  title: 'Féroce Fashion Dashboard — Admin',
+  description: 'Féroce Fashion Dallas operations and performance command center.',
 }
 
 async function getStats() {
@@ -87,13 +87,18 @@ async function getStats() {
       o.notes?.toLowerCase().includes('preorder'),
   )
 
+  const activeOrderCount = orders.filter((o) => o.status !== 'cancelled').length
+  const inStockProducts = products.filter((p) => p.active && !p.preorder && p.stock > 0).length
+
   return {
     revenue: totalRevenue,
     orderCount: orders.length,
+    activeOrderCount,
     preorderCount: preorderOrders.length,
     customerCount: customers.length,
     productCount: products.length,
     activeProducts: products.filter((p) => p.active).length,
+    inStockProducts,
     preorderProducts: products.filter((p) => p.preorder).length,
     recentOrders: orders.slice(0, 8),
     itemsByOrder,
@@ -106,7 +111,7 @@ export default async function AdminDashboard() {
 
   const statCards = [
     {
-      label: 'Gross Atelier Revenue',
+      label: 'Gross Revenue',
       value: formatPrice(stats.revenue),
       subtext: 'Settled via Stripe payments',
       icon: DollarSign,
@@ -115,23 +120,23 @@ export default async function AdminDashboard() {
     {
       label: 'Orders & Allocations',
       value: stats.orderCount.toString(),
-      subtext: `${stats.preorderCount} Pre-Order Allocations`,
+      subtext: `${stats.activeOrderCount} active · ${stats.preorderCount} pre-order${stats.preorderCount === 1 ? '' : 's'}`,
       icon: ShoppingBag,
-      pill: 'Active',
+      pill: stats.activeOrderCount > 0 ? 'Active' : 'All-Time',
     },
     {
-      label: 'The Circle Members',
+      label: 'Registered Customers',
       value: stats.customerCount.toString(),
-      subtext: 'Registered client accounts',
+      subtext: 'Féroce Fashion accounts',
       icon: Users,
       pill: 'Clients',
     },
     {
       label: 'Catalog & Inventory',
       value: stats.activeProducts.toString(),
-      subtext: `${stats.preorderProducts} Made-to-Order drops`,
+      subtext: `${stats.preorderProducts} Pre-Order · ${stats.inStockProducts} Ready-to-Ship`,
       icon: Package,
-      pill: 'In Stock',
+      pill: `${stats.inStockProducts} In Stock`,
     },
   ]
 
@@ -143,16 +148,16 @@ export default async function AdminDashboard() {
           {/* Pill Badge */}
           <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-[#F6F6F8] border border-gray-200/80 text-[11px] font-semibold tracking-wider uppercase text-navy/70 mb-4 sm:mb-5 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gold inline-block" />
-            Atelier Management · Dallas, TX
+            Féroce Fashion Management · Dallas, TX
           </div>
 
           {/* Large display heading */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-bold text-navy tracking-[-0.035em] leading-[1.05]">
-            Atelier Operations & Performance
+            Féroce Fashion Operations & Performance
           </h1>
 
           <p className="mt-4 text-sm sm:text-base text-navy/60 max-w-2xl leading-relaxed font-normal">
-            Real-time Dallas workshop activity, pre-order reservation allocations, and client dispatch registry.
+            Real-time Féroce Fashion store activity, pre-order allocations, and client dispatch registry.
           </p>
         </div>
 
@@ -251,8 +256,10 @@ export default async function AdminDashboard() {
                   </div>
 
                   <div>
-                    <p className="font-sans font-bold text-sm text-navy">{addr?.fullName || addr?.name || 'Client'}</p>
-                    <p className="text-[11px] text-navy/55 mt-0.5">{addr?.city || 'Dallas'}, {addr?.state || 'TX'}</p>
+                    <p className="font-sans font-bold text-sm text-navy">{addr?.fullName || addr?.name || 'Guest Client'}</p>
+                    <p className="text-[11px] text-navy/55 mt-0.5">
+                      {[addr?.city, addr?.state].filter(Boolean).join(', ') || addr?.email || 'Address pending'}
+                    </p>
                   </div>
 
                   <div className="text-[11px] text-navy/70 border-t border-gray-200/60 pt-2.5 space-y-0.5">
@@ -280,7 +287,7 @@ export default async function AdminDashboard() {
         </div>
       )}
 
-      {/* ── Recent Atelier Orders & Pre-Order Allocations Table ── */}
+      {/* ── Recent Orders & Pre-Order Allocations Table ── */}
       <div className="rounded-[32px] sm:rounded-[40px] bg-white border border-gray-200/80 p-6 sm:p-8 shadow-[0_8px_32px_rgba(0,0,0,0.02)] space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-gray-100">
           <div>
@@ -339,15 +346,15 @@ export default async function AdminDashboard() {
                       </td>
                       <td className="px-5 py-4">
                         <p className="font-semibold text-xs text-navy">
-                          {addr?.fullName || addr?.name || 'Circle Guest'}
+                          {addr?.fullName || addr?.name || 'Guest Client'}
                         </p>
                         <p className="text-[10px] text-navy/45 mt-0.5 truncate max-w-[150px]">
-                          {addr?.city ? `${addr.city}, ${addr.state || 'TX'}` : 'Dallas, TX'}
+                          {[addr?.city, addr?.state].filter(Boolean).join(', ') || addr?.email || 'No address on file'}
                         </p>
                       </td>
                       <td className="px-5 py-4 hidden md:table-cell text-xs text-navy/70 max-w-[200px] truncate">
                         {items.length === 0 ? (
-                          '1× Atelier Handbag'
+                          <span className="text-navy/40 italic">Order details unavailable</span>
                         ) : (
                           items.map((i) => `${i.quantity}× ${i.name}`).join(', ')
                         )}
@@ -356,7 +363,7 @@ export default async function AdminDashboard() {
                         {isPreorder ? (
                           <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-amber-50 border border-amber-200/80 text-[10px] font-bold uppercase tracking-wider text-amber-900 shadow-2xs">
                             <Sparkles size={10} className="text-amber-600" />
-                            ✦ Pre-Order
+                            Pre-Order
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold uppercase tracking-wider text-emerald-800 shadow-2xs">
