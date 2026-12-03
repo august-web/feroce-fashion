@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { createClient as createServerSupabase } from '@/lib/supabase/server'
 import { evaluatePromoCode } from '@/lib/promo'
 
 interface ValidateRequestItem {
@@ -9,6 +10,19 @@ interface ValidateRequestItem {
 
 export async function POST(request: NextRequest) {
   try {
+    const authClient = await createServerSupabase()
+    const { data: { user } } = await authClient.auth.getUser()
+    if (!user) {
+      return NextResponse.json(
+        {
+          valid: false,
+          requiresAuth: true,
+          error: 'Please sign in or create an account to use promo offers.',
+        },
+        { status: 401 },
+      )
+    }
+
     const { code, items }: { code?: string; items?: ValidateRequestItem[] } = await request.json()
 
     if (!code || !code.trim()) {
@@ -57,9 +71,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ valid: false, error: 'No eligible active items found in bag.' }, { status: 400 })
     }
 
-    const result = await evaluatePromoCode(code, lines)
+    const result = await evaluatePromoCode(code, lines, { userId: user.id })
     if (!result.valid) {
-      return NextResponse.json({ valid: false, error: result.error }, { status: 400 })
+      return NextResponse.json(
+        { valid: false, error: result.error, requiresAuth: result.requiresAuth },
+        { status: result.requiresAuth ? 401 : 400 },
+      )
     }
 
     return NextResponse.json({
