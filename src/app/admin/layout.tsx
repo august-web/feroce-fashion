@@ -23,8 +23,8 @@ const NAV_ITEMS = [
   { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
   { label: 'Products & Inventory', href: '/admin/products', icon: Package },
   { label: 'Orders & Pre-Orders', href: '/admin/orders', icon: ShoppingBag },
-  { label: 'The Circle Clients', href: '/admin/customers', icon: Users },
-  { label: 'Atelier Emails', href: '/admin/emails', icon: Mail },
+  { label: 'Customers', href: '/admin/customers', icon: Users },
+  { label: 'Emails & Broadcasts', href: '/admin/emails', icon: Mail },
   { label: 'Key Access & Settings', href: '/admin/settings', icon: Settings, tab: false },
 ]
 
@@ -108,7 +108,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           >
             <div className="flex items-center gap-2">
               <ArrowLeft size={14} />
-              <span>Return to Boutique</span>
+              <span>Return to Storefront</span>
             </div>
             <ExternalLink size={12} className="text-navy/40" />
           </Link>
@@ -118,7 +118,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             className="flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs font-semibold text-navy/60 hover:text-red-600 hover:bg-red-50 transition-colors w-full cursor-pointer"
           >
             <LogOut size={14} />
-            <span>Director Sign Out</span>
+            <span>Admin Sign Out</span>
           </button>
         </div>
       </aside>
@@ -187,14 +187,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               className="text-xs font-semibold text-navy/70 hover:text-navy flex items-center gap-1.5 py-1"
             >
               <ArrowLeft size={13} />
-              <span>Boutique</span>
+              <span>Storefront</span>
             </Link>
             <button
               onClick={handleSignOut}
               className="text-xs font-semibold text-red-600 flex items-center gap-1.5 py-1 cursor-pointer"
             >
               <LogOut size={13} />
-              <span>Director Sign Out</span>
+              <span>Admin Sign Out</span>
             </button>
           </div>
         </div>
