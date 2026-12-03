@@ -151,3 +151,15 @@ input:focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 2px;
 }
+
+/* ── Native Modal Dialog Scroll Containment & Backdrop ── */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(10, 17, 40, 0.45);
+  backdrop-filter: blur(6px);
+}
