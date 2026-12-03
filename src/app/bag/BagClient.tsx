@@ -73,7 +73,7 @@ const RELATED: Product[] = [
     slug: 'denim-de-ville-cream-gold',
     description: 'Signature cream and gold denim edition.',
     price: 350,
-    image_urls: ['/images/products/Denim De Ville Collection/Cream & Gold/Preview 1.jpg'],
+    image_urls: ['/images/products/Denim De Ville Collection/Cream %26 Gold/Preview 1.jpg'],
     color: 'Cream & Gold',
     stock: 50,
     active: true,
