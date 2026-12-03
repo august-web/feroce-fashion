@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { createClient } from '@supabase/supabase-js'
+import { createClient as createServerSupabase } from '@/lib/supabase/server'
 import { getStripe } from '@/lib/stripe'
 
 // The client only sends productId + quantity (+ optional color preference).
@@ -85,11 +86,20 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    let currentUserId: string | null = null
+    try {
+      const authClient = await createServerSupabase()
+      const { data: { user } } = await authClient.auth.getUser()
+      currentUserId = user?.id ?? null
+    } catch {
+      // Guest checkout continues with user_id: null
+    }
+
     // Create the order first (pending) so the webhook can find it.
     const { data: order, error: orderError } = await supabase
       .from('orders')
       .insert({
-        user_id: null,
+        user_id: currentUserId,
         payment_method: 'card',
         payment_provider: 'stripe',
         total: 0,
