@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { useCartStore } from '@/store/cart'
@@ -17,6 +17,11 @@ const FREE_SHIPPING_THRESHOLD = 200
 export function MiniCartDrawer({ open: propOpen, onClose: propOnClose }: MiniCartDrawerProps = {}) {
   const { items, subtotal, updateQuantity, removeItem, isMiniCartOpen, closeMiniCart } = useCartStore()
   const drawerRef = useRef<HTMLDivElement>(null)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const open = propOpen !== undefined ? propOpen : isMiniCartOpen
   const onClose = propOnClose || closeMiniCart
@@ -43,7 +48,7 @@ export function MiniCartDrawer({ open: propOpen, onClose: propOnClose }: MiniCar
   const hasPreorders = items.some((i) => i.preorder)
   const allPreorders = items.length > 0 && items.every((i) => i.preorder)
 
-  if (typeof window === 'undefined') return null
+  if (!mounted) return null
 
   return createPortal(
     <>
