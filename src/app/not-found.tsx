@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className='relative bg-navy min-h-[85vh] flex items-center justify-center overflow-hidden'>
+    <section className='relative bg-navy dark:border-y dark:border-gold/20 min-h-[85vh] flex items-center justify-center overflow-hidden'>
       {/* Background logo watermark */}
       <div className='absolute inset-0 flex items-center justify-center opacity-[0.04]'>
         <img src='/logo.png' alt='' className='h-64 w-64 md:h-96 md:w-96 object-contain' />
