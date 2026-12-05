@@ -50,26 +50,26 @@ function SuccessContent() {
   }, [cleared, clearCart, sessionId, orderNumber])
 
   return (
-    <section className="bg-white min-h-[85vh] flex items-center justify-center py-20 px-4">
+    <section className="bg-white dark:bg-[#070C1B] min-h-[85vh] flex items-center justify-center py-20 px-4">
       <div className="max-w-2xl w-full text-center">
         {/* Container Card */}
-        <div className="rounded-[36px] sm:rounded-[44px] bg-[#F6F6F8] border border-gray-200/80 p-8 sm:p-14 shadow-[0_8px_40px_rgba(0,0,0,0.03)] space-y-6">
+        <div className="rounded-[36px] sm:rounded-[44px] bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-white/10 p-8 sm:p-14 shadow-[0_8px_40px_rgba(0,0,0,0.03)] space-y-6">
           {/* Emblem / Icon */}
           <div className="flex justify-center">
-            <div className="relative w-20 h-20 rounded-full bg-white border border-gray-200 flex items-center justify-center shadow-xs">
+            <div className="relative w-20 h-20 rounded-full bg-white dark:bg-[#0A1128] border border-gray-200 dark:border-white/15 flex items-center justify-center shadow-xs">
               {isPreorder || isSplitPreorder ? (
                 <Sparkles size={32} className="text-gold" />
               ) : (
-                <CheckCircle2 size={32} className="text-emerald-700" />
+                <CheckCircle2 size={32} className="text-emerald-700 dark:text-emerald-400" />
               )}
-              <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-navy text-white flex items-center justify-center text-[10px] font-bold">
+              <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-navy dark:bg-gold text-white dark:text-navy flex items-center justify-center text-[10px] font-bold">
                 ✓
               </span>
             </div>
           </div>
 
           {/* Subtitle Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-white border border-gray-200/80 text-[11px] font-semibold tracking-wider uppercase text-navy/70 shadow-2xs">
+          <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-white dark:bg-[#0A1128] border border-gray-200/80 dark:border-white/15 text-[11px] font-semibold tracking-wider uppercase text-navy/70 dark:text-[#F4F1EA]/75 shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
             {isPreorder
               ? '• DALLAS ATELIER ALLOCATION SECURED'
@@ -79,16 +79,16 @@ function SuccessContent() {
           </div>
 
           {/* Headline */}
-          <h1 className="font-sans font-bold text-3xl sm:text-5xl text-navy tracking-[-0.035em]">
+          <h1 className="font-sans font-bold text-3xl sm:text-5xl text-navy dark:text-[#F4F1EA] tracking-[-0.035em]">
             {isPreorder ? 'Allocation Confirmed' : isSplitPreorder ? 'In-Stock Payment Confirmed' : 'Thank You for Your Order'}
           </h1>
 
           {/* Main Description */}
-          <p className="text-sm sm:text-base text-navy/70 font-sans max-w-lg mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-navy/70 dark:text-[#F4F1EA]/75 font-sans max-w-lg mx-auto leading-relaxed">
             {isPreorder ? (
               <>
                 Your limited Dallas atelier pre-order reservation is officially registered.{' '}
-                <strong className="text-navy font-bold">$0 was billed today.</strong> You will receive email notifications as our craftspeople begin bench production.
+                <strong className="text-navy dark:text-[#F4F1EA] font-bold">$0 was billed today.</strong> You will receive email notifications as our craftspeople begin bench production.
               </>
             ) : isSplitPreorder ? (
               <>
@@ -103,8 +103,8 @@ function SuccessContent() {
 
           {/* Order / Reservation Number Card */}
           {orderNumber && (
-            <div className="inline-block rounded-full bg-white border border-gray-200/90 px-6 py-2.5 shadow-2xs">
-              <p className="text-xs font-mono font-bold text-navy tracking-wide">
+            <div className="inline-block rounded-full bg-white dark:bg-[#0A1128] border border-gray-200/90 dark:border-white/15 px-6 py-2.5 shadow-2xs">
+              <p className="text-xs font-mono font-bold text-navy dark:text-[#F4F1EA] tracking-wide">
                 {isPreorder ? 'RESERVATION ' : 'ORDER '}
                 <span className="text-gold">
                   #{orderNumber.startsWith('RES-') ? orderNumber : orderNumber.slice(0, 8).toUpperCase()}
@@ -115,57 +115,57 @@ function SuccessContent() {
 
           {/* If Pre-Order: Dedicated Atelier Schedule Timeline */}
           {isSplitPreorder && preorderBalanceDue !== null && (
-            <div className="inline-block rounded-full bg-amber-50 border border-amber-200 px-6 py-2.5">
-              <p className="text-xs font-semibold text-amber-950">
+            <div className="inline-block rounded-full bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-400/30 px-6 py-2.5">
+              <p className="text-xs font-semibold text-amber-950 dark:text-amber-300">
                 Estimated pre-order balance at dispatch: {formatPrice(preorderBalanceDue)}
               </p>
             </div>
           )}
 
           {(isPreorder || isSplitPreorder) && (
-            <div className="rounded-[28px] bg-white border border-gray-200/80 p-6 sm:p-8 text-left space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-navy">
+            <div className="rounded-[28px] bg-white dark:bg-[#0A1128] border border-gray-200/80 dark:border-white/15 p-6 sm:p-8 text-left space-y-4">
+              <div className="flex items-center justify-between border-b border-gray-100 dark:border-white/10 pb-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-navy dark:text-[#F4F1EA]">
                   Dallas Atelier Production Schedule
                 </span>
-                <span className="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider">
+                <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
                   Slot Reserved
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-navy">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-navy dark:text-[#F4F1EA]">
                     <Clock size={13} className="text-gold" />
                     <span>Weeks 1–2</span>
                   </div>
-                  <p className="text-[11px] text-navy/60 leading-snug">
+                  <p className="text-[11px] text-navy/60 dark:text-[#F4F1EA]/65 leading-snug">
                     Material sourcing, custom hardware plating, and pattern cutting.
                   </p>
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-navy">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-navy dark:text-[#F4F1EA]">
                     <Sparkles size={13} className="text-gold" />
                     <span>Weeks 2–3</span>
                   </div>
-                  <p className="text-[11px] text-navy/60 leading-snug">
+                  <p className="text-[11px] text-navy/60 dark:text-[#F4F1EA]/65 leading-snug">
                     Hand-stitching, leather edge painting, and quality control inspection.
                   </p>
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-navy">
-                    <PackageCheck size={13} className="text-emerald-700" />
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-navy dark:text-[#F4F1EA]">
+                    <PackageCheck size={13} className="text-emerald-700 dark:text-emerald-400" />
                     <span>Weeks 3–4</span>
                   </div>
-                  <p className="text-[11px] text-navy/60 leading-snug">
+                  <p className="text-[11px] text-navy/60 dark:text-[#F4F1EA]/65 leading-snug">
                     Signature Dallas dust bag boxing and insured white-glove delivery.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-gray-100 flex items-center gap-2 text-[11px] text-navy/55">
+              <div className="pt-2 border-t border-gray-100 dark:border-white/10 flex items-center gap-2 text-[11px] text-navy/55 dark:text-[#F4F1EA]/60">
                 <Mail size={13} className="text-gold shrink-0" />
                 <span>
                   Prior to dispatch, you will receive a secure finalization link to complete dispatch payment.
@@ -178,21 +178,21 @@ function SuccessContent() {
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/shop"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#4A4D52] hover:bg-navy text-white rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-sm cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#4A4D52] hover:bg-navy dark:bg-gold dark:text-navy dark:hover:bg-[#F4F1EA] text-white rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-sm cursor-pointer"
             >
               <span>Explore Boutique</span>
               <ArrowRight size={14} />
             </Link>
             <Link
               href="/"
-              className="w-full sm:w-auto inline-flex items-center justify-center rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-wider text-navy bg-white border border-gray-200 hover:border-navy transition-all duration-300 cursor-pointer shadow-xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-wider text-navy dark:text-[#F4F1EA] bg-white dark:bg-[#0A1128] border border-gray-200 dark:border-white/15 hover:border-navy dark:hover:border-gold/50 transition-all duration-300 cursor-pointer shadow-xs"
             >
               Back to Home
             </Link>
           </div>
 
           {/* Trust Footer */}
-          <div className="pt-4 border-t border-gray-200/70 flex flex-wrap items-center justify-center gap-6 text-[11px] text-navy/50 font-sans">
+          <div className="pt-4 border-t border-gray-200/70 dark:border-white/10 flex flex-wrap items-center justify-center gap-6 text-[11px] text-navy/50 dark:text-[#F4F1EA]/55 font-sans">
             <div className="flex items-center gap-1.5">
               <ShieldCheck size={13} className="text-gold" />
               <span>Complimentary Dallas Dust Bag Included</span>
@@ -212,11 +212,11 @@ export default function CheckoutSuccessPage() {
   return (
     <Suspense
       fallback={
-        <section className="bg-white min-h-[85vh] flex items-center justify-center py-20 px-4">
+        <section className="bg-white dark:bg-[#070C1B] min-h-[85vh] flex items-center justify-center py-20 px-4">
           <div className="max-w-md w-full text-center">
-            <div className="h-16 w-16 bg-gray-100 rounded-full animate-pulse mx-auto mb-6" />
-            <div className="h-8 w-48 bg-gray-100 rounded-full animate-pulse mx-auto mb-4" />
-            <div className="h-4 w-64 bg-gray-100 rounded-full animate-pulse mx-auto" />
+            <div className="h-16 w-16 bg-gray-100 dark:bg-white/10 rounded-full animate-pulse mx-auto mb-6" />
+            <div className="h-8 w-48 bg-gray-100 dark:bg-white/10 rounded-full animate-pulse mx-auto mb-4" />
+            <div className="h-4 w-64 bg-gray-100 dark:bg-white/10 rounded-full animate-pulse mx-auto" />
           </div>
         </section>
       }
