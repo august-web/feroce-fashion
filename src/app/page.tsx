@@ -13,7 +13,7 @@ export default async function HomePage() {
   const products = await fetchProducts()
 
   return (
-    <div className="bg-white">
+    <div className="bg-white dark:bg-[#0A1128] transition-colors duration-300">
       {/* 1. High-Impact Editorial Hero + Value Pillars */}
       <HeroSection />
 
