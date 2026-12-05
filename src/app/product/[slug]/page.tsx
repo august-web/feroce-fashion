@@ -107,19 +107,19 @@ export default async function ProductPage({ params }: ProductPageProps) {
         ]}
       />
 
-      <div className="bg-white min-h-screen text-navy antialiased">
+      <div className="bg-white dark:bg-[#0A1128] min-h-screen text-navy dark:text-[#F4F1EA] antialiased">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-6 sm:py-10">
           {/* Breadcrumb Navigation */}
-          <nav className="mb-6 sm:mb-8 flex items-center gap-2 overflow-x-auto scrollbar-hide text-[11px] font-semibold text-navy/50 uppercase tracking-wider">
-            <Link href="/" className="hover:text-navy transition-colors">Home</Link>
-            <span className="text-gray-300">/</span>
-            <Link href="/shop" className="hover:text-navy transition-colors">Shop</Link>
-            <span className="text-gray-300">/</span>
-            <Link href={`/shop/${categorySlug}`} className="hover:text-navy transition-colors">
+          <nav className="mb-6 sm:mb-8 flex items-center gap-2 overflow-x-auto scrollbar-hide text-[11px] font-semibold text-navy/50 dark:text-[#F4F1EA]/55 uppercase tracking-wider">
+            <Link href="/" className="hover:text-navy dark:hover:text-[#F4F1EA] transition-colors">Home</Link>
+            <span className="text-gray-300 dark:text-white/25">/</span>
+            <Link href="/shop" className="hover:text-navy dark:hover:text-[#F4F1EA] transition-colors">Shop</Link>
+            <span className="text-gray-300 dark:text-white/25">/</span>
+            <Link href={`/shop/${categorySlug}`} className="hover:text-navy dark:hover:text-[#F4F1EA] transition-colors">
               {categoryName}
             </Link>
-            <span className="text-gray-300">/</span>
-            <span className="text-navy truncate max-w-[200px]">{product.name}</span>
+            <span className="text-gray-300 dark:text-white/25">/</span>
+            <span className="text-navy dark:text-[#F4F1EA] truncate max-w-[200px]">{product.name}</span>
           </nav>
 
           {/* Product Client Layout */}
@@ -130,19 +130,19 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
           {/* Complete the Look / Related Creations */}
           {related.length > 0 && (
-            <div className="mt-16 sm:mt-24 border-t border-gray-100 pt-12 sm:pt-16">
+            <div className="mt-16 sm:mt-24 border-t border-gray-100 dark:border-white/10 pt-12 sm:pt-16">
               <div className="mb-8 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6F6F8] border border-gray-200/80 text-[11px] font-semibold tracking-wider uppercase text-navy/70 mb-3">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-white/15 text-[11px] font-semibold tracking-wider uppercase text-navy/70 dark:text-[#F4F1EA]/75 mb-3">
                     Curated Pairings
                   </div>
-                  <h2 className="text-2xl sm:text-4xl font-sans font-bold text-navy tracking-tight">
+                  <h2 className="text-2xl sm:text-4xl font-sans font-bold text-navy dark:text-[#F4F1EA] tracking-tight">
                     Complete the Look
                   </h2>
                 </div>
                 <Link
                   href="/shop"
-                  className="text-xs font-semibold text-navy hover:text-gold uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
+                  className="text-xs font-semibold text-navy dark:text-[#F4F1EA] hover:text-gold uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
                 >
                   View Full Catalog →
                 </Link>
