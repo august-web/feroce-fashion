@@ -49,7 +49,7 @@ export default function FAQPage() {
   return (
     <>
       <FaqJsonLd items={faqItems} />
-      <main className="min-h-screen bg-white">
+      <main className="min-h-screen bg-white dark:bg-[#070C1B]">
       <section className="relative h-[40vh] min-h-[280px] flex items-end">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'url(/images/about-hero.jpg)' }} />
         <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/50 to-transparent" />
@@ -63,22 +63,22 @@ export default function FAQPage() {
       <section className="max-w-3xl mx-auto px-6 py-16 md:py-24">
         <div className="space-y-0">
           {faqs.map((faq, i) => (
-            <details key={i} className="group border-b border-line">
+            <details key={i} className="group border-b border-line dark:border-white/10">
               <summary className="flex items-center justify-between py-6 cursor-pointer list-none">
-                <h3 className="font-serif text-lg md:text-xl text-navy pr-4">{faq.q}</h3>
-                <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center text-navy transition-transform duration-200 group-open:rotate-45 text-2xl font-light">+</span>
+                <h3 className="font-serif text-lg md:text-xl text-navy dark:text-[#F4F1EA] pr-4">{faq.q}</h3>
+                <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center text-navy dark:text-[#F4F1EA] transition-transform duration-200 group-open:rotate-45 text-2xl font-light">+</span>
               </summary>
-              <p className="text-[#6b6b6b] text-sm leading-relaxed pb-6">{faq.a}</p>
+              <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm leading-relaxed pb-6">{faq.a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <section className="bg-cream py-16 md:py-20">
+      <section className="bg-cream dark:bg-[#0A1128] py-16 md:py-20">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="font-serif text-2xl md:text-3xl text-navy mb-4">Still Have Questions?</h2>
-          <p className="text-[#6b6b6b] text-sm mb-8">We&apos;re here to help. Reach out and we&apos;ll get back to you within 24 hours.</p>
-          <Link href="/contact" className="btn-primary">CONTACT US</Link>
+          <h2 className="font-serif text-2xl md:text-3xl text-navy dark:text-[#F4F1EA] mb-4">Still Have Questions?</h2>
+          <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm mb-8">We&apos;re here to help. Reach out and we&apos;ll get back to you within 24 hours.</p>
+          <Link href="/contact" className="btn-primary dark:bg-gold dark:text-navy dark:hover:bg-[#F4F1EA]">CONTACT US</Link>
         </div>
       </section>
     </main>
