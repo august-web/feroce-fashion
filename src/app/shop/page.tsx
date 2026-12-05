@@ -59,7 +59,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         numberOfItems={products.length}
       />
 
-      <div className="bg-white min-h-screen text-navy antialiased">
+      <div className="bg-white dark:bg-[#0A1128] min-h-screen text-navy dark:text-[#F4F1EA] antialiased">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-8 sm:py-12">
           {/* 1. Shop Header */}
           <ShopHeader
@@ -70,7 +70,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           />
 
           {/* 2. Top Filter Bar & Quick Pills */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-gray-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-gray-100 dark:border-white/10">
             {/* Quick Category Pills */}
             <Suspense fallback={null}>
               <FilterPills categories={allCategories} activeSlug={categories.length === 1 ? categories[0] : null} />
@@ -107,7 +107,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           </div>
 
           {/* 4. Atelier Pre-Order Banner */}
-          <div className="mt-16 sm:mt-24 rounded-[32px] sm:rounded-[44px] bg-[#0A1128] text-white p-8 sm:p-14 lg:p-16 text-center relative overflow-hidden shadow-xl">
+          <div className="mt-16 sm:mt-24 rounded-[32px] sm:rounded-[44px] bg-[#0A1128] dark:border dark:border-gold/20 text-white p-8 sm:p-14 lg:p-16 text-center relative overflow-hidden shadow-xl">
             {/* Subtle Watermark */}
             <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
               <img
