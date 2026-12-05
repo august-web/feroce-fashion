@@ -64,9 +64,9 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
   const modelFileInputRef = useRef<HTMLInputElement>(null)
 
   const inputClass =
-    'w-full rounded-2xl border border-gray-200/90 bg-[#FBFBFC] px-4 py-3 text-sm text-navy placeholder:text-gray-400 focus:bg-white focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all font-sans'
+    'w-full rounded-2xl border border-gray-200/90 dark:border-white/15 bg-[#FBFBFC] dark:bg-[#0A1128] px-4 py-3 text-sm text-navy dark:text-[#F4F1EA] placeholder:text-gray-400 dark:placeholder:text-[#F4F1EA]/40 focus:bg-white dark:focus:bg-[#0A1128] focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all font-sans'
   const labelClass =
-    'block text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 font-semibold mb-2'
+    'block text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 dark:text-[#F4F1EA]/65 font-semibold mb-2'
 
   const handleImageUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -174,7 +174,7 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
       type="button"
       onClick={() => inputRef.current?.click()}
       disabled={uploading}
-      className="h-20 w-20 rounded-2xl border-2 border-dashed border-gray-200 hover:border-gold bg-[#FBFBFC] hover:bg-gold/5 flex flex-col items-center justify-center text-navy/40 hover:text-gold transition-all disabled:opacity-50 group cursor-pointer"
+      className="h-20 w-20 rounded-2xl border-2 border-dashed border-gray-200 dark:border-white/15 hover:border-gold bg-[#FBFBFC] dark:bg-[#0A1128] hover:bg-gold/5 dark:hover:bg-gold/10 flex flex-col items-center justify-center text-navy/40 dark:text-[#F4F1EA]/45 hover:text-gold transition-all disabled:opacity-50 group cursor-pointer"
     >
       {uploading ? (
         <svg className="w-5 h-5 animate-spin" viewBox="0 0 24 24">
@@ -213,9 +213,9 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
             setHasSale(false)
             setIsPreorder(false)
           }}
-          className="inline-flex items-center gap-2 bg-[#4A4D52] hover:bg-navy text-white text-xs font-semibold uppercase tracking-wider rounded-full px-6 py-2.5 transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#4A4D52] hover:bg-navy dark:bg-gold dark:text-navy dark:hover:bg-[#F4F1EA] text-white text-xs font-semibold uppercase tracking-wider rounded-full px-6 py-2.5 transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] cursor-pointer"
         >
-          <Plus size={14} className="text-gold" />
+          <Plus size={14} className="text-gold dark:text-navy" />
           <span>Add Piece</span>
         </button>
       ) : (
@@ -228,14 +228,14 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
               setHasSale(!!product?.compare_at_price)
               setIsPreorder(!!product?.preorder)
             }}
-            className="px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-navy/70 hover:text-navy bg-[#F6F6F8] hover:bg-gray-200 transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-navy/70 dark:text-[#F4F1EA]/75 hover:text-navy dark:hover:text-[#F4F1EA] bg-[#F6F6F8] dark:bg-[#111A36] hover:bg-gray-200 dark:hover:bg-[#172347] transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <Pencil size={12} />
             <span>Edit</span>
           </button>
           <button
             onClick={() => setShowDeleteConfirm(true)}
-            className="px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-red-600 hover:text-white bg-red-50 hover:bg-red-600 transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-red-600 dark:text-rose-300 hover:text-white bg-red-50 dark:bg-rose-500/15 hover:bg-red-600 dark:hover:bg-rose-600 transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <Trash2 size={12} />
             <span>Delete</span>
@@ -245,13 +245,13 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
 
       {/* Delete Confirmation Modal */}
       {showDeleteConfirm && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-navy/40 backdrop-blur-md animate-in fade-in">
-          <div className="bg-white rounded-[32px] p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl border border-gray-100 animate-in zoom-in-95">
-            <div className="w-14 h-14 rounded-full bg-red-50 text-red-600 mx-auto flex items-center justify-center mb-4 border border-red-100">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-navy/40 dark:bg-black/70 backdrop-blur-md animate-in fade-in">
+          <div className="bg-white dark:bg-[#111A36] rounded-[32px] p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl border border-gray-100 dark:border-white/15 animate-in zoom-in-95">
+            <div className="w-14 h-14 rounded-full bg-red-50 dark:bg-rose-500/15 text-red-600 dark:text-rose-300 mx-auto flex items-center justify-center mb-4 border border-red-100 dark:border-rose-400/30">
               <AlertTriangle size={24} />
             </div>
-            <h3 className="font-sans font-bold text-lg text-navy tracking-tight">Remove Product?</h3>
-            <p className="text-xs text-navy/60 mt-2 leading-relaxed font-sans">
+            <h3 className="font-sans font-bold text-lg text-navy dark:text-[#F4F1EA] tracking-tight">Remove Product?</h3>
+            <p className="text-xs text-navy/60 dark:text-[#F4F1EA]/65 mt-2 leading-relaxed font-sans">
               Are you sure you want to permanently remove <strong>{product?.name}</strong> from the
               FÉROCE Fashion catalog?
             </p>
@@ -259,7 +259,7 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
               <button
                 type="button"
                 onClick={() => setShowDeleteConfirm(false)}
-                className="flex-1 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F6F6F8] hover:bg-gray-200 text-navy transition-all cursor-pointer"
+                className="flex-1 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F6F6F8] dark:bg-[#172347] hover:bg-gray-200 dark:hover:bg-white/15 text-navy dark:text-[#F4F1EA] transition-all cursor-pointer"
               >
                 Cancel
               </button>
@@ -296,10 +296,10 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
 
       {/* Create / Edit Modal */}
       {open && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-navy/40 backdrop-blur-md animate-in fade-in">
-          <div className="bg-white rounded-[32px] sm:rounded-[36px] border border-gray-100 w-full max-w-2xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-navy/40 dark:bg-black/70 backdrop-blur-md animate-in fade-in">
+          <div className="bg-white dark:bg-[#0A1128] rounded-[32px] sm:rounded-[36px] border border-gray-100 dark:border-white/15 w-full max-w-2xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95">
             {/* Header with Authentic Emblem */}
-            <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
+            <div className="px-6 py-5 border-b border-gray-100 dark:border-white/10 flex items-center justify-between bg-white dark:bg-[#0A1128] shrink-0">
               <div className="flex items-center gap-3">
                 <img
                   src="/images/feroce-emblem.png"
@@ -307,11 +307,11 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
                   className="w-9 h-9 object-contain drop-shadow-xs"
                 />
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/10 text-gold-dark text-[10px] font-semibold uppercase tracking-wider font-sans">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/10 dark:bg-gold/15 text-gold-dark dark:text-gold text-[10px] font-semibold uppercase tracking-wider font-sans">
                     <Sparkles size={11} className="text-gold" />
                     <span>Féroce Fashion Product</span>
                   </div>
-                  <h2 className="font-sans font-bold text-lg sm:text-xl text-navy mt-0.5">
+                  <h2 className="font-sans font-bold text-lg sm:text-xl text-navy dark:text-[#F4F1EA] mt-0.5">
                     {mode === 'create' ? 'Create New Product' : `Edit: ${product?.name}`}
                   </h2>
                 </div>
@@ -319,7 +319,7 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="w-9 h-9 rounded-full bg-[#F6F6F8] hover:bg-gray-200 text-navy/60 hover:text-navy flex items-center justify-center transition-all cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#F6F6F8] dark:bg-[#111A36] hover:bg-gray-200 dark:hover:bg-[#172347] text-navy/60 dark:text-[#F4F1EA]/65 hover:text-navy dark:hover:text-[#F4F1EA] flex items-center justify-center transition-all cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -328,13 +328,13 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
             {/* Form */}
             <form onSubmit={handleSave} className="overflow-y-auto p-6 sm:p-8 space-y-6 flex-1">
               {/* Product Images (Catalog) */}
-              <div className="bg-[#F6F6F8] rounded-[24px] p-5 border border-gray-200/60">
+              <div className="bg-[#F6F6F8] dark:bg-[#111A36] rounded-[24px] p-5 border border-gray-200/60 dark:border-white/10">
                 <label className={labelClass}>Catalog Photography (Studio Front & Hardware)</label>
                 <div className="flex flex-wrap gap-2.5 mt-2">
                   {imageUrls.map((url, i) => (
                     <div
                       key={i}
-                      className="relative h-20 w-20 rounded-2xl bg-white border border-gray-200 overflow-hidden group shadow-xs"
+                      className="relative h-20 w-20 rounded-2xl bg-white dark:bg-[#0A1128] border border-gray-200 dark:border-white/15 overflow-hidden group shadow-xs"
                     >
                       <img src={url} alt="" className="h-full w-full object-cover" />
                       <button
@@ -356,19 +356,19 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
                   onChange={(e) => handleImageUpload(e, 'catalog')}
                   className="hidden"
                 />
-                <p className="text-[11px] text-navy/40 mt-2 font-sans">
+                <p className="text-[11px] text-navy/40 dark:text-[#F4F1EA]/45 mt-2 font-sans">
                   Primary studio piece images shown on the shop catalog canvas.
                 </p>
               </div>
 
               {/* Model Images (Lifestyle) */}
-              <div className="bg-[#F6F6F8] rounded-[24px] p-5 border border-gray-200/60">
+              <div className="bg-[#F6F6F8] dark:bg-[#111A36] rounded-[24px] p-5 border border-gray-200/60 dark:border-white/10">
                 <label className={labelClass}>Lifestyle & Editorial Photography</label>
                 <div className="flex flex-wrap gap-2.5 mt-2">
                   {modelImageUrls.map((url, i) => (
                     <div
                       key={i}
-                      className="relative h-20 w-20 rounded-2xl bg-white border border-gray-200 overflow-hidden group shadow-xs"
+                      className="relative h-20 w-20 rounded-2xl bg-white dark:bg-[#0A1128] border border-gray-200 dark:border-white/15 overflow-hidden group shadow-xs"
                     >
                       <img src={url} alt="" className="h-full w-full object-cover" />
                       <button
@@ -390,7 +390,7 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
                   onChange={(e) => handleImageUpload(e, 'model')}
                   className="hidden"
                 />
-                <p className="text-[11px] text-navy/40 mt-2 font-sans">
+                <p className="text-[11px] text-navy/40 dark:text-[#F4F1EA]/45 mt-2 font-sans">
                   Dallas lookbook shots and model styling angles.
                 </p>
               </div>
@@ -452,9 +452,9 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
                       name="color_hex"
                       type="color"
                       defaultValue={product?.color_hex || '#0A1128'}
-                      className="h-11 w-14 rounded-xl border border-gray-200 cursor-pointer p-0.5 bg-white"
+                      className="h-11 w-14 rounded-xl border border-gray-200 dark:border-white/15 cursor-pointer p-0.5 bg-white dark:bg-[#111A36]"
                     />
-                    <span className="text-xs text-navy/55 font-mono">Hex Swatch</span>
+                    <span className="text-xs text-navy/55 dark:text-[#F4F1EA]/60 font-mono">Hex Swatch</span>
                   </div>
                 </div>
               </div>
@@ -490,8 +490,8 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
               <div
                 className={`rounded-[24px] p-5 border transition-all ${
                   isPreorder
-                    ? 'bg-amber-500/5 border-amber-300'
-                    : 'bg-[#F6F6F8] border-gray-200/80'
+                    ? 'bg-amber-500/5 dark:bg-amber-500/15 border-amber-300 dark:border-amber-400/35'
+                    : 'bg-[#F6F6F8] dark:bg-[#111A36] border-gray-200/80 dark:border-white/10'
                 }`}
               >
                 <label className="flex items-center justify-between cursor-pointer">
@@ -503,17 +503,19 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
                       className="h-4 w-4 rounded-full accent-[#D4AF37] cursor-pointer"
                     />
                     <div>
-                      <div className="text-xs font-sans uppercase tracking-wider font-bold text-navy">
+                      <div className="text-xs font-sans uppercase tracking-wider font-bold text-navy dark:text-[#F4F1EA]">
                         ✦ Made-to-Order Pre-Order Fulfillment
                       </div>
-                      <div className="text-[11px] text-navy/60 mt-0.5 font-sans">
+                      <div className="text-[11px] text-navy/60 dark:text-[#F4F1EA]/65 mt-0.5 font-sans">
                         Piece is crafted upon order allocation. Checkout skips physical inventory barriers.
                       </div>
                     </div>
                   </div>
                   <span
                     className={`text-[10px] font-sans uppercase tracking-wider px-3 py-1 rounded-full font-bold ${
-                      isPreorder ? 'bg-amber-100 text-amber-900' : 'bg-gray-200/70 text-navy/60'
+                      isPreorder
+                        ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300'
+                        : 'bg-gray-200/70 dark:bg-white/10 text-navy/60 dark:text-[#F4F1EA]/65'
                     }`}
                   >
                     {isPreorder ? 'Pre-Order Active' : 'Standard Stock'}
@@ -522,7 +524,7 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
               </div>
 
               {/* Sale Strikethrough Card */}
-              <div className="rounded-[24px] p-5 bg-[#F6F6F8] border border-gray-200/80 space-y-3">
+              <div className="rounded-[24px] p-5 bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-white/10 space-y-3">
                 <label className="flex items-center justify-between cursor-pointer">
                   <div className="flex items-center gap-3">
                     <input
@@ -531,7 +533,7 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
                       onChange={(e) => setHasSale(e.target.checked)}
                       className="h-4 w-4 rounded-full accent-[#D4AF37] cursor-pointer"
                     />
-                    <span className="text-xs font-sans uppercase tracking-wider font-bold text-navy">
+                    <span className="text-xs font-sans uppercase tracking-wider font-bold text-navy dark:text-[#F4F1EA]">
                       Enable Promotional Strikethrough Price
                     </span>
                   </div>
@@ -606,9 +608,9 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
                     type="checkbox"
                     name="active"
                     defaultChecked={product?.active ?? true}
-                    className="h-4 w-4 rounded accent-navy"
+                    className="h-4 w-4 rounded accent-navy dark:accent-gold"
                   />
-                  <span className="text-xs font-sans uppercase tracking-wider font-semibold text-navy">
+                  <span className="text-xs font-sans uppercase tracking-wider font-semibold text-navy dark:text-[#F4F1EA]">
                     Active in Catalog
                   </span>
                 </label>
@@ -617,27 +619,27 @@ export function ProductActions({ mode, product, categories }: ProductActionsProp
                     type="checkbox"
                     name="is_new"
                     defaultChecked={product?.is_new ?? false}
-                    className="h-4 w-4 rounded accent-navy"
+                    className="h-4 w-4 rounded accent-navy dark:accent-gold"
                   />
-                  <span className="text-xs font-sans uppercase tracking-wider font-semibold text-navy">
+                  <span className="text-xs font-sans uppercase tracking-wider font-semibold text-navy dark:text-[#F4F1EA]">
                     Mark as New Release
                   </span>
                 </label>
               </div>
 
               {/* Footer Actions */}
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-end gap-3 sticky bottom-0 bg-white py-3">
+              <div className="pt-4 border-t border-gray-100 dark:border-white/10 flex items-center justify-end gap-3 sticky bottom-0 bg-white dark:bg-[#0A1128] py-3">
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-navy/60 hover:text-navy hover:bg-[#F6F6F8] transition-all cursor-pointer"
+                  className="px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-navy/60 dark:text-[#F4F1EA]/65 hover:text-navy dark:hover:text-[#F4F1EA] hover:bg-[#F6F6F8] dark:hover:bg-[#111A36] transition-all cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving || uploading}
-                  className="bg-[#4A4D52] hover:bg-navy text-white text-xs font-semibold uppercase tracking-wider px-8 py-2.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                  className="bg-[#4A4D52] hover:bg-navy dark:bg-gold dark:text-navy dark:hover:bg-[#F4F1EA] text-white text-xs font-semibold uppercase tracking-wider px-8 py-2.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                 >
                   {saving && (
                     <svg className="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24">
