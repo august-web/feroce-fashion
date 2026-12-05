@@ -61,13 +61,13 @@ export function HeroSection() {
   }
 
   return (
-    <section className="bg-white w-full max-w-full overflow-hidden pt-8 sm:pt-14 pb-16 sm:pb-24">
+    <section className="bg-white dark:bg-[#0A1128] w-full max-w-full overflow-hidden pt-8 sm:pt-14 pb-16 sm:pb-24 border-b border-transparent dark:border-white/10 transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* ── TOP SECTION: Asymmetric Editorial Header (Matching Reference Image) ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           {/* Left Column: Bold Modern Sans-serif Headline with Inline CTA Capsule */}
           <div className="lg:col-span-8">
-            <h1 className="font-sans text-3xl sm:text-6xl lg:text-[72px] font-bold tracking-tight leading-[1.1] sm:leading-[1.08] text-navy">
+            <h1 className="font-sans text-3xl sm:text-6xl lg:text-[72px] font-bold tracking-tight leading-[1.1] sm:leading-[1.08] text-navy dark:text-[#F4F1EA]">
               <span>Elevated</span>
               <br />
               <span>Style. Luxury with</span>
@@ -76,7 +76,7 @@ export function HeroSection() {
                 <span>FÉROCE</span>
                 <Link
                   href="/shop"
-                  className="group inline-flex items-center gap-2 bg-[#4A4D52] hover:bg-navy text-white px-4 sm:px-6 py-2 sm:py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-normal transition-all duration-300 shadow-sm"
+                  className="group inline-flex items-center gap-2 bg-[#4A4D52] hover:bg-navy dark:bg-gold dark:hover:bg-[#F4F1EA] text-white dark:text-navy px-4 sm:px-6 py-2 sm:py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-normal transition-all duration-300 shadow-sm"
                 >
                   <span>Explore Products</span>
                   <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -95,12 +95,12 @@ export function HeroSection() {
                     key={i}
                     src={src}
                     alt="Verified Client"
-                    className="inline-block h-8 w-8 sm:h-9 sm:w-9 rounded-full ring-2 ring-white object-cover"
+                    className="inline-block h-8 w-8 sm:h-9 sm:w-9 rounded-full ring-2 ring-white dark:ring-[#0A1128] object-cover"
                   />
                 ))}
               </div>
               <div>
-                <p className="font-sans text-xs sm:text-sm font-bold text-navy tracking-tight">
+                <p className="font-sans text-xs sm:text-sm font-bold text-navy dark:text-[#F4F1EA] tracking-tight">
                   15K++ Positive Reviews
                 </p>
               </div>
@@ -108,8 +108,8 @@ export function HeroSection() {
 
             {/* Subtle Divider Line & Fashion Editorial Statement */}
             <div className="mt-4 pt-3 flex items-start gap-4">
-              <div className="w-12 h-px bg-gray-300 mt-2 shrink-0" />
-              <p className="font-sans text-xs text-navy/60 leading-relaxed max-w-xs font-normal">
+              <div className="w-12 h-px bg-gray-300 dark:bg-gold/40 mt-2 shrink-0" />
+              <p className="font-sans text-xs text-navy/60 dark:text-[#F4F1EA]/70 leading-relaxed max-w-xs font-normal">
                 Fierce elegance, structured utility. Sculpted silhouettes, custom gold-plated monogramming, and unyielding Dallas swagger.
               </p>
             </div>
@@ -122,7 +122,7 @@ export function HeroSection() {
             <Link
               key={prod.id}
               href={`/product/${prod.slug}`}
-              className="group relative block aspect-[3/4] sm:aspect-[4/5] rounded-[28px] sm:rounded-[36px] overflow-hidden bg-[#ECECEE] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all duration-500"
+              className="group relative block aspect-[3/4] sm:aspect-[4/5] rounded-[28px] sm:rounded-[36px] overflow-hidden bg-[#ECECEE] dark:bg-[#111A36] dark:ring-1 dark:ring-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.45)] transition-all duration-500"
             >
               {/* On-Figure Fashion Imagery */}
               <img
@@ -133,15 +133,15 @@ export function HeroSection() {
               />
 
               {/* Signature Floating Frosted Glass Pill Capsule at the Bottom */}
-              <div className="absolute bottom-5 inset-x-5 sm:inset-x-6 backdrop-blur-md bg-white/75 border border-white/70 rounded-full px-5 py-3 flex items-center justify-between shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 group-hover:bg-white/90">
-                <span className="font-sans text-sm sm:text-base font-semibold text-navy tracking-tight">
+              <div className="absolute bottom-5 inset-x-5 sm:inset-x-6 backdrop-blur-md bg-white/75 dark:bg-[#0A1128]/80 border border-white/70 dark:border-gold/25 rounded-full px-5 py-3 flex items-center justify-between shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 group-hover:bg-white/90 dark:group-hover:bg-[#0A1128]/95">
+                <span className="font-sans text-sm sm:text-base font-semibold text-navy dark:text-[#F4F1EA] tracking-tight">
                   ${prod.price.toFixed(2)}
                 </span>
                 <button
                   type="button"
                   onClick={(e) => handleQuickAdd(prod, e)}
                   aria-label={`Add ${prod.name} to bag`}
-                  className="w-10 h-10 rounded-full bg-navy text-white hover:bg-gold hover:text-navy flex items-center justify-center transition-all duration-300 shadow-sm shrink-0"
+                  className="w-10 h-10 rounded-full bg-navy dark:bg-gold text-white dark:text-navy hover:bg-gold dark:hover:bg-[#F4F1EA] hover:text-navy flex items-center justify-center transition-all duration-300 shadow-sm shrink-0"
                 >
                   <ShoppingBag size={16} strokeWidth={1.8} />
                 </button>
