@@ -38,7 +38,7 @@ export function ToastContainer() {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className="flex items-center gap-3 bg-navy text-white px-5 py-3.5 text-xs font-sans uppercase tracking-luxury shadow-lg animate-slide-up min-h-[48px]"
+          className="flex items-center gap-3 bg-navy dark:bg-[#111A36] dark:border dark:border-gold/35 text-white dark:text-[#F4F1EA] px-5 py-3.5 text-xs font-sans uppercase tracking-luxury shadow-lg animate-slide-up min-h-[48px]"
           style={{ letterSpacing: '0.15em' }}
         >
           {t.type === 'success' && (
