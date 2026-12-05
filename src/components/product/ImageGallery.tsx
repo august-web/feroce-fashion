@@ -54,7 +54,7 @@ export function ImageGallery({ images, modelImages, productName, activeVariant }
           onMouseLeave={() => setIsZooming(false)}
           onMouseMove={handleMouseMove}
           onClick={() => setLightboxOpen(true)}
-          className="relative aspect-[4/5] overflow-hidden rounded-[32px] sm:rounded-[40px] bg-[#F6F6F8] border border-gray-100 shadow-[0_15px_45px_rgba(0,0,0,0.03)] cursor-zoom-in group select-none"
+          className="relative aspect-[4/5] overflow-hidden rounded-[32px] sm:rounded-[40px] bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-100 dark:border-white/10 shadow-[0_15px_45px_rgba(0,0,0,0.03)] cursor-zoom-in group select-none"
         >
           <img
             src={currentImage}
@@ -68,13 +68,13 @@ export function ImageGallery({ images, modelImages, productName, activeVariant }
           />
 
           {/* Floating frosted zoom hint badge */}
-          <div className="absolute top-4 right-4 backdrop-blur-md bg-white/80 border border-white/70 rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-navy shadow-sm opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 pointer-events-none">
+          <div className="absolute top-4 right-4 backdrop-blur-md bg-white/80 dark:bg-[#0A1128]/80 border border-white/70 dark:border-gold/25 rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-navy dark:text-[#F4F1EA] shadow-sm opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 pointer-events-none">
             <Maximize2 className="w-3 h-3" />
             <span>Expand</span>
           </div>
 
           {/* Floating frosted image counter */}
-          <div className="absolute bottom-5 left-5 backdrop-blur-md bg-white/80 border border-white/70 rounded-full px-4 py-1.5 text-xs font-bold text-navy shadow-sm pointer-events-none">
+          <div className="absolute bottom-5 left-5 backdrop-blur-md bg-white/80 dark:bg-[#0A1128]/80 border border-white/70 dark:border-gold/25 rounded-full px-4 py-1.5 text-xs font-bold text-navy dark:text-[#F4F1EA] shadow-sm pointer-events-none">
             {activeIdx + 1} / {allImages.length}
           </div>
         </div>
@@ -89,8 +89,8 @@ export function ImageGallery({ images, modelImages, productName, activeVariant }
                 onClick={() => setActiveIdx(idx)}
                 className={`flex-shrink-0 h-16 w-16 sm:h-20 sm:w-20 rounded-[18px] sm:rounded-[22px] overflow-hidden transition-all duration-300 relative ${
                   idx === activeIdx
-                    ? 'ring-2 ring-navy ring-offset-2 ring-offset-white shadow-md'
-                    : 'opacity-65 hover:opacity-100 border border-gray-200'
+                    ? 'ring-2 ring-navy dark:ring-gold ring-offset-2 ring-offset-white dark:ring-offset-[#0A1128] shadow-md'
+                    : 'opacity-65 hover:opacity-100 border border-gray-200 dark:border-white/15'
                 }`}
                 aria-label={`View photo ${idx + 1}`}
               >
