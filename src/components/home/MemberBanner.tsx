@@ -5,9 +5,9 @@ import { Sparkles, ArrowUpRight } from 'lucide-react'
 
 export function MemberBanner() {
   return (
-    <section className="bg-white py-10 sm:py-16">
+    <section className="bg-white dark:bg-[#0A1128] py-10 sm:py-16 transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="relative rounded-[32px] sm:rounded-[44px] overflow-hidden bg-navy text-white py-16 sm:py-24 px-6 sm:px-12 text-center shadow-xl">
+        <div className="relative rounded-[32px] sm:rounded-[44px] overflow-hidden bg-navy dark:bg-[#111A36] dark:border dark:border-gold/25 text-white py-16 sm:py-24 px-6 sm:px-12 text-center shadow-xl">
           {/* Subtle Atelier Photography Backdrop */}
           <div className="absolute inset-0 pointer-events-none">
             <img
