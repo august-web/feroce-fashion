@@ -60,7 +60,7 @@ export function ProductCard({ product }: ProductCardProps) {
   }
 
   return (
-    <div className="group relative block aspect-[3/4] sm:aspect-[4/5] rounded-[28px] sm:rounded-[36px] overflow-hidden bg-[#ECECEE] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.08)] transition-all duration-500">
+    <div className="group relative block aspect-[3/4] sm:aspect-[4/5] rounded-[28px] sm:rounded-[36px] overflow-hidden bg-[#ECECEE] dark:bg-[#111A36] dark:ring-1 dark:ring-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.08)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.45)] transition-all duration-500">
       <Link href={`/product/${product.slug}`} className="block h-full w-full">
         {/* Main Product Image */}
         <img
@@ -84,7 +84,7 @@ export function ProductCard({ product }: ProductCardProps) {
       {/* Top Left Status Badge */}
       <div className="absolute top-4 left-4 z-10 flex flex-col gap-1.5 pointer-events-none">
         {product.preorder && (
-          <span className="backdrop-blur-md bg-navy/85 text-white text-[9px] font-sans font-semibold tracking-wider uppercase px-3 py-1 rounded-full shadow-xs">
+          <span className="backdrop-blur-md bg-navy/85 dark:bg-[#070C1B]/85 dark:border dark:border-gold/30 text-white text-[9px] font-sans font-semibold tracking-wider uppercase px-3 py-1 rounded-full shadow-xs">
             Pre-Order
           </span>
         )}
@@ -100,21 +100,21 @@ export function ProductCard({ product }: ProductCardProps) {
         type="button"
         onClick={handleWishlist}
         aria-label="Add to wishlist"
-        className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full backdrop-blur-md bg-white/75 hover:bg-white text-navy flex items-center justify-center transition-all duration-200 shadow-xs"
+        className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full backdrop-blur-md bg-white/75 hover:bg-white dark:bg-[#0A1128]/80 dark:hover:bg-[#0A1128] dark:border dark:border-gold/25 text-navy dark:text-[#F4F1EA] flex items-center justify-center transition-all duration-200 shadow-xs"
       >
         <Heart
           size={16}
-          className={inWishlist ? 'fill-gold text-gold' : 'text-navy/80 hover:text-navy'}
+          className={inWishlist ? 'fill-gold text-gold' : 'text-navy/80 hover:text-navy dark:text-[#F4F1EA]/85 dark:hover:text-gold'}
         />
       </button>
 
       {/* ── Signature Floating Frosted Glass Capsule Pill (Matching Reference) ── */}
-      <div className="absolute bottom-4 inset-x-4 sm:bottom-5 sm:inset-x-5 backdrop-blur-md bg-white/75 border border-white/70 rounded-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between shadow-[0_8px_30px_rgba(0,0,0,0.06)] group-hover:bg-white/95 transition-all z-10">
+      <div className="absolute bottom-4 inset-x-4 sm:bottom-5 sm:inset-x-5 backdrop-blur-md bg-white/75 dark:bg-[#0A1128]/80 border border-white/70 dark:border-gold/25 rounded-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between shadow-[0_8px_30px_rgba(0,0,0,0.06)] group-hover:bg-white/95 dark:group-hover:bg-[#0A1128]/95 transition-all z-10">
         <div className="min-w-0 pr-2">
-          <p className="font-sans text-xs sm:text-sm font-bold text-navy tracking-tight truncate">
+          <p className="font-sans text-xs sm:text-sm font-bold text-navy dark:text-[#F4F1EA] tracking-tight truncate">
             ${product.price.toFixed(2)}
           </p>
-          <p className="text-[10px] text-navy/55 font-sans truncate -mt-0.5">
+          <p className="text-[10px] text-navy/55 dark:text-[#F4F1EA]/65 font-sans truncate -mt-0.5">
             {product.name}
           </p>
         </div>
@@ -124,7 +124,7 @@ export function ProductCard({ product }: ProductCardProps) {
           type="button"
           onClick={handleQuickAdd}
           aria-label={`Add ${product.name} to bag`}
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-navy text-white hover:bg-gold hover:text-navy flex items-center justify-center transition-all duration-300 shadow-sm shrink-0"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-navy dark:bg-gold text-white dark:text-navy hover:bg-gold dark:hover:bg-[#F4F1EA] hover:text-navy flex items-center justify-center transition-all duration-300 shadow-sm shrink-0"
         >
           {added ? <Check size={16} /> : <ShoppingBag size={16} strokeWidth={1.8} />}
         </button>
