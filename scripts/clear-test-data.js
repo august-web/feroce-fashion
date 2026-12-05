@@ -40,6 +40,9 @@ const TEST_USER_IDS = [
   '9dde53f0-e545-4fb6-a4b6-81f3c1167ca0', // rev_1789327567699@example.com
   '8bd8c4d6-c93a-4292-90f9-90285e58e836', // rev_1789327547843@example.com
   '7e496e9a-a330-418d-b5a9-d1d4abcf9c4a', // customer@ferocefashionff.com (Test Customer)
+  'c8772e84-7b88-42fb-b1ef-777ffe7dc3f9', // adellenunya@gmail.com (Nunya Gavu)
+  '53afc948-f751-47bf-bf7f-230571bce806', // fred@gmail.com (Fred)
+  'dcabce6c-69e7-4f22-b9a6-8e0246bb1627', // augustinechima17@gmail.com (Augustine Chima)
 ];
 
 const TEST_ORDER_IDS = [
