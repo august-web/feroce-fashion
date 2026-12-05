@@ -124,7 +124,7 @@ export function WelcomeAuthModal() {
       ref={dialogRef}
       aria-labelledby={headingId}
       {...({ closedby: 'any' } as Record<string, unknown>)}
-      className="welcome-auth-dialog m-auto w-[calc(100%-2rem)] max-w-md rounded-[32px] sm:rounded-[40px] border border-gray-200/80 bg-white p-0 text-navy shadow-2xl"
+      className="welcome-auth-dialog m-auto w-[calc(100%-2rem)] max-w-md rounded-[32px] sm:rounded-[40px] border border-gray-200/80 dark:border-gold/25 bg-white dark:bg-[#0A1128] p-0 text-navy dark:text-[#F4F1EA] shadow-2xl"
     >
       <div className="relative p-7 sm:p-9 text-center font-sans">
         {/* Close Button */}
@@ -133,14 +133,14 @@ export function WelcomeAuthModal() {
             type="submit"
             onClick={markDismissed}
             aria-label="Close sign in prompt"
-            className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#F6F6F8] hover:bg-gray-200 text-navy/60 hover:text-navy flex items-center justify-center transition-colors cursor-pointer"
+            className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#F6F6F8] hover:bg-gray-200 dark:bg-[#111A36] dark:hover:bg-[#172347] dark:border dark:border-white/10 text-navy/60 dark:text-[#F4F1EA]/70 hover:text-navy dark:hover:text-gold flex items-center justify-center transition-colors cursor-pointer"
           >
             <X size={16} />
           </button>
         </form>
 
         {/* Brand Emblem */}
-        <div className="w-14 h-14 rounded-full bg-[#F6F6F8] border border-gray-200/80 flex items-center justify-center p-2.5 mx-auto mb-4 shadow-2xs">
+        <div className="w-14 h-14 rounded-full bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-gold/30 flex items-center justify-center p-2.5 mx-auto mb-4 shadow-2xs">
           <img
             src="/images/feroce-emblem.png"
             alt="FÉROCE Fashion Emblem"
@@ -149,7 +149,7 @@ export function WelcomeAuthModal() {
         </div>
 
         {/* Badge Pill */}
-        <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-[#F6F6F8] border border-gray-200/80 text-[10px] font-semibold tracking-wider uppercase text-navy/70 mb-3">
+        <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-white/10 text-[10px] font-semibold tracking-wider uppercase text-navy/70 dark:text-[#F4F1EA]/75 mb-3">
           <Sparkles size={11} className="text-gold" />
           <span>FÉROCE Fashion · Dallas, TX</span>
         </div>
@@ -157,21 +157,21 @@ export function WelcomeAuthModal() {
         {/* Main Dialog Heading (h1 per dialog accessibility rules) */}
         <h1
           id={headingId}
-          className="font-sans font-bold text-2xl sm:text-3xl text-navy tracking-[-0.035em] leading-tight"
+          className="font-sans font-bold text-2xl sm:text-3xl text-navy dark:text-[#F4F1EA] tracking-[-0.035em] leading-tight"
         >
           Welcome to FÉROCE Fashion
         </h1>
 
-        <p className="mt-3 text-xs sm:text-sm text-navy/65 leading-relaxed max-w-sm mx-auto">
+        <p className="mt-3 text-xs sm:text-sm text-navy/65 dark:text-[#F4F1EA]/70 leading-relaxed max-w-sm mx-auto">
           Sign in or create an account to unlock member-only promo offers, save your favorite bags, and track orders.
         </p>
 
         {/* Highlight Promo Callout */}
-        <div className="mt-5 rounded-2xl bg-[#F6F6F8] border border-gray-200/80 px-4 py-3 flex items-center justify-center gap-2 text-xs text-navy">
+        <div className="mt-5 rounded-2xl bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-gold/25 px-4 py-3 flex items-center justify-center gap-2 text-xs text-navy dark:text-[#F4F1EA]">
           <Tag size={14} className="text-gold shrink-0" />
           <span>
             Signed-in members unlock <strong className="font-bold">10% off</strong> Naji Fur Bags with{' '}
-            <strong className="font-mono">HANDMADE</strong>
+            <strong className="font-mono text-gold">HANDMADE</strong>
           </span>
         </div>
 
@@ -181,7 +181,7 @@ export function WelcomeAuthModal() {
             href={`/register${nextQuery}`}
             onClick={handleClose}
             autoFocus
-            className="w-full bg-navy hover:bg-gold text-white hover:text-navy rounded-full py-3.5 px-6 text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-sm inline-flex items-center justify-center gap-2"
+            className="w-full bg-navy hover:bg-gold dark:bg-gold dark:hover:bg-[#F4F1EA] text-white dark:text-navy hover:text-navy rounded-full py-3.5 px-6 text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-sm inline-flex items-center justify-center gap-2"
           >
             <span>Create Account</span>
             <ArrowRight size={14} />
@@ -190,7 +190,7 @@ export function WelcomeAuthModal() {
           <Link
             href={`/login${nextQuery}`}
             onClick={handleClose}
-            className="w-full bg-[#F6F6F8] hover:bg-gray-200/80 border border-gray-200/80 text-navy rounded-full py-3.5 px-6 text-xs font-semibold uppercase tracking-wider transition-colors inline-flex items-center justify-center"
+            className="w-full bg-[#F6F6F8] hover:bg-gray-200/80 dark:bg-[#111A36] dark:hover:bg-[#172347] border border-gray-200/80 dark:border-white/15 text-navy dark:text-[#F4F1EA] rounded-full py-3.5 px-6 text-xs font-semibold uppercase tracking-wider transition-colors inline-flex items-center justify-center"
           >
             Sign In
           </Link>
@@ -200,7 +200,7 @@ export function WelcomeAuthModal() {
           <button
             type="submit"
             onClick={markDismissed}
-            className="text-[11px] font-medium text-navy/50 hover:text-navy underline underline-offset-4 transition-colors cursor-pointer"
+            className="text-[11px] font-medium text-navy/50 dark:text-[#F4F1EA]/55 hover:text-navy dark:hover:text-[#F4F1EA] underline underline-offset-4 transition-colors cursor-pointer"
           >
             Continue browsing as guest
           </button>
