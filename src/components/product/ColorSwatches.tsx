@@ -27,8 +27,8 @@ export function ColorSwatches({ variants, activeColor, onSelect }: ColorSwatches
             title={v.inStock ? v.color : `${v.color} (out of stock)`}
             className={`relative h-10 w-10 rounded-full border-2 transition-all duration-300 ${
               activeColor === v.color
-                ? 'border-navy ring-2 ring-navy/20'
-                : 'border-line hover:border-gold/50'
+                ? 'border-navy dark:border-gold ring-2 ring-navy/20 dark:ring-gold/30'
+                : 'border-line dark:border-white/15 hover:border-gold/50 dark:hover:border-gold/60'
             } ${!v.inStock ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
           >
             <div
@@ -38,7 +38,7 @@ export function ColorSwatches({ variants, activeColor, onSelect }: ColorSwatches
             {/* Out of stock slash */}
             {!v.inStock && (
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="h-px w-12 rotate-45 bg-navy/60" />
+                <div className="h-px w-12 rotate-45 bg-navy/60 dark:bg-[#F4F1EA]/60" />
               </div>
             )}
           </button>
