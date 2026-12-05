@@ -99,6 +99,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="overflow-x-hidden w-full">
       <head>
+        <meta name="color-scheme" content="light dark" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var m=document.querySelector('meta[name=\"color-scheme\"]');if(m){m.content=localStorage.getItem('color-scheme')||'light dark';}}catch(e){}",
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" />
@@ -119,7 +126,7 @@ export default function RootLayout({
           description="Fierce elegance, structured utility. Luxury handbags designed in Dallas."
         />
       </head>
-      <body className="min-h-screen bg-cream font-sans text-navy antialiased overflow-x-hidden w-full">
+      <body className="min-h-screen bg-cream dark:bg-[#070C1B] font-sans text-navy dark:text-[#F4F1EA] antialiased overflow-x-hidden w-full transition-colors duration-300">
         <GoogleAnalytics />
         <SmoothScroll><StoreShell><PageTransition>{children}</PageTransition></StoreShell></SmoothScroll>
         <ToastContainer />
