@@ -157,29 +157,29 @@ export default function AdminEmailsPage() {
   return (
     <div className="p-5 sm:p-8 lg:p-12 space-y-10 max-w-[1440px] mx-auto font-sans">
       {/* ── Page Header ── */}
-      <div className="pb-8 sm:pb-10 border-b border-gray-100 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="pb-8 sm:pb-10 border-b border-gray-100 dark:border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="max-w-3xl">
           {/* Pill Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-[#F6F6F8] border border-gray-200/80 text-[11px] font-semibold tracking-wider uppercase text-navy/70 mb-4 sm:mb-5 shadow-xs">
+          <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-white/15 text-[11px] font-semibold tracking-wider uppercase text-navy/70 dark:text-[#F4F1EA]/75 mb-4 sm:mb-5 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gold inline-block" />
             Féroce Fashion Communications · Dallas, TX
           </div>
 
           {/* Large display heading */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-bold text-navy tracking-[-0.035em] leading-[1.05]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-bold text-navy dark:text-[#F4F1EA] tracking-[-0.035em] leading-[1.05]">
             Client Broadcasts & Gazettes
           </h1>
 
-          <p className="mt-4 text-sm sm:text-base text-navy/60 max-w-2xl leading-relaxed font-normal">
+          <p className="mt-4 text-sm sm:text-base text-navy/60 dark:text-[#F4F1EA]/65 max-w-2xl leading-relaxed font-normal">
             Broadcast VIP releases, seasonal lookbooks, and bespoke updates to registered clientele.
           </p>
         </div>
 
         {/* Right side stats pill */}
         <div className="flex items-center lg:flex-col lg:items-end gap-3 pt-2 lg:pt-0">
-          <div className="backdrop-blur-md bg-[#F6F6F8] border border-gray-200/80 rounded-full px-5 py-2.5 shadow-xs inline-flex items-center gap-2.5">
+          <div className="backdrop-blur-md bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-white/15 rounded-full px-5 py-2.5 shadow-xs inline-flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-bold text-navy tracking-tight">
+            <span className="text-xs font-bold text-navy dark:text-[#F4F1EA] tracking-tight">
               Direct Dispatch Gateway Active
             </span>
           </div>
@@ -191,15 +191,15 @@ export default function AdminEmailsPage() {
         <div
           className={`p-5 rounded-[28px] border flex items-center justify-between shadow-xs animate-in fade-in ${
             sent.success
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-              : 'bg-rose-50 border-rose-200 text-rose-900'
+              ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-400/30 text-emerald-900 dark:text-emerald-300'
+              : 'bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-400/30 text-rose-900 dark:text-rose-300'
           }`}
         >
           <div className="flex items-center gap-3">
             {sent.success ? (
-              <CheckCircle size={20} className="text-emerald-600 shrink-0" />
+              <CheckCircle size={20} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
             ) : (
-              <AlertCircle size={20} className="text-rose-600 shrink-0" />
+              <AlertCircle size={20} className="text-rose-600 dark:text-rose-400 shrink-0" />
             )}
             <span className="text-xs font-bold uppercase tracking-wider">
               {sent.success
@@ -220,8 +220,8 @@ export default function AdminEmailsPage() {
         {/* Left Column: Composer */}
         <div className="lg:col-span-2 space-y-6">
           {/* Dispatch Type Selector */}
-          <div className="bg-[#F6F6F8] rounded-[32px] sm:rounded-[36px] border border-gray-200/80 p-6 sm:p-7 shadow-xs">
-            <label className="block text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 font-semibold mb-4">
+          <div className="bg-[#F6F6F8] dark:bg-[#111A36] rounded-[32px] sm:rounded-[36px] border border-gray-200/80 dark:border-white/10 p-6 sm:p-7 shadow-xs">
+            <label className="block text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 dark:text-[#F4F1EA]/65 font-semibold mb-4">
               Select Dispatch Format
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -235,23 +235,23 @@ export default function AdminEmailsPage() {
                     onClick={() => handleTypeChange(type.value)}
                     className={`p-5 rounded-[24px] text-left border transition-all cursor-pointer ${
                       isSelected
-                        ? 'border-gold bg-white shadow-sm ring-2 ring-gold/20'
-                        : 'border-gray-200/80 hover:border-navy/30 bg-white/70'
+                        ? 'border-gold bg-white dark:bg-[#0A1128] shadow-sm ring-2 ring-gold/20'
+                        : 'border-gray-200/80 dark:border-white/10 hover:border-navy/30 dark:hover:border-gold/40 bg-white/70 dark:bg-[#0A1128]/60'
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-2">
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${isSelected ? 'bg-gold/15 text-gold-dark' : 'bg-[#F6F6F8] text-navy/50'}`}>
+                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${isSelected ? 'bg-gold/15 text-gold-dark dark:text-gold' : 'bg-[#F6F6F8] dark:bg-[#172347] text-navy/50 dark:text-[#F4F1EA]/55'}`}>
                         <IconComponent size={16} />
                       </div>
                       <span
                         className={`text-xs font-bold uppercase tracking-wider ${
-                          isSelected ? 'text-navy' : 'text-navy/70'
+                          isSelected ? 'text-navy dark:text-[#F4F1EA]' : 'text-navy/70 dark:text-[#F4F1EA]/75'
                         }`}
                       >
                         {type.label}
                       </span>
                     </div>
-                    <p className="text-[11px] text-navy/55 leading-relaxed font-sans">{type.desc}</p>
+                    <p className="text-[11px] text-navy/55 dark:text-[#F4F1EA]/60 leading-relaxed font-sans">{type.desc}</p>
                   </button>
                 )
               })}
@@ -259,8 +259,8 @@ export default function AdminEmailsPage() {
           </div>
 
           {/* Subject Line */}
-          <div className="bg-[#F6F6F8] rounded-[32px] sm:rounded-[36px] border border-gray-200/80 p-6 sm:p-7 shadow-xs">
-            <label className="block text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 font-semibold mb-2.5">
+          <div className="bg-[#F6F6F8] dark:bg-[#111A36] rounded-[32px] sm:rounded-[36px] border border-gray-200/80 dark:border-white/10 p-6 sm:p-7 shadow-xs">
+            <label className="block text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 dark:text-[#F4F1EA]/65 font-semibold mb-2.5">
               Dispatch Subject Line
             </label>
             <input
@@ -268,20 +268,20 @@ export default function AdminEmailsPage() {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="e.g. Seasonal Dispatch — FÉROCE Fashion"
-              className="w-full rounded-2xl border border-gray-200/90 bg-white px-5 py-3.5 text-sm text-navy placeholder:text-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all font-sans shadow-2xs"
+              className="w-full rounded-2xl border border-gray-200/90 dark:border-white/15 bg-white dark:bg-[#0A1128] px-5 py-3.5 text-sm text-navy dark:text-[#F4F1EA] placeholder:text-gray-400 dark:placeholder:text-[#F4F1EA]/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all font-sans shadow-2xs"
             />
           </div>
 
           {/* Content & Live Preview */}
-          <div className="bg-[#F6F6F8] rounded-[32px] sm:rounded-[36px] border border-gray-200/80 p-6 sm:p-7 shadow-xs space-y-4">
+          <div className="bg-[#F6F6F8] dark:bg-[#111A36] rounded-[32px] sm:rounded-[36px] border border-gray-200/80 dark:border-white/10 p-6 sm:p-7 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
-              <label className="block text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 font-semibold">
+              <label className="block text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 dark:text-[#F4F1EA]/65 font-semibold">
                 Correspondence Body (HTML Supported)
               </label>
               <button
                 type="button"
                 onClick={() => setShowPreview(!showPreview)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white hover:bg-gray-100 border border-gray-200 text-navy transition-all cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white dark:bg-[#0A1128] hover:bg-gray-100 dark:hover:bg-[#172347] border border-gray-200 dark:border-white/15 text-navy dark:text-[#F4F1EA] transition-all cursor-pointer shadow-2xs"
               >
                 {showPreview ? <Code2 size={14} /> : <Eye size={14} />}
                 <span>{showPreview ? 'Switch to Editor' : 'Digital Paper Preview'}</span>
@@ -289,10 +289,10 @@ export default function AdminEmailsPage() {
             </div>
 
             {showPreview ? (
-              <div className="rounded-[24px] border border-gray-200 p-6 bg-white min-h-[340px] shadow-xs">
-                <div className="text-[10px] uppercase tracking-wider font-semibold text-navy/40 mb-3 pb-2 border-b border-gray-100 flex items-center justify-between">
+              <div className="rounded-[24px] border border-gray-200 dark:border-white/15 p-6 bg-white dark:bg-[#0A1128] min-h-[340px] shadow-xs">
+                <div className="text-[10px] uppercase tracking-wider font-semibold text-navy/40 dark:text-[#F4F1EA]/45 mb-3 pb-2 border-b border-gray-100 dark:border-white/10 flex items-center justify-between">
                   <span>Féroce Fashion Digital Paper Preview</span>
-                  <span className="font-mono text-emerald-600">Formatted Ready</span>
+                  <span className="font-mono text-emerald-600 dark:text-emerald-400">Formatted Ready</span>
                 </div>
                 <div className="bg-[#FDFDFD] p-8 rounded-2xl border border-gray-100 max-w-xl mx-auto shadow-xs">
                   <div className="text-xs font-mono text-navy/40 mb-1">
@@ -311,7 +311,7 @@ export default function AdminEmailsPage() {
                 onChange={(e) => setBody(e.target.value)}
                 rows={12}
                 placeholder="Write your email content in HTML or plain text..."
-                className="w-full rounded-[24px] border border-gray-200/90 bg-white p-5 text-xs font-mono text-navy placeholder:text-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-y shadow-2xs"
+                className="w-full rounded-[24px] border border-gray-200/90 dark:border-white/15 bg-white dark:bg-[#0A1128] p-5 text-xs font-mono text-navy dark:text-[#F4F1EA] placeholder:text-gray-400 dark:placeholder:text-[#F4F1EA]/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-y shadow-2xs"
               />
             )}
           </div>
@@ -320,10 +320,10 @@ export default function AdminEmailsPage() {
         {/* Right Column: Audience & Dispatch */}
         <div className="space-y-6">
           {/* Audience Filter */}
-          <div className="bg-[#F6F6F8] rounded-[32px] sm:rounded-[36px] border border-gray-200/80 p-6 sm:p-7 shadow-xs">
+          <div className="bg-[#F6F6F8] dark:bg-[#111A36] rounded-[32px] sm:rounded-[36px] border border-gray-200/80 dark:border-white/10 p-6 sm:p-7 shadow-xs">
             <div className="flex items-center gap-2 mb-4">
-              <Users size={16} className="text-gold-dark" />
-              <label className="text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 font-semibold">
+              <Users size={16} className="text-gold-dark dark:text-gold" />
+              <label className="text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 dark:text-[#F4F1EA]/65 font-semibold">
                 Audience Selection
               </label>
             </div>
@@ -334,8 +334,8 @@ export default function AdminEmailsPage() {
                   key={opt}
                   className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
                     recipientFilter === opt
-                      ? 'border-gold bg-white shadow-xs ring-2 ring-gold/20'
-                      : 'border-gray-200/80 hover:border-navy/30 bg-white/70'
+                      ? 'border-gold bg-white dark:bg-[#0A1128] shadow-xs ring-2 ring-gold/20'
+                      : 'border-gray-200/80 dark:border-white/10 hover:border-navy/30 dark:hover:border-gold/40 bg-white/70 dark:bg-[#0A1128]/60'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -346,7 +346,7 @@ export default function AdminEmailsPage() {
                       onChange={() => setRecipientFilter(opt)}
                       className="accent-[#D4AF37] cursor-pointer"
                     />
-                    <span className="text-xs font-bold uppercase tracking-wider text-navy">
+                    <span className="text-xs font-bold uppercase tracking-wider text-navy dark:text-[#F4F1EA]">
                       {opt === 'all'
                         ? 'All Customers'
                         : opt === 'has_orders'
@@ -354,7 +354,7 @@ export default function AdminEmailsPage() {
                         : 'Specific Accounts'}
                     </span>
                   </div>
-                  <span className="text-xs font-bold text-navy/50 font-mono">
+                  <span className="text-xs font-bold text-navy/50 dark:text-[#F4F1EA]/55 font-mono">
                     {opt === 'specific'
                       ? selectedEmails.length
                       : opt === 'has_orders'
@@ -366,23 +366,23 @@ export default function AdminEmailsPage() {
             </div>
 
             {recipientFilter === 'specific' && (
-              <div className="rounded-2xl border border-gray-200 p-4 bg-white animate-in fade-in space-y-3">
+              <div className="rounded-2xl border border-gray-200 dark:border-white/15 p-4 bg-white dark:bg-[#0A1128] animate-in fade-in space-y-3">
                 <div className="relative">
-                  <Search size={14} className="text-navy/40 absolute left-3.5 top-3.5" />
+                  <Search size={14} className="text-navy/40 dark:text-[#F4F1EA]/45 absolute left-3.5 top-3.5" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by client email..."
-                    className="w-full rounded-xl border border-gray-200 pl-9 pr-3 py-2.5 text-xs focus:outline-none focus:border-gold font-sans"
+                    className="w-full rounded-xl border border-gray-200 dark:border-white/15 bg-white dark:bg-[#111A36] text-navy dark:text-[#F4F1EA] placeholder:text-gray-400 dark:placeholder:text-[#F4F1EA]/40 pl-9 pr-3 py-2.5 text-xs focus:outline-none focus:border-gold font-sans"
                   />
                 </div>
-                <div className="flex items-center justify-between text-[11px] border-b border-gray-100 pb-2">
-                  <span className="text-navy/50">{fc.length} clients found</span>
+                <div className="flex items-center justify-between text-[11px] border-b border-gray-100 dark:border-white/10 pb-2">
+                  <span className="text-navy/50 dark:text-[#F4F1EA]/55">{fc.length} clients found</span>
                   <button
                     type="button"
                     onClick={selAll}
-                    className="text-gold-dark hover:underline font-bold cursor-pointer uppercase tracking-wider"
+                    className="text-gold-dark dark:text-gold hover:underline font-bold cursor-pointer uppercase tracking-wider"
                   >
                     Select All
                   </button>
@@ -391,7 +391,7 @@ export default function AdminEmailsPage() {
                   {fc.map((c) => (
                     <label
                       key={c.id}
-                      className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#F6F6F8] cursor-pointer transition-colors"
+                      className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#F6F6F8] dark:hover:bg-[#111A36] cursor-pointer transition-colors"
                     >
                       <input
                         type="checkbox"
@@ -399,7 +399,7 @@ export default function AdminEmailsPage() {
                         onChange={() => toggle(c.email)}
                         className="accent-[#D4AF37] rounded"
                       />
-                      <span className="text-xs text-navy font-mono truncate">{c.email}</span>
+                      <span className="text-xs text-navy dark:text-[#F4F1EA] font-mono truncate">{c.email}</span>
                     </label>
                   ))}
                 </div>
@@ -408,22 +408,22 @@ export default function AdminEmailsPage() {
           </div>
 
           {/* Send Summary & Trigger */}
-          <div className="bg-[#F6F6F8] rounded-[32px] sm:rounded-[36px] border border-gray-200/80 p-6 sm:p-7 shadow-xs">
-            <div className="text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 font-semibold mb-4">
+          <div className="bg-[#F6F6F8] dark:bg-[#111A36] rounded-[32px] sm:rounded-[36px] border border-gray-200/80 dark:border-white/10 p-6 sm:p-7 shadow-xs">
+            <div className="text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 dark:text-[#F4F1EA]/65 font-semibold mb-4">
               Dispatch Summary
             </div>
             <div className="space-y-3 text-xs">
-              <div className="flex justify-between items-center py-1.5 border-b border-gray-200/60">
-                <span className="text-navy/50 uppercase tracking-wider">Format</span>
-                <span className="text-navy font-bold">{currentTypeObj?.label}</span>
+              <div className="flex justify-between items-center py-1.5 border-b border-gray-200/60 dark:border-white/10">
+                <span className="text-navy/50 dark:text-[#F4F1EA]/55 uppercase tracking-wider">Format</span>
+                <span className="text-navy dark:text-[#F4F1EA] font-bold">{currentTypeObj?.label}</span>
               </div>
-              <div className="flex justify-between items-center py-1.5 border-b border-gray-200/60">
-                <span className="text-navy/50 uppercase tracking-wider">Audience Count</span>
-                <span className="text-navy font-bold text-sm font-mono">{est} clients</span>
+              <div className="flex justify-between items-center py-1.5 border-b border-gray-200/60 dark:border-white/10">
+                <span className="text-navy/50 dark:text-[#F4F1EA]/55 uppercase tracking-wider">Audience Count</span>
+                <span className="text-navy dark:text-[#F4F1EA] font-bold text-sm font-mono">{est} clients</span>
               </div>
-              <div className="flex justify-between items-center py-1.5 border-b border-gray-200/60">
-                <span className="text-navy/50 uppercase tracking-wider">Subject</span>
-                <span className="text-navy font-semibold truncate max-w-[150px]">
+              <div className="flex justify-between items-center py-1.5 border-b border-gray-200/60 dark:border-white/10">
+                <span className="text-navy/50 dark:text-[#F4F1EA]/55 uppercase tracking-wider">Subject</span>
+                <span className="text-navy dark:text-[#F4F1EA] font-semibold truncate max-w-[150px]">
                   {subject || '—'}
                 </span>
               </div>
@@ -432,7 +432,7 @@ export default function AdminEmailsPage() {
             <button
               onClick={handleSend}
               disabled={btnDisabled}
-              className="w-full mt-6 flex items-center justify-center gap-2 bg-[#4A4D52] hover:bg-navy text-white text-xs font-semibold uppercase tracking-wider py-3.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full mt-6 flex items-center justify-center gap-2 bg-[#4A4D52] hover:bg-navy dark:bg-gold dark:text-navy dark:hover:bg-[#F4F1EA] text-white text-xs font-semibold uppercase tracking-wider py-3.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {sending ? (
                 <>
@@ -456,7 +456,7 @@ export default function AdminEmailsPage() {
                 </>
               ) : (
                 <>
-                  <Send size={14} className="text-gold" />
+                  <Send size={14} className="text-gold dark:text-navy" />
                   <span>Transmit Dispatch</span>
                 </>
               )}
@@ -464,11 +464,11 @@ export default function AdminEmailsPage() {
           </div>
 
           {/* Editorial Guidelines Card */}
-          <div className="bg-white rounded-[32px] border border-gray-200/80 p-6 shadow-xs">
-            <div className="text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 font-semibold mb-3">
+          <div className="bg-white dark:bg-[#0A1128] rounded-[32px] border border-gray-200/80 dark:border-white/10 p-6 shadow-xs">
+            <div className="text-[11px] font-sans uppercase tracking-[0.14em] text-navy/60 dark:text-[#F4F1EA]/65 font-semibold mb-3">
               Editorial Guidelines
             </div>
-            <ul className="space-y-2.5 text-xs text-navy/60 font-sans">
+            <ul className="space-y-2.5 text-xs text-navy/60 dark:text-[#F4F1EA]/65 font-sans">
               <li className="flex items-start gap-2">
                 <span className="text-gold font-bold">•</span>
                 <span>Use standard inline HTML tags like &lt;h2&gt;, &lt;p&gt;, and &lt;a&gt;.</span>
