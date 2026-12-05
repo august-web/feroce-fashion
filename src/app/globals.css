@@ -3,14 +3,37 @@
 
 @import "tailwindcss";
 
+/* ── Dark Mode Variant (System preference + meta[name="color-scheme"] override) ── */
+@custom-variant dark {
+  &:where(
+    :root:has(> head > meta[name="color-scheme"][content="dark"]),
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) *
+  ) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :root:has(> head > meta[name="color-scheme"][content="light dark"]),
+      :root:has(> head > meta[name="color-scheme"][content="light dark"]) *
+    ) {
+      @slot;
+    }
+  }
+}
+
 /* ── FÉROCE Design System ── */
 
 @theme {
-  /* Colors */
+  /* Core Brand Colors */
   --color-cream: #F4F1EA;
   --color-navy: #0A1128;
   --color-gold: #D4AF37;
   --color-line: #E2DFD8;
+
+  /* Nocturne Palette */
+  --color-obsidian: #070C1B;
+  --color-velvet: #111A36;
+  --color-slatepill: #172347;
 
   /* Font families */
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -57,33 +80,131 @@
   }
 }
 
+/* ── Root Color Scheme & Adaptive Semantic Tokens ── */
+:root {
+  color-scheme: light dark;
+
+  --feroce-canvas-light: #F4F1EA;
+  --feroce-canvas-dark: #070C1B;
+  --feroce-surface-light: #FFFFFF;
+  --feroce-surface-dark: #0A1128;
+  --feroce-card-light: #F6F6F8;
+  --feroce-card-dark: #111A36;
+  --feroce-ink-light: #0A1128;
+  --feroce-ink-dark: #F4F1EA;
+  --feroce-border-light: #E2DFD8;
+  --feroce-border-dark: rgba(212, 175, 55, 0.2);
+  --feroce-accent-light: #0A1128;
+  --feroce-accent-dark: #D4AF37;
+  --feroce-scrollbar-track-light: #EFECE5;
+  --feroce-scrollbar-track-dark: #0A1128;
+  --feroce-scrollbar-thumb-light: #9A9589;
+  --feroce-scrollbar-thumb-dark: #4B5675;
+
+  --feroce-canvas: var(--feroce-canvas-light);
+  --feroce-surface: var(--feroce-surface-light);
+  --feroce-card: var(--feroce-card-light);
+  --feroce-ink: var(--feroce-ink-light);
+  --feroce-border: var(--feroce-border-light);
+  --feroce-accent: var(--feroce-accent-light);
+  --feroce-scrollbar-track: var(--feroce-scrollbar-track-light);
+  --feroce-scrollbar-thumb: var(--feroce-scrollbar-thumb-light);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --feroce-canvas: var(--feroce-canvas-dark);
+    --feroce-surface: var(--feroce-surface-dark);
+    --feroce-card: var(--feroce-card-dark);
+    --feroce-ink: var(--feroce-ink-dark);
+    --feroce-border: var(--feroce-border-dark);
+    --feroce-accent: var(--feroce-accent-dark);
+    --feroce-scrollbar-track: var(--feroce-scrollbar-track-dark);
+    --feroce-scrollbar-thumb: var(--feroce-scrollbar-thumb-dark);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:has(> head > meta[name="color-scheme"][content="light dark"]) {
+      --feroce-canvas: var(--feroce-canvas-dark);
+      --feroce-surface: var(--feroce-surface-dark);
+      --feroce-card: var(--feroce-card-dark);
+      --feroce-ink: var(--feroce-ink-dark);
+      --feroce-border: var(--feroce-border-dark);
+      --feroce-accent: var(--feroce-accent-dark);
+      --feroce-scrollbar-track: var(--feroce-scrollbar-track-dark);
+      --feroce-scrollbar-thumb: var(--feroce-scrollbar-thumb-dark);
+    }
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --feroce-canvas: light-dark(var(--feroce-canvas-light), var(--feroce-canvas-dark));
+    --feroce-surface: light-dark(var(--feroce-surface-light), var(--feroce-surface-dark));
+    --feroce-card: light-dark(var(--feroce-card-light), var(--feroce-card-dark));
+    --feroce-ink: light-dark(var(--feroce-ink-light), var(--feroce-ink-dark));
+    --feroce-border: light-dark(var(--feroce-border-light), var(--feroce-border-dark));
+    --feroce-accent: light-dark(var(--feroce-accent-light), var(--feroce-accent-dark));
+    --feroce-scrollbar-track: light-dark(var(--feroce-scrollbar-track-light), var(--feroce-scrollbar-track-dark));
+    --feroce-scrollbar-thumb: light-dark(var(--feroce-scrollbar-thumb-light), var(--feroce-scrollbar-thumb-dark));
+  }
+
+  scrollbar-color: var(--feroce-scrollbar-thumb) var(--feroce-scrollbar-track);
+}
+
 /* ── Base Styles ── */
 html {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  accent-color: var(--feroce-accent);
 }
 
 body {
   overflow-x: hidden;
   font-family: var(--font-sans);
-  color: var(--color-navy);
-  background-color: var(--color-cream);
+  color: var(--feroce-ink);
+  background-color: var(--feroce-canvas);
 }
 
-/* ── Accent colors for checkboxes ── */
+/* ── Accent colors for form inputs ── */
 input[type=checkbox] {
-  accent-color: var(--color-navy);
+  accent-color: var(--feroce-accent);
 }
 input[type=checkbox].accent-gold {
   accent-color: var(--color-gold);
 }
 input[type=checkbox].accent-navy {
-  accent-color: var(--color-navy);
+  accent-color: var(--feroce-accent);
 }
 input[type=color] {
-  accent-color: var(--color-navy);
+  accent-color: var(--feroce-accent);
+}
+
+/* ── Zero-JS / SSR-safe theme toggle icon visibility ── */
+.theme-show-dark {
+  display: none;
+}
+.theme-show-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-dark {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-show-dark {
+    display: inline-flex;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-show-light {
+    display: none;
+  }
 }
 
 /* ── Tailwind v4 utility overrides ── */
@@ -98,23 +219,23 @@ input[type=color] {
 
 /* ── Button base (all buttons sharp, uppercase, letter-spaced) ── */
 .btn-primary {
-  @apply bg-navy text-white uppercase font-sans font-medium text-[11px] rounded-none px-9 py-4 transition-all duration-300;
+  @apply bg-navy text-white dark:bg-gold dark:text-navy uppercase font-sans font-medium text-[11px] rounded-none px-9 py-4 transition-all duration-300;
   letter-spacing: 0.2em;
 }
 .btn-primary:hover {
-  @apply bg-gold text-navy;
+  @apply bg-gold text-navy dark:bg-[#F4F1EA] dark:text-navy;
   box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
 }
 
 /* ── Label style (uppercase, letter-spaced, tiny) ── */
 .label {
-  @apply uppercase font-sans font-medium text-[11px] text-navy;
+  @apply uppercase font-sans font-medium text-[11px] text-navy dark:text-[#F4F1EA];
   letter-spacing: 0.3em;
 }
 
 /* ── Thin line borders ── */
 .line-border {
-  @apply border border-line;
+  @apply border border-line dark:border-white/15;
 }
 
 /* ── Smooth image loading ── */
@@ -160,6 +281,6 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(10, 17, 40, 0.45);
-  backdrop-filter: blur(6px);
+  background-color: rgba(7, 12, 27, 0.58);
+  backdrop-filter: blur(8px);
 }
