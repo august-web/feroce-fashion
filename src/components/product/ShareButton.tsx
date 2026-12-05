@@ -100,7 +100,7 @@ export function ShareButton({ name, slug, className = '' }: ShareButtonProps) {
     <div ref={ref} className={`relative ${className}`}>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 text-[11px] uppercase tracking-[0.15em] text-navy/50 hover:text-navy transition-colors duration-150 py-2"
+        className="flex items-center gap-2 text-[11px] uppercase tracking-[0.15em] text-navy/50 dark:text-[#F4F1EA]/55 hover:text-navy dark:hover:text-[#F4F1EA] transition-colors duration-150 py-2"
         aria-label="Share this product"
       >
         <Share2 size={14} strokeWidth={1.5} />
@@ -108,10 +108,10 @@ export function ShareButton({ name, slug, className = '' }: ShareButtonProps) {
       </button>
 
       {open && (
-        <div className="absolute bottom-full left-0 mb-2 w-56 bg-white border border-[#E2DFD8] shadow-lg z-50">
-          <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E2DFD8]">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-navy/60 font-medium">Share</span>
-            <button onClick={() => setOpen(false)} className="text-navy/40 hover:text-navy transition-colors">
+        <div className="absolute bottom-full left-0 mb-2 w-56 bg-white dark:bg-[#111A36] border border-[#E2DFD8] dark:border-white/15 shadow-lg z-50">
+          <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E2DFD8] dark:border-white/10">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-navy/60 dark:text-[#F4F1EA]/65 font-medium">Share</span>
+            <button onClick={() => setOpen(false)} className="text-navy/40 dark:text-[#F4F1EA]/45 hover:text-navy dark:hover:text-[#F4F1EA] transition-colors">
               <X size={14} />
             </button>
           </div>
@@ -124,7 +124,7 @@ export function ShareButton({ name, slug, className = '' }: ShareButtonProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-4 py-2.5 text-sm text-navy/70 hover:bg-cream hover:text-navy transition-colors duration-150"
+                className="flex items-center gap-3 px-4 py-2.5 text-sm text-navy/70 dark:text-[#F4F1EA]/75 hover:bg-cream dark:hover:bg-[#172347] hover:text-navy dark:hover:text-[#F4F1EA] transition-colors duration-150"
               >
                 {option.icon}
                 <span>{option.name}</span>
@@ -132,15 +132,15 @@ export function ShareButton({ name, slug, className = '' }: ShareButtonProps) {
             ))}
           </div>
 
-          <div className="border-t border-[#E2DFD8] px-4 py-2.5">
+          <div className="border-t border-[#E2DFD8] dark:border-white/10 px-4 py-2.5">
             <button
               onClick={copyLink}
-              className="flex items-center gap-2 w-full text-sm text-navy/70 hover:text-navy transition-colors duration-150"
+              className="flex items-center gap-2 w-full text-sm text-navy/70 dark:text-[#F4F1EA]/75 hover:text-navy dark:hover:text-[#F4F1EA] transition-colors duration-150"
             >
               {copied ? (
                 <>
-                  <Check size={14} className="text-green-600" />
-                  <span className="text-green-600 text-[11px] uppercase tracking-wider">Copied!</span>
+                  <Check size={14} className="text-green-600 dark:text-emerald-400" />
+                  <span className="text-green-600 dark:text-emerald-400 text-[11px] uppercase tracking-wider">Copied!</span>
                 </>
               ) : (
                 <>
