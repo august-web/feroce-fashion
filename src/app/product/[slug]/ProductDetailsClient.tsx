@@ -96,36 +96,36 @@ export function ProductDetailsClient({
           <button
             id="primary-buy-button"
             onClick={handleAddToCart}
-            className="w-full bg-[#4A4D52] hover:bg-navy text-white text-xs sm:text-sm font-semibold rounded-full py-4 px-8 tracking-wider uppercase shadow-md transition-all duration-300 inline-flex items-center justify-center gap-3 min-h-[52px] group"
+            className="w-full bg-[#4A4D52] hover:bg-navy text-white dark:bg-gold dark:text-navy dark:hover:bg-[#F4F1EA] text-xs sm:text-sm font-semibold rounded-full py-4 px-8 tracking-wider uppercase shadow-md transition-all duration-300 inline-flex items-center justify-center gap-3 min-h-[52px] group"
           >
-            <ShoppingBag className="w-4 h-4 text-gold transition-transform group-hover:scale-110" />
+            <ShoppingBag className="w-4 h-4 text-gold dark:text-navy transition-transform group-hover:scale-110" />
             <span>
               {product.preorder ? 'Pre-Order Allocation' : 'Add to Bag'} — {formatPrice(subtotal)}
             </span>
-            <ArrowUpRight className="w-4 h-4 text-white/80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-4 h-4 text-white/80 dark:text-navy/80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
         </div>
       </div>
 
       {/* 4. Dallas Atelier Trust Pillars */}
-      <div className="rounded-[24px] bg-[#F6F6F8] p-5 sm:p-6 border border-gray-100 space-y-3">
+      <div className="rounded-[24px] bg-[#F6F6F8] dark:bg-[#111A36] p-5 sm:p-6 border border-gray-100 dark:border-white/10 space-y-3">
         {product.preorder && (
           <div className="flex items-start gap-3">
             <Clock className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" />
-            <p className="text-xs text-navy/80 font-medium leading-relaxed">
+            <p className="text-xs text-navy/80 dark:text-[#F4F1EA]/80 font-medium leading-relaxed">
               <strong>Limited Atelier Batch:</strong> Handcrafted in Dallas, TX. Priority production allocation reserved instantly (Ships in 4–8 weeks).
             </p>
           </div>
         )}
         <div className="flex items-start gap-3">
           <Award className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" />
-          <p className="text-xs text-navy/70 leading-relaxed">
+          <p className="text-xs text-navy/70 dark:text-[#F4F1EA]/75 leading-relaxed">
             Authenticity and 24K gold-plated monogram hardware craftsmanship guaranteed by FÉROCE Dallas.
           </p>
         </div>
         <div className="flex items-start gap-3">
           <ShieldCheck className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" />
-          <p className="text-xs text-navy/70 leading-relaxed">
+          <p className="text-xs text-navy/70 dark:text-[#F4F1EA]/75 leading-relaxed">
             Complimentary express delivery on US orders over $200. Dedicated 48-hour concierge support.
           </p>
         </div>
@@ -147,8 +147,8 @@ export function ProductDetailsClient({
           }
           className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold border transition-all duration-200 ${
             inWishlist
-              ? 'border-red-200 bg-red-50 text-red-600'
-              : 'border-gray-200 bg-white text-navy/70 hover:text-navy hover:border-gray-300'
+              ? 'border-red-200 dark:border-red-400/30 bg-red-50 dark:bg-red-500/15 text-red-600 dark:text-red-300'
+              : 'border-gray-200 dark:border-white/15 bg-white dark:bg-[#111A36] text-navy/70 dark:text-[#F4F1EA]/75 hover:text-navy dark:hover:text-[#F4F1EA] hover:border-gray-300 dark:hover:border-white/25'
           }`}
         >
           <Heart size={14} fill={inWishlist ? 'currentColor' : 'none'} />
