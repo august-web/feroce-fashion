@@ -327,7 +327,7 @@ export function Navbar() {
                   {/* Dropdown Bottom Banner */}
                   <div className="mt-5 pt-3 border-t border-gray-100 dark:border-white/10 flex items-center justify-between bg-cream/40 dark:bg-[#0A1128]/70 -mx-6 -mb-6 px-6 py-3 rounded-b-3xl">
                     <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-navy/50 dark:text-[#F4F1EA]/60 font-medium">
-                      Complimentary US Express Shipping over $200
+                      Free US Standard Shipping on Every Bag
                     </span>
                     <Link
                       href="/shop"
@@ -791,7 +791,7 @@ export function Navbar() {
         <div className="p-4 border-t border-gray-100 dark:border-white/10 bg-[#F6F6F8] dark:bg-[#070C1B] text-center shrink-0 rounded-br-[32px] sm:rounded-br-[40px]">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-[#111A36] border border-gray-200/70 dark:border-white/15 text-[9px] font-semibold uppercase tracking-wider text-navy/70 dark:text-[#F4F1EA]/80 shadow-2xs mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-gold inline-block" />
-            Free US Express Shipping over $200
+            Free US Standard Shipping on Every Bag
           </div>
           <p className="text-[9px] uppercase tracking-[0.24em] text-navy/45 dark:text-[#F4F1EA]/50 font-semibold">
             Dallas, TX • Handcrafted Luxury
