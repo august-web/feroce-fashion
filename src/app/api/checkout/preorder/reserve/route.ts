@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { createClient as createServerSupabase } from '@/lib/supabase/server'
+import {
+  US_STANDARD_SHIPPING_DOLLARS,
+  WHITE_GLOVE_SHIPPING_DOLLARS,
+} from '@/lib/shipping'
 
 interface ReserveRequestItem {
   productId: string
@@ -22,12 +26,18 @@ interface ReserveRequestBody {
   }
   items: ReserveRequestItem[]
   reservationOption: 'zero_down' | 'split_pay_instock'
+  shippingMethod?: 'standard' | 'white_glove'
 }
 
 export async function POST(request: NextRequest) {
   try {
     const body: ReserveRequestBody = await request.json()
-    const { customer, items, reservationOption } = body
+    const {
+      customer,
+      items,
+      reservationOption,
+      shippingMethod = 'standard',
+    } = body
 
     if (!customer?.fullName || !customer?.email || !customer?.address || !customer?.city || !customer?.state || !customer?.zip) {
       return NextResponse.json({ error: 'Please provide full contact and shipping details.' }, { status: 400 })
@@ -38,6 +48,9 @@ export async function POST(request: NextRequest) {
     }
     if (reservationOption !== 'zero_down') {
       return NextResponse.json({ error: 'Unsupported reservation option.' }, { status: 400 })
+    }
+    if (!['standard', 'white_glove'].includes(shippingMethod)) {
+      return NextResponse.json({ error: 'Unsupported shipping method.' }, { status: 400 })
     }
     if (items.some((item) =>
       !item?.productId || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 99
@@ -85,7 +98,13 @@ export async function POST(request: NextRequest) {
     }
 
     const fullValue = preorderTotal
-    const shipping = fullValue >= 200 ? 0 : 15
+    const country = customer.country?.trim().toUpperCase() || 'US'
+    // Keep the existing international reservation estimate unchanged.
+    const shipping = shippingMethod === 'white_glove'
+      ? WHITE_GLOVE_SHIPPING_DOLLARS
+      : country === 'US'
+        ? US_STANDARD_SHIPPING_DOLLARS
+        : fullValue >= 200 ? 0 : 15
     const tax = Math.round(fullValue * 0.0825 * 100) / 100
     const grandTotal = Math.round((fullValue + shipping + tax) * 100) / 100
 
@@ -123,13 +142,14 @@ export async function POST(request: NextRequest) {
           country: customer.country || 'US',
           preorder_reservation: true,
           reservation_type: reservationOption,
+          shipping_method: shippingMethod,
           charged_today: chargedToday,
           total_reservation_value: grandTotal,
           preorder_balance_due: grandTotal,
           estimated_dispatch: '3–4 Weeks from Dallas Atelier',
           reserved_at: new Date().toISOString(),
         },
-        notes: `Dallas Atelier Pre-Order Allocation Reservation: $0 charged today. Balance of $${grandTotal.toFixed(2)} due prior to insured white-glove dispatch.`,
+        notes: `Dallas Atelier Pre-Order Allocation Reservation: $0 charged today. Balance of $${grandTotal.toFixed(2)} due prior to ${shippingMethod === 'white_glove' ? 'White-Glove Priority' : 'standard'} dispatch.`,
       })
       .select('id')
       .single()
