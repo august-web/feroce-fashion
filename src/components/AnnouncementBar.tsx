@@ -22,7 +22,7 @@ export function AnnouncementBar() {
               NOW AVAILABLE
             </span>
             <span className="text-white/90 truncate font-medium text-[9px] sm:text-[10px] tracking-wider">
-              Complimentary US Express Shipping over $200
+              Free US Standard Shipping on Every Bag
             </span>
             <Link
               href="/shop"
