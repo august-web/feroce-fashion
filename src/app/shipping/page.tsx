@@ -24,8 +24,7 @@ export default function ShippingPage() {
         <div className="grid md:grid-cols-2 gap-8 md:gap-12">
           <div>
             <h3 className="font-serif text-lg text-navy dark:text-[#F4F1EA] mb-2">United States</h3>
-            <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm leading-relaxed">Standard shipping: 5-7 business days. Express shipping: 2-3 business days ($18 at checkout).</p>
-            <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm leading-relaxed mt-2">All orders over $200 receive free standard shipping within the United States.</p>
+            <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm leading-relaxed">Standard shipping is complimentary on every US bag order and typically takes 5-7 business days. White-Glove Priority delivery is available as a $25 upgrade at checkout.</p>
           </div>
           <div>
             <h3 className="font-serif text-lg text-navy dark:text-[#F4F1EA] mb-2">International Shipping</h3>
