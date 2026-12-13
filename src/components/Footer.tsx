@@ -10,8 +10,8 @@ const VALUE_PILLARS = [
   },
   {
     icon: Truck,
-    title: 'Express Delivery',
-    description: 'Complimentary US shipping over $200',
+    title: 'Complimentary Delivery',
+    description: 'Free standard shipping across the US',
   },
   {
     icon: ShieldCheck,
