@@ -119,6 +119,7 @@ supabase/
 ## Notes
 
 - All sales are final: no refunds, returns, or exchanges (per brand policy).
+- US standard shipping is complimentary on every bag order. White-Glove Priority is an optional $25 upgrade; international shipping rates are unchanged.
 - Denim De Ville collection is now in stock and ready to ship. Made-to-order bespoke drops ship in 4–8 weeks.
 - Site serves from `www.ferocefashionff.com`; canonical URLs, sitemap, and webhook all use the `www.` host.
 
