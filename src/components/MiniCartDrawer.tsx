@@ -12,8 +12,6 @@ interface MiniCartDrawerProps {
   onClose?: () => void
 }
 
-const FREE_SHIPPING_THRESHOLD = 200
-
 export function MiniCartDrawer({ open: propOpen, onClose: propOnClose }: MiniCartDrawerProps = {}) {
   const { items, subtotal, updateQuantity, removeItem, isMiniCartOpen, closeMiniCart } = useCartStore()
   const drawerRef = useRef<HTMLDivElement>(null)
@@ -43,8 +41,6 @@ export function MiniCartDrawer({ open: propOpen, onClose: propOnClose }: MiniCar
 
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0)
   const currentSubtotal = subtotal()
-  const freeShippingDelta = FREE_SHIPPING_THRESHOLD - currentSubtotal
-  const shippingProgress = Math.min(100, Math.max(0, (currentSubtotal / FREE_SHIPPING_THRESHOLD) * 100))
   const hasPreorders = items.some((i) => i.preorder)
   const allPreorders = items.length > 0 && items.every((i) => i.preorder)
 
@@ -92,30 +88,12 @@ export function MiniCartDrawer({ open: propOpen, onClose: propOnClose }: MiniCar
           </button>
         </div>
 
-        {/* ── Free Shipping Progress Bar ── */}
-        <div className="px-6 py-3.5 bg-[#F6F6F8] dark:bg-[#111A36] border-b border-gray-100 dark:border-white/10 shrink-0">
-          <div className="flex items-center justify-between text-[11px] font-sans font-semibold mb-2">
-            {freeShippingDelta <= 0 ? (
-              <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
-                <Sparkles size={12} className="text-gold" />
-                Complimentary Express Shipping Unlocked
-              </span>
-            ) : (
-              <span className="text-navy/70 dark:text-[#F4F1EA]/75">
-                Add <strong className="text-navy dark:text-[#F4F1EA]">${freeShippingDelta.toFixed(2)}</strong> for Free Express Delivery
-              </span>
-            )}
-            <span className="text-[10px] text-navy/40 dark:text-[#F4F1EA]/45 font-mono">
-              {Math.round(shippingProgress)}%
-            </span>
+        {items.length > 0 && (
+          <div className="flex items-center gap-2 border-b border-gray-100 dark:border-white/10 bg-emerald-50/80 dark:bg-emerald-500/10 px-6 py-3 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 shrink-0">
+            <ShieldCheck size={14} className="shrink-0" />
+            Free US standard shipping on every bag
           </div>
-          <div className="h-1.5 w-full bg-gray-200 dark:bg-white/10 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gold transition-all duration-500 ease-out rounded-full"
-              style={{ width: `${shippingProgress}%` }}
-            />
-          </div>
-        </div>
+        )}
 
         {/* ── Content: Empty State or Items List ── */}
         {items.length === 0 ? (
