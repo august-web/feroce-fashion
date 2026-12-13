@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Eye, EyeOff, ArrowRight, Check, Sparkles } from 'lucide-react'
+import { Eye, EyeOff, ArrowRight, Check, Sparkles, Truck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { registerAction } from '@/lib/auth-actions'
 
@@ -52,6 +52,10 @@ export function RegisterForm() {
         <p className="text-xs text-navy/50 dark:text-[#F4F1EA]/55 max-w-sm mx-auto mb-8 leading-relaxed font-sans">
           Click the link in the message to activate your profile and unlock immediate private reservations and order tracking.
         </p>
+        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-400/25 px-4 py-2 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 mb-6">
+          <Truck size={14} />
+          Free US standard shipping on every bag
+        </div>
         <div className="space-y-3">
           <Link
             href="/login"
@@ -96,7 +100,8 @@ export function RegisterForm() {
             ✦ Atelier Concierge
           </span>
           <span className="rounded-full px-2.5 py-1 bg-white dark:bg-[#0A1128] border border-gray-200 dark:border-white/15 text-[10px] font-medium text-navy/70 dark:text-[#F4F1EA]/75">
-            ✦ Express Delivery
+            <Truck size={11} className="inline mr-1 text-emerald-700 dark:text-emerald-300" />
+            Free US Standard Shipping
           </span>
         </div>
       </div>
