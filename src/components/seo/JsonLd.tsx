@@ -80,8 +80,7 @@ export function ProductJsonLd({
       shippingDetails: {
         '@type': 'OfferShippingDetails',
         shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
-        shippingRate: { '@type': 'MonetaryAmount', value: '15.00', currency: 'USD' },
-        freeShippingThreshold: { '@type': 'MonetaryAmount', value: '200', currency: 'USD' },
+        shippingRate: { '@type': 'MonetaryAmount', value: '0.00', currency: 'USD' },
         deliveryTime: {
           '@type': 'ShippingDeliveryTime',
           handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
