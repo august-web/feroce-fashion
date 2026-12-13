@@ -2,14 +2,15 @@
 
 import { formatPrice } from '@/lib/types'
 import { useCartStore } from '@/store/cart'
+import { US_STANDARD_SHIPPING_DOLLARS } from '@/lib/shipping'
 
 export function CheckoutSummary() {
   const { items, subtotal } = useCartStore()
 
-  const subtotalCents = subtotal()
-  const shippingCents = subtotalCents >= 20000 ? 0 : 1500 // Free over $200
-  const taxCents = Math.round(subtotalCents * 0.0825) // 8.25% estimated tax
-  const totalCents = subtotalCents + shippingCents + taxCents
+  const subtotalDollars = subtotal()
+  const shippingDollars = US_STANDARD_SHIPPING_DOLLARS
+  const taxDollars = Math.round(subtotalDollars * 0.0825 * 100) / 100
+  const totalDollars = subtotalDollars + shippingDollars + taxDollars
 
   return (
     <div className="bg-cream dark:bg-[#111A36] border border-line dark:border-white/10 p-6 sm:p-7">
@@ -49,26 +50,26 @@ export function CheckoutSummary() {
       <div className="space-y-3 text-sm mt-4">
         <div className="flex justify-between">
           <span className="text-navy/60 dark:text-[#F4F1EA]/65">Subtotal ({items.length} {items.length === 1 ? 'item' : 'items'})</span>
-          <span className="font-medium text-navy dark:text-[#F4F1EA]">{formatPrice(subtotalCents)}</span>
+          <span className="font-medium text-navy dark:text-[#F4F1EA]">{formatPrice(subtotalDollars)}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-navy/60 dark:text-[#F4F1EA]/65">Shipping</span>
+          <span className="text-navy/60 dark:text-[#F4F1EA]/65">US Standard Shipping</span>
           <span className="font-medium text-navy dark:text-[#F4F1EA]">
-            {shippingCents === 0 ? (
+            {shippingDollars === 0 ? (
               <span className="text-gold">Free</span>
             ) : (
-              formatPrice(shippingCents)
+              formatPrice(shippingDollars)
             )}
           </span>
         </div>
         <div className="flex justify-between">
           <span className="text-navy/60 dark:text-[#F4F1EA]/65">Estimated Tax</span>
-          <span className="font-medium text-navy dark:text-[#F4F1EA]">{formatPrice(taxCents)}</span>
+          <span className="font-medium text-navy dark:text-[#F4F1EA]">{formatPrice(taxDollars)}</span>
         </div>
         <div className="h-px bg-line dark:bg-white/10" />
         <div className="flex justify-between">
           <span className="font-serif text-base font-semibold text-navy dark:text-[#F4F1EA]">Total</span>
-          <span className="font-serif text-base font-semibold text-navy dark:text-[#F4F1EA]">{formatPrice(totalCents)}</span>
+          <span className="font-serif text-base font-semibold text-navy dark:text-[#F4F1EA]">{formatPrice(totalDollars)}</span>
         </div>
       </div>
 
