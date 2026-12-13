@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useCartStore } from '@/store/cart'
 import { createClient } from '@/lib/supabase/client'
 import { formatPrice } from '@/lib/types'
+import { US_STANDARD_SHIPPING_DOLLARS, WHITE_GLOVE_SHIPPING_DOLLARS } from '@/lib/shipping'
 import {
   ShieldCheck,
   Sparkles,
@@ -126,8 +127,8 @@ export function CheckoutClient() {
 
   // Shipping cost
   const discountedSubtotal = Math.max(0, fullSubtotal - discountCents / 100)
-  const baseShippingCost = discountedSubtotal >= 200 ? 0 : 15
-  const shippingCost = shippingMethod === 'white_glove' ? 25 : baseShippingCost
+  const baseShippingCost = US_STANDARD_SHIPPING_DOLLARS
+  const shippingCost = shippingMethod === 'white_glove' ? WHITE_GLOVE_SHIPPING_DOLLARS : baseShippingCost
 
   // Tax and Grand Total
   const estimatedTax = Math.round(discountedSubtotal * 0.0825 * 100) / 100
@@ -252,6 +253,7 @@ export function CheckoutClient() {
               color: i.color,
             })),
             reservationOption: 'zero_down',
+            shippingMethod,
           }),
         })
 
@@ -611,14 +613,14 @@ export function CheckoutClient() {
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
                             <span className="font-sans font-bold text-xs sm:text-sm text-navy dark:text-[#F4F1EA]">
-                              Atelier Insured Ground
+                              Free US Standard Shipping
                             </span>
                             <span className="font-bold text-xs text-emerald-800 dark:text-emerald-300">
-                              {baseShippingCost === 0 ? 'Complimentary' : '$15.00'}
+                              Complimentary
                             </span>
                           </div>
                           <p className="text-[11px] text-navy/60 dark:text-[#F4F1EA]/65 font-sans mt-0.5 leading-snug">
-                            3–5 business days dispatch for in-stock pieces. Dallas dust bag and rigid box included.
+                            Complimentary on every US bag order. Standard delivery in 5–7 business days.
                           </p>
                         </div>
                       </div>
@@ -649,7 +651,9 @@ export function CheckoutClient() {
                               <Sparkles size={12} className="text-gold" />
                               White-Glove Express
                             </span>
-                            <span className="font-bold text-xs text-navy dark:text-[#F4F1EA]">$25.00</span>
+                            <span className="font-bold text-xs text-navy dark:text-[#F4F1EA]">
+                              {formatPrice(WHITE_GLOVE_SHIPPING_DOLLARS)}
+                            </span>
                           </div>
                           <p className="text-[11px] text-navy/60 dark:text-[#F4F1EA]/65 font-sans mt-0.5 leading-snug">
                             Priority bench assembly, premium velvet pouch, and direct signature required on delivery.
@@ -952,10 +956,13 @@ export function CheckoutClient() {
                             </button>
                           </div>
                           {promoMessage && (
-                            <div className="mt-1.5 flex items-center justify-between text-[11px] text-emerald-700 dark:text-emerald-300 font-medium font-sans pl-2 pr-1">
+                            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-700 dark:text-emerald-300 font-medium font-sans pl-2 pr-1">
                               <span className="flex items-center gap-1">
                                 <Check size={12} strokeWidth={2.5} />
                                 {promoMessage}
+                              </span>
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300">
+                                Free US Standard Shipping
                               </span>
                               <button
                                 type="button"
@@ -1009,7 +1016,7 @@ export function CheckoutClient() {
 
                       <div className="flex justify-between items-center text-navy/70 dark:text-[#F4F1EA]/75">
                         <span>
-                          {shippingMethod === 'white_glove' ? 'White-Glove Priority' : 'Insured Shipping'}
+                          {shippingMethod === 'white_glove' ? 'White-Glove Priority' : 'US Standard Shipping'}
                         </span>
                         <span className="font-semibold">
                           {shippingCost === 0 ? (
