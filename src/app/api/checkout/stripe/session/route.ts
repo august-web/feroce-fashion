@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js'
 import { createClient as createServerSupabase } from '@/lib/supabase/server'
 import { getStripe } from '@/lib/stripe'
 import { evaluatePromoCode } from '@/lib/promo'
+import { US_STANDARD_SHIPPING_DOLLARS, WHITE_GLOVE_SHIPPING_DOLLARS } from '@/lib/shipping'
 
 // The client only sends productId + quantity (+ optional color preference).
 // Names, slugs, images, and especially PRICES are always resolved from the
@@ -21,11 +22,7 @@ interface CheckoutRequest {
   promoCode?: string
 }
 
-// Prices are stored and displayed in DOLLARS (e.g. 350 = $350.00).
-// Stripe expects amounts in CENTS, so every amount sent to Stripe is
-// converted here at the boundary. Free shipping over $200.
-const FREE_SHIPPING_THRESHOLD = 200
-const STANDARD_SHIPPING_CENTS = 1500
+// Prices are stored and displayed in DOLLARS. Stripe expects amounts in CENTS.
 const SITE_ORIGIN = 'https://www.ferocefashionff.com'
 
 /**
@@ -289,8 +286,8 @@ export async function POST(request: NextRequest) {
       }
 
       const shippingCents = shippingMethod === 'white_glove'
-        ? 2500
-        : fullSubtotalCents >= FREE_SHIPPING_THRESHOLD * 100 ? 0 : STANDARD_SHIPPING_CENTS
+        ? Math.round(WHITE_GLOVE_SHIPPING_DOLLARS * 100)
+        : Math.round(US_STANDARD_SHIPPING_DOLLARS * 100)
 
       if (shippingCents > 0) {
         lineItems.push({
