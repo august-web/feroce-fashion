@@ -8,9 +8,7 @@ import { OrderSummary } from '@/components/bag/OrderSummary'
 import { EmptyBag } from '@/components/bag/EmptyBag'
 import { ProductCard } from '@/components/home/ProductCard'
 import type { Product, CartItem } from '@/lib/types'
-import { ArrowLeft, Sparkles, ArrowRight } from 'lucide-react'
-
-const FREE_SHIPPING_THRESHOLD = 200
+import { ArrowLeft, Sparkles, ArrowRight, Truck } from 'lucide-react'
 
 const DEMO_ITEMS: CartItem[] = [
   {
@@ -106,9 +104,6 @@ export default function BagClient() {
   const displayItems = items.length > 0 ? items : (isDemo ? DEMO_ITEMS : [])
 
   const count = displayItems.reduce((acc, i) => acc + i.quantity, 0)
-  const currentSubtotal = displayItems.reduce((acc, i) => acc + i.price * i.quantity, 0)
-  const freeShippingDelta = FREE_SHIPPING_THRESHOLD - currentSubtotal
-  const shippingProgress = Math.min(100, Math.max(0, (currentSubtotal / FREE_SHIPPING_THRESHOLD) * 100))
   const hasPreorders = displayItems.some((i) => i.preorder)
   const hasInStock = displayItems.some((i) => !i.preorder)
 
@@ -146,30 +141,17 @@ export default function BagClient() {
             <>
               {/* Two-column layout */}
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
-                {/* Left — Free Shipping Bar + Item Cards */}
+                {/* Left — Shipping Benefit + Item Cards */}
                 <div className="lg:col-span-7 xl:col-span-8 space-y-6">
-                  {/* Free Shipping Progress Pill Card */}
-                  <div className="rounded-[28px] sm:rounded-[32px] bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-white/10 p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                    <div className="flex items-center justify-between text-xs sm:text-sm font-sans font-semibold mb-2.5">
-                      {freeShippingDelta <= 0 ? (
-                        <span className="text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 font-bold">
-                          <Sparkles size={14} className="text-gold" />
-                          Complimentary US Express Shipping Unlocked
-                        </span>
-                      ) : (
-                        <span className="text-navy/70 dark:text-[#F4F1EA]/75">
-                          Add <strong className="text-navy dark:text-[#F4F1EA] font-bold">${freeShippingDelta.toFixed(2)}</strong> more for Complimentary Express Shipping
-                        </span>
-                      )}
-                      <span className="text-xs text-navy/40 dark:text-[#F4F1EA]/45 font-mono">
-                        {Math.round(shippingProgress)}%
-                      </span>
-                    </div>
-                    <div className="h-2 w-full bg-gray-200/90 dark:bg-white/10 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-gold transition-all duration-500 ease-out rounded-full"
-                        style={{ width: `${shippingProgress}%` }}
-                      />
+                  <div className="flex items-center gap-3 rounded-[24px] bg-emerald-50/80 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-400/25 px-5 py-4">
+                    <Truck size={18} className="shrink-0 text-emerald-700 dark:text-emerald-300" />
+                    <div>
+                      <p className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                        Free US Standard Shipping
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-emerald-800/80 dark:text-emerald-200/80">
+                        Complimentary delivery on every bag order.
+                      </p>
                     </div>
                   </div>
 
