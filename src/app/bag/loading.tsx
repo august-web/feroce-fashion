@@ -20,7 +20,7 @@ export default function BagLoading() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start" aria-hidden="true">
             {/* ── Left Column: Shipping Bar + Item Cards ── */}
             <div className="lg:col-span-7 xl:col-span-8 space-y-6">
-              {/* Free Shipping Progress Card */}
+              {/* Shipping Benefit */}
               <div className="rounded-[28px] sm:rounded-[32px] bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-white/10 p-5 sm:p-6 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="h-4 w-64 rounded-full bg-gray-200/80 dark:bg-white/10 animate-pulse" />
