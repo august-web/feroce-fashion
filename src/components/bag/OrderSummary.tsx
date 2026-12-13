@@ -6,6 +6,7 @@ import { formatPrice } from '@/lib/types'
 import { useCartStore } from '@/store/cart'
 import { createClient } from '@/lib/supabase/client'
 import { ArrowRight, ShieldCheck, Check, Sparkles, Lock, X } from 'lucide-react'
+import { US_STANDARD_SHIPPING_DOLLARS } from '@/lib/shipping'
 
 import type { CartItem } from '@/lib/types'
 
@@ -43,12 +44,12 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
     .filter((i) => i.preorder)
     .reduce((sum, i) => sum + i.price * i.quantity, 0)
 
-  // All amounts in DOLLARS. Free shipping over $200, standard shipping $15.
+  // All amounts in DOLLARS.
   const subtotalDollars = propItems
     ? propItems.reduce((acc, i) => acc + i.price * i.quantity, 0)
     : subtotal()
   const discountedSubtotalDollars = Math.max(0, subtotalDollars - discountCents / 100)
-  const shippingDollars = discountedSubtotalDollars >= 200 ? 0 : 15
+  const shippingDollars = US_STANDARD_SHIPPING_DOLLARS
   const taxDollars = Math.round(discountedSubtotalDollars * 0.0825 * 100) / 100
   const totalDollars = discountedSubtotalDollars + shippingDollars + taxDollars
 
@@ -197,7 +198,7 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
         )}
 
         <div className="flex justify-between items-center text-navy/70 dark:text-[#F4F1EA]/75">
-          <span>Shipping</span>
+          <span>US Standard Shipping</span>
           <span className="font-bold">
             {shippingDollars === 0 ? (
               <span className="text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-1">
