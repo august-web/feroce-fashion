@@ -63,8 +63,8 @@ export function ProductDetailsClient({
     {
       title: 'Complimentary Shipping & Atelier Warranty',
       content: product.preorder
-        ? 'Made to order in Dallas atelier — ships within 4–8 weeks with tracked express courier. Complimentary standard delivery on US orders over $200. All sales are final. If your piece arrives with any damage or defect, contact us within 48 hours at Ferocefashionff@gmail.com for priority concierge support.'
-        : 'Handcrafted precision. Complimentary tracked delivery on US orders over $200. All sales are final. If your piece arrives with any defect, notify us within 48 hours for immediate replacement.',
+        ? 'Made to order in Dallas atelier — ships within 4–8 weeks with tracked delivery. Complimentary standard delivery on every US bag order. All sales are final. If your piece arrives with any damage or defect, contact us within 48 hours at Ferocefashionff@gmail.com for priority concierge support.'
+        : 'Handcrafted precision. Complimentary standard delivery on every US bag order. All sales are final. If your piece arrives with any defect, notify us within 48 hours for immediate replacement.',
     },
   ]
 
@@ -126,7 +126,7 @@ export function ProductDetailsClient({
         <div className="flex items-start gap-3">
           <ShieldCheck className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" />
           <p className="text-xs text-navy/70 dark:text-[#F4F1EA]/75 leading-relaxed">
-            Complimentary express delivery on US orders over $200. Dedicated 48-hour concierge support.
+            Complimentary standard delivery on every US bag order. Dedicated 48-hour concierge support.
           </p>
         </div>
       </div>
