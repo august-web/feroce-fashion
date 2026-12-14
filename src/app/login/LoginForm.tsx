@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Eye, EyeOff, ArrowRight } from 'lucide-react'
+import { Eye, EyeOff, ArrowRight, Truck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { loginAction } from '@/lib/auth-actions'
 
@@ -43,6 +43,10 @@ export function LoginForm() {
         <p className="text-xs sm:text-sm text-navy/60 dark:text-[#F4F1EA]/65 font-sans max-w-sm mx-auto leading-relaxed">
           Access your saved creations, active pre-orders, and exclusive atelier allocations.
         </p>
+        <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-400/25 px-3.5 py-2 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">
+          <Truck size={14} />
+          Free US standard shipping on every bag
+        </div>
       </div>
 
       {/* Email */}
