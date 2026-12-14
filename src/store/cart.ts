@@ -11,6 +11,7 @@ interface CartState {
   openMiniCart: () => void
   closeMiniCart: () => void
   setPromoCode: (code: string | null) => void
+  replaceItems: (items: CartItem[]) => void
   addItem: (item: Omit<CartItem, 'quantity'>) => void
   removeItem: (productId: string, color?: string) => void
   updateQuantity: (productId: string, quantity: number, color?: string) => void
@@ -29,6 +30,7 @@ export const useCartStore = create<CartState>()(
       openMiniCart: () => set({ isMiniCartOpen: true }),
       closeMiniCart: () => set({ isMiniCartOpen: false }),
       setPromoCode: (code) => set({ promoCode: code ? code.trim().toUpperCase() : null }),
+      replaceItems: (items) => set({ items }),
 
       addItem: (item) => {
         set((state) => {
