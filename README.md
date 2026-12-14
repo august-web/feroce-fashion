@@ -51,6 +51,8 @@ All values live in `.env.local` (gitignored — never commit secrets) and must a
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
+CRON_SECRET=
+NEXT_PUBLIC_SITE_URL=https://www.ferocefashionff.com
 
 # Stripe (use live keys; test keys only for a dev copy)
 STRIPE_SECRET_KEY=
@@ -73,6 +75,18 @@ The email edge function reads `RESEND_API_KEY` from Supabase secrets, **not** fr
 supabase secrets set RESEND_API_KEY=re_xxxx
 ```
 
+### Abandoned cart reminders
+
+Signed-in cart contents are synchronized to Supabase. Vercel calls `/api/cart-reminders/cron` hourly; use a Vercel plan that supports hourly Cron Jobs and set `CRON_SECRET` and `NEXT_PUBLIC_SITE_URL` in the Vercel project environment. The job sends one reminder when a cart has been unchanged for at least 24 hours, skips empty carts and opted-out customers, and stops after a completed order.
+
+The reminder template includes the business mailing address and requires it as a Supabase Edge Function secret:
+
+```bash
+supabase secrets set BUSINESS_POSTAL_ADDRESS="YOUR BUSINESS MAILING ADDRESS"
+```
+
+Apply the migration with `supabase db push` and redeploy `send-email` after updating its template. The unsubscribe link is included in each reminder.
+
 ## Stripe Setup
 
 - **Checkout** uses Stripe Checkout Sessions created by `POST /api/checkout/stripe/session` (all cart items become line items; Stripe handles quantities, shipping, and tax).
@@ -83,7 +97,7 @@ supabase secrets set RESEND_API_KEY=re_xxxx
 
 ## Email System
 
-All transactional email is sent from `hello@ferocefashionff.com` via the `send-email` edge function with branded FÉROCE templates: welcome, verify-email, password-reset, order-confirmation, order-shipped, order-cancelled, new-order-admin, newsletter.
+All transactional email is sent from `hello@ferocefashionff.com` via the `send-email` edge function with branded FÉROCE templates: welcome, verify-email, password-reset, order-confirmation, order-shipped, order-cancelled, new-order-admin, newsletter, and abandoned-cart reminders.
 
 > **Important:** in Supabase Dashboard → Authentication → Email, turn **off** "Confirm email" so only the branded verification email goes out (not Supabase's default one).
 
