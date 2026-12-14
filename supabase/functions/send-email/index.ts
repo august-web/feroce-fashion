@@ -199,6 +199,25 @@ function newsletterEmail(name) {
   };
 }
 
+function abandonedCartEmail(name, items, cartUrl, unsubscribeUrl, postalAddress) {
+  var rows = items.map(function(i) {
+    return '<li style="padding:8px 0;color:#0A1128;">' + esc(i.name)
+      + ' <span style="color:#8a857c;">— Qty ' + esc(i.quantity) + '</span></li>';
+  }).join('');
+  return {
+    subject: "A few FÉROCE pieces are still in your bag",
+    html: wrap('<div class="body">'
+      + '<h2>Your bag is waiting, ' + esc(name) + '.</h2>'
+      + '<p>You left these pieces in your bag. If you’re still thinking it over, they’ll be here when you’re ready.</p>'
+      + '<ul style="padding-left:20px;margin:20px 0;">' + rows + '</ul>'
+      + '<div style="text-align:center;margin:32px 0;"><a href="' + esc(cartUrl) + '" class="btn">RETURN TO YOUR BAG</a></div>'
+      + '<p style="font-size:11px;color:#8a857c;">You’re receiving this one-time reminder because you have an account with FÉROCE and items left in your bag. '
+      + '<a href="' + esc(unsubscribeUrl) + '" style="color:#0A1128;text-decoration:underline;">Unsubscribe from cart reminders</a>.</p>'
+      + '<p style="font-size:11px;color:#8a857c;">FÉROCE mailing address: ' + esc(postalAddress) + '</p>'
+      + '</div>'),
+  };
+}
+
 // 9. REVIEW SUBMITTED (admin)
 function reviewSubmitted(author, productName, rating, body, needsApproval) {
   var stars = "";
@@ -285,6 +304,21 @@ serve(async (req) => {
           emailData = newsletterEmail(params.name || "there");
         }
         break;
+      case "abandoned-cart":
+        var postalAddress = Deno.env.get("BUSINESS_POSTAL_ADDRESS") || "";
+        if (!postalAddress) {
+          return new Response(JSON.stringify({ error: "BUSINESS_POSTAL_ADDRESS is not configured" }), {
+            status: 503, headers: { "Content-Type": "application/json" }
+          });
+        }
+        emailData = abandonedCartEmail(
+          params.name || "there",
+          Array.isArray(params.items) ? params.items : [],
+          params.cartUrl || SITE_URL + "/bag",
+          params.unsubscribeUrl || SITE_URL,
+          postalAddress,
+        );
+        break;
       case "custom":
         emailData = { subject: params.customSubject || "FÉROCE Update", html: wrap(params.customHtml || '<div class="body"><p>Update from FÉROCE.</p></div>') };
         break;
@@ -301,6 +335,13 @@ serve(async (req) => {
       subject: emailData.subject,
       html: emailData.html,
     });
+
+    if (result.error) {
+      console.error("Resend email delivery failed:", result.error);
+      return new Response(JSON.stringify({ error: "Email delivery failed" }), {
+        status: 502, headers: { "Content-Type": "application/json" }
+      });
+    }
 
     return new Response(
       JSON.stringify({ success: true, id: result.data && result.data.id, type: type, to: recipients }),
