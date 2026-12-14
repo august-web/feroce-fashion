@@ -13,7 +13,8 @@ export type EmailType =
   | "order-cancelled"
   | "new-order-admin"
   | "review-submitted"
-  | "newsletter";
+  | "newsletter"
+  | "abandoned-cart";
 
 export interface EmailParams {
   type: EmailType;
@@ -34,6 +35,8 @@ export interface EmailParams {
   reviewRating?: number;
   reviewBody?: string;
   reviewNeedsApproval?: boolean;
+  cartUrl?: string;
+  unsubscribeUrl?: string;
 }
 
 async function triggerEmail(params: EmailParams): Promise<boolean> {
