@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
 
         const { data: existingOrder } = await supabase
           .from('orders')
-          .select('status, shipping_address')
+          .select('status, shipping_address, user_id')
           .eq('id', orderId)
           .single();
 
@@ -76,6 +76,21 @@ export async function POST(request: NextRequest) {
         // side effects (stock decrement, confirmation email) for an
         // order that is already past pending.
         if (existingOrder && existingOrder.status !== 'pending') {
+          if (['paid', 'shipped'].includes(existingOrder.status) && existingOrder.user_id) {
+            const { error: cartError } = await supabase
+              .from('abandoned_carts')
+              .update({
+                items: [],
+                updated_at: new Date().toISOString(),
+                reminder_sent_at: null,
+                reminder_claimed_at: null,
+              })
+              .eq('user_id', existingOrder.user_id);
+            if (cartError) {
+              console.error('Failed to clear completed customer cart:', cartError.message);
+              return NextResponse.json({ error: 'Failed to clear completed customer cart' }, { status: 500 });
+            }
+          }
           return NextResponse.json({ received: true, duplicate: true });
         }
 
@@ -103,7 +118,7 @@ export async function POST(request: NextRequest) {
 
         // Stripe's charge is authoritative for money — record the real
         // amount (cents → dollars) plus the payment intent id.
-        await supabase
+        const { error: paymentUpdateError } = await supabase
           .from('orders')
           .update({
             status: 'paid',
@@ -112,6 +127,26 @@ export async function POST(request: NextRequest) {
             shipping_address: mergedShippingAddress,
           })
           .eq('id', orderId);
+        if (paymentUpdateError) {
+          console.error('Failed to mark order as paid:', paymentUpdateError.message);
+          return NextResponse.json({ error: 'Failed to update order' }, { status: 500 });
+        }
+
+        if (existingOrder?.user_id) {
+          const { error: cartError } = await supabase
+            .from('abandoned_carts')
+            .update({
+              items: [],
+              updated_at: new Date().toISOString(),
+              reminder_sent_at: null,
+              reminder_claimed_at: null,
+            })
+            .eq('user_id', existingOrder.user_id);
+          if (cartError) {
+            console.error('Failed to clear completed customer cart:', cartError.message);
+            return NextResponse.json({ error: 'Failed to clear completed customer cart' }, { status: 500 });
+          }
+        }
 
         // Atomically decrement stock for in-stock line items (pre-orders are made-to-order). Runs only on the
         // pending → paid transition (guarded by the idempotency check above).
