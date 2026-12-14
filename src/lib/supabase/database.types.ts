@@ -60,6 +60,7 @@ export interface Database {
           image_urls: string[]
           color: string
           stock: number
+          preorder?: boolean
           active: boolean
           is_new: boolean
           created_at: string
@@ -74,6 +75,7 @@ export interface Database {
           image_urls?: string[]
           color: string
           stock?: number
+          preorder?: boolean
           active?: boolean
           is_new?: boolean
           created_at?: string
@@ -88,6 +90,7 @@ export interface Database {
           image_urls?: string[]
           color?: string
           stock?: number
+          preorder?: boolean
           active?: boolean
           is_new?: boolean
           created_at?: string
@@ -146,6 +149,44 @@ export interface Database {
           total?: number
           status?: 'pending' | 'paid' | 'shipped' | 'cancelled'
           shipping_address?: Json
+          created_at?: string
+        }
+      }
+      abandoned_carts: {
+        Row: {
+          user_id: string
+          email: string
+          customer_name: string
+          items: Json
+          updated_at: string
+          reminder_sent_at: string | null
+          reminder_claimed_at: string | null
+          unsubscribe_token: string
+          unsubscribed_at: string | null
+          created_at: string
+        }
+        Insert: {
+          user_id: string
+          email: string
+          customer_name?: string
+          items?: Json
+          updated_at?: string
+          reminder_sent_at?: string | null
+          reminder_claimed_at?: string | null
+          unsubscribe_token?: string
+          unsubscribed_at?: string | null
+          created_at?: string
+        }
+        Update: {
+          user_id?: string
+          email?: string
+          customer_name?: string
+          items?: Json
+          updated_at?: string
+          reminder_sent_at?: string | null
+          reminder_claimed_at?: string | null
+          unsubscribe_token?: string
+          unsubscribed_at?: string | null
           created_at?: string
         }
       }
