@@ -77,7 +77,7 @@ supabase secrets set RESEND_API_KEY=re_xxxx
 
 ### Abandoned cart reminders
 
-Signed-in cart contents are synchronized to Supabase. Vercel calls `/api/cart-reminders/cron` hourly; use a Vercel plan that supports hourly Cron Jobs and set `CRON_SECRET` and `NEXT_PUBLIC_SITE_URL` in the Vercel project environment. The job sends one reminder when a cart has been unchanged for at least 24 hours, skips empty carts and opted-out customers, and stops after a completed order.
+Signed-in cart contents are synchronized to Supabase. Vercel calls `/api/cart-reminders/cron` once daily at 09:00 UTC, which is compatible with Hobby plans. Set `CRON_SECRET` and `NEXT_PUBLIC_SITE_URL` in the Vercel project environment. The job sends one reminder after a cart has been unchanged for at least 24 hours; with a daily schedule, delivery can occur up to about 48 hours after the last cart activity. Empty carts, opted-out customers, and customers who complete an order are skipped.
 
 The reminder template includes the business mailing address and requires it as a Supabase Edge Function secret:
 
