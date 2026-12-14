@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ArrowRight, Sparkles, Tag, X } from 'lucide-react'
+import { ArrowRight, Sparkles, Tag, Truck, X } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
 const DISMISS_KEY = 'feroce_auth_modal_dismissed'
@@ -173,6 +173,11 @@ export function WelcomeAuthModal() {
             Signed-in members unlock <strong className="font-bold">10% off</strong> Naji Fur Bags with{' '}
             <strong className="font-mono text-gold">HANDMADE</strong>
           </span>
+        </div>
+
+        <div className="mt-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-400/25 px-4 py-3 flex items-center justify-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+          <Truck size={15} className="shrink-0" />
+          <span>Free US standard shipping on every bag</span>
         </div>
 
         {/* Action Buttons */}
