@@ -182,6 +182,21 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to save pre-order reservation items.' }, { status: 500 })
     }
 
+    if (currentUserId) {
+      const { error: cartError } = await supabase
+        .from('abandoned_carts')
+        .update({
+          items: [],
+          updated_at: new Date().toISOString(),
+          reminder_sent_at: null,
+          reminder_claimed_at: null,
+        })
+        .eq('user_id', currentUserId)
+      if (cartError) {
+        console.error('Failed to clear reserved customer cart:', cartError.message)
+      }
+    }
+
     const reservationNumber = `RES-${order.id.slice(0, 8).toUpperCase()}`
 
     return NextResponse.json({
