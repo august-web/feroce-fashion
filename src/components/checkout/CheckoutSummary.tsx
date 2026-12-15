@@ -9,8 +9,7 @@ export function CheckoutSummary() {
 
   const subtotalDollars = subtotal()
   const shippingDollars = US_STANDARD_SHIPPING_DOLLARS
-  const taxDollars = Math.round(subtotalDollars * 0.0825 * 100) / 100
-  const totalDollars = subtotalDollars + shippingDollars + taxDollars
+  const totalBeforeTaxDollars = subtotalDollars + shippingDollars
 
   return (
     <div className="bg-cream dark:bg-[#111A36] border border-line dark:border-white/10 p-6 sm:p-7">
@@ -62,15 +61,14 @@ export function CheckoutSummary() {
             )}
           </span>
         </div>
-        <div className="flex justify-between">
-          <span className="text-navy/60 dark:text-[#F4F1EA]/65">Estimated Tax</span>
-          <span className="font-medium text-navy dark:text-[#F4F1EA]">{formatPrice(taxDollars)}</span>
-        </div>
         <div className="h-px bg-line dark:bg-white/10" />
         <div className="flex justify-between">
-          <span className="font-serif text-base font-semibold text-navy dark:text-[#F4F1EA]">Total</span>
-          <span className="font-serif text-base font-semibold text-navy dark:text-[#F4F1EA]">{formatPrice(totalDollars)}</span>
+          <span className="font-serif text-base font-semibold text-navy dark:text-[#F4F1EA]">Total before tax</span>
+          <span className="font-serif text-base font-semibold text-navy dark:text-[#F4F1EA]">{formatPrice(totalBeforeTaxDollars)}</span>
         </div>
+        <p className="text-xs text-navy/55 dark:text-[#F4F1EA]/60">
+          Any applicable tax is calculated at checkout.
+        </p>
       </div>
 
       {/* Trust signals */}
