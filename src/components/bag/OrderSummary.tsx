@@ -50,8 +50,7 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
     : subtotal()
   const discountedSubtotalDollars = Math.max(0, subtotalDollars - discountCents / 100)
   const shippingDollars = US_STANDARD_SHIPPING_DOLLARS
-  const taxDollars = Math.round(discountedSubtotalDollars * 0.0825 * 100) / 100
-  const totalDollars = discountedSubtotalDollars + shippingDollars + taxDollars
+  const totalBeforeTaxDollars = discountedSubtotalDollars + shippingDollars
 
   const validatePromo = async (codeToCheck: string) => {
     const trimmed = codeToCheck.trim().toUpperCase()
@@ -218,18 +217,16 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
           </div>
         )}
 
-        <div className="flex justify-between items-center text-navy/70 dark:text-[#F4F1EA]/75">
-          <span>Estimated Sales Tax (TX 8.25%)</span>
-          <span className="font-bold text-navy dark:text-[#F4F1EA]">{formatPrice(taxDollars)}</span>
-        </div>
-
         <div className="pt-2 border-t border-gray-200/80 dark:border-white/10">
           <div className="flex justify-between items-baseline">
-            <span className="font-sans font-bold text-base text-navy dark:text-[#F4F1EA]">Estimated Total</span>
+            <span className="font-sans font-bold text-base text-navy dark:text-[#F4F1EA]">Total before tax</span>
             <span className="font-sans font-bold text-2xl text-navy dark:text-[#F4F1EA] tracking-tight">
-              {formatPrice(totalDollars)}
+              {formatPrice(totalBeforeTaxDollars)}
             </span>
           </div>
+          <p className="text-[10px] text-navy/55 dark:text-[#F4F1EA]/60 font-sans mt-1">
+            Any applicable tax is calculated at checkout.
+          </p>
           {hasPreorders && (
             <p className="text-[10px] text-amber-800/80 dark:text-amber-300/85 font-medium font-sans mt-1">
               * Pre-order items can be reserved with $0 due today at checkout.
