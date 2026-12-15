@@ -155,7 +155,7 @@ export async function POST(request: NextRequest) {
       }
       return sum + Math.round(product.price * 100) * qty
     }, 0)
-    const preorderBalanceCents = preorderSubtotalCents + Math.round(preorderSubtotalCents * 0.0825)
+    const preorderBalanceCents = preorderSubtotalCents
     const fullSubtotalCents = [...quantities.entries()].reduce((sum, [productId, qty]) => {
       const product = productMap.get(productId)!
       const lineDisc = appliedPromo?.lineDiscounts[productId]
@@ -303,15 +303,13 @@ export async function POST(request: NextRequest) {
         })
       }
 
-      // Estimated total recorded on the order (dollars). Stripe Tax may
-      // adjust the final tax at checkout; the charge itself is authoritative.
+      // This is a pre-tax pending estimate; Stripe records the final total after payment.
       const chargedSubtotalCents = isSplitPreorder ? inStockSubtotalCents : fullSubtotalCents
-      const tax = Math.round(chargedSubtotalCents / 100 * 0.0825)
       const shippingDollars = shippingCents / 100
 
       const baseNote = hasPreorders
         ? isSplitPreorder
-          ? `Split payment: in-stock items charged today; pre-order balance of $${(preorderBalanceCents / 100).toFixed(2)} due at dispatch.`
+          ? `Split payment: in-stock items charged today; pre-order balance of $${(preorderBalanceCents / 100).toFixed(2)} before any applicable tax, due at dispatch.`
           : 'Stripe Checkout Order (Includes Dallas Atelier Pre-Order Allocation - Ships in 3-4 Weeks)'
         : 'Standard in-stock order'
       const promoNote = appliedPromo
@@ -321,7 +319,7 @@ export async function POST(request: NextRequest) {
       const orderUpdate = await supabase
         .from('orders')
         .update({
-          total: Math.round(chargedSubtotalCents / 100 + shippingDollars + tax),
+          total: Math.round(chargedSubtotalCents / 100 + shippingDollars),
           shipping_address: isSplitPreorder
             ? {
                 preorder_reservation: true,
