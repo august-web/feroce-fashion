@@ -130,9 +130,8 @@ export function CheckoutClient() {
   const baseShippingCost = US_STANDARD_SHIPPING_DOLLARS
   const shippingCost = shippingMethod === 'white_glove' ? WHITE_GLOVE_SHIPPING_DOLLARS : baseShippingCost
 
-  // Tax and Grand Total
-  const estimatedTax = Math.round(discountedSubtotal * 0.0825 * 100) / 100
-  const fullOrderTotal = Math.max(0, discountedSubtotal + shippingCost + estimatedTax)
+  // Tax is calculated by Stripe from the shipping address at payment.
+  const fullOrderTotal = Math.max(0, discountedSubtotal + shippingCost)
 
   // Amount due today vs due upon dispatch
   let dueToday = fullOrderTotal
@@ -145,8 +144,7 @@ export function CheckoutClient() {
     } else {
       // Mixed: Charge only in-stock today; defer pre-order until atelier completion
       const discountedInStock = Math.max(0, inStockSubtotal - discountCents / 100)
-      const inStockTax = Math.round(discountedInStock * 0.0825 * 100) / 100
-      dueToday = discountedInStock + shippingCost + inStockTax
+      dueToday = discountedInStock + shippingCost
       dueUponDispatch = Math.max(0, fullOrderTotal - dueToday)
     }
   }
@@ -1027,11 +1025,6 @@ export function CheckoutClient() {
                         </span>
                       </div>
 
-                      <div className="flex justify-between items-center text-navy/70 dark:text-[#F4F1EA]/75">
-                        <span>Estimated Sales Tax (8.25%)</span>
-                        <span className="font-semibold text-navy dark:text-[#F4F1EA]">{formatPrice(estimatedTax)}</span>
-                      </div>
-
                       {/* Prominent Due Today Breakdown */}
                       <div className="pt-3 border-t border-gray-200/80 dark:border-white/10 space-y-1">
                         <div className="flex justify-between items-baseline">
@@ -1047,6 +1040,9 @@ export function CheckoutClient() {
                           </div>
                         )}
                       </div>
+                      <p className="text-[10px] text-navy/55 dark:text-[#F4F1EA]/60 font-sans leading-relaxed">
+                        Any applicable tax is calculated from your shipping address and shown before payment.
+                      </p>
                     </div>
 
                     {/* Klarna Installments Micro Note */}
