@@ -205,15 +205,15 @@ export async function POST(request: NextRequest) {
 
           const shippingAddr = order.shipping_address as Record<string, string>;
 
-          const subtotalDollars =
-            session.amount_subtotal != null
-              ? session.amount_subtotal / 100
-              : order.total - Math.round(order.total * 0.0825)
           const shippingDollars = (session.total_details?.amount_shipping ?? 0) / 100
           const taxDollars =
             session.total_details?.amount_tax != null
               ? session.total_details.amount_tax / 100
-              : Math.round(order.total * 0.0825)
+              : 0
+          const subtotalDollars =
+            session.amount_subtotal != null
+              ? session.amount_subtotal / 100
+              : order.total - shippingDollars - taxDollars
 
           // Send confirmation email
           await sendOrderConfirmation({
