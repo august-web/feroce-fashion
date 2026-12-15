@@ -105,8 +105,7 @@ export async function POST(request: NextRequest) {
       : country === 'US'
         ? US_STANDARD_SHIPPING_DOLLARS
         : fullValue >= 200 ? 0 : 15
-    const tax = Math.round(fullValue * 0.0825 * 100) / 100
-    const grandTotal = Math.round((fullValue + shipping + tax) * 100) / 100
+    const grandTotal = Math.round((fullValue + shipping) * 100) / 100
 
     // For a $0 zero-down pre-order reservation, total charged today is 0.
     // The balance is due upon dispatch when the Dallas atelier finishes crafting.
@@ -149,7 +148,7 @@ export async function POST(request: NextRequest) {
           estimated_dispatch: '3–4 Weeks from Dallas Atelier',
           reserved_at: new Date().toISOString(),
         },
-        notes: `Dallas Atelier Pre-Order Allocation Reservation: $0 charged today. Balance of $${grandTotal.toFixed(2)} due prior to ${shippingMethod === 'white_glove' ? 'White-Glove Priority' : 'standard'} dispatch.`,
+        notes: `Dallas Atelier Pre-Order Allocation Reservation: $0 charged today. Balance of $${grandTotal.toFixed(2)} before any applicable tax due prior to ${shippingMethod === 'white_glove' ? 'White-Glove Priority' : 'standard'} dispatch.`,
       })
       .select('id')
       .single()
