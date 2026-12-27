@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import { StoreShell } from '@/components/StoreShell'
+import { getStoreSettings } from '@/lib/store-settings'
 import { ToastContainer } from '@/components/Toast'
 import { GoogleAnalytics } from '@/components/seo/Analytics'
 import { OrganizationJsonLd, WebsiteJsonLd } from '@/components/seo/JsonLd'
@@ -91,11 +92,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const initialSettings = await getStoreSettings()
+
   return (
     <html lang="en" className="overflow-x-hidden w-full">
       <head>
@@ -128,7 +131,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-cream dark:bg-[#070C1B] font-sans text-navy dark:text-[#F4F1EA] antialiased overflow-x-hidden w-full transition-colors duration-300">
         <GoogleAnalytics />
-        <SmoothScroll><StoreShell><PageTransition>{children}</PageTransition></StoreShell></SmoothScroll>
+        <SmoothScroll><StoreShell initialSettings={initialSettings}><PageTransition>{children}</PageTransition></StoreShell></SmoothScroll>
         <ToastContainer />
       </body>
     </html>
