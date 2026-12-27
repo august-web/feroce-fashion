@@ -14,6 +14,7 @@ import { Accordions } from '@/components/product/Accordions'
 import { ShareButton } from '@/components/product/ShareButton'
 import { WhatFitsAccordion } from '@/components/product/WhatFitsAccordion'
 import { StickyATC } from '@/components/product/StickyATC'
+import { useStoreSettings } from '@/components/StoreSettingsContext'
 
 interface ProductDetailsClientProps {
   product: ShopProduct
@@ -28,6 +29,7 @@ export function ProductDetailsClient({
   onColorChange,
   onOpenMiniCart,
 }: ProductDetailsClientProps) {
+  const s = useStoreSettings()
   const [selectedSize, setSelectedSize] = useState(product.sizes[0]?.label || 'One Size')
   const [quantity, setQuantity] = useState(1)
   const addItem = useCartStore((s) => s.addItem)
@@ -61,10 +63,10 @@ export function ProductDetailsClient({
     { title: 'Materials & Handcrafted Artistry', content: product.materials },
     { title: 'Care & Preservation Instructions', content: product.careInstructions },
     {
-      title: 'Complimentary Shipping & Atelier Warranty',
+      title: 'Complimentary Shipping & Return Policy',
       content: product.preorder
-        ? 'Made to order in Dallas atelier — ships within 4–8 weeks with tracked delivery. Complimentary standard delivery on every US bag order. All sales are final. If your piece arrives with any damage or defect, contact us within 48 hours at Ferocefashionff@gmail.com for priority concierge support.'
-        : 'Handcrafted precision. Complimentary standard delivery on every US bag order. All sales are final. If your piece arrives with any defect, notify us within 48 hours for immediate replacement.',
+        ? `Made to order in Dallas atelier — ships within 4–8 weeks with tracked delivery. Complimentary standard delivery on every US bag order. ${s.policy_notice_body} ${s.policy_damage_note}`
+        : `Handcrafted precision. Complimentary standard delivery on every US bag order. ${s.policy_notice_body} ${s.policy_damage_note}`,
     },
   ]
 
@@ -126,7 +128,12 @@ export function ProductDetailsClient({
         <div className="flex items-start gap-3">
           <ShieldCheck className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" />
           <p className="text-xs text-navy/70 dark:text-[#F4F1EA]/75 leading-relaxed">
-            Complimentary standard delivery on every US bag order. Dedicated 48-hour concierge support.
+            Complimentary standard delivery on every US bag order.{' '}
+            {s.policy_banner_enabled && (
+              <strong className="text-navy dark:text-gold font-semibold">
+                {s.policy_short_badge}.
+              </strong>
+            )}
           </p>
         </div>
       </div>
