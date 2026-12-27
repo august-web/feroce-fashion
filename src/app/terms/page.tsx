@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
+import { getStoreSettings } from '@/lib/store-settings'
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions | Feroce',
   description: 'Feroce terms and conditions of service.',
 }
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const s = await getStoreSettings()
+
   return (
     <main className="min-h-screen bg-white dark:bg-[#070C1B]">
       <section className="relative h-[40vh] min-h-[280px] flex items-end">
@@ -36,8 +39,8 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-serif text-2xl text-navy dark:text-[#F4F1EA] mb-4">Shipping & Returns</h2>
-            <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm leading-relaxed">We ship worldwide. See our Shipping & Returns page for details. All sales are final. We do not accept refunds, returns, or exchanges.</p>
+            <h2 className="font-serif text-2xl text-navy dark:text-[#F4F1EA] mb-4">Shipping &amp; Returns</h2>
+            <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm leading-relaxed">We ship worldwide. See our Shipping &amp; Returns page for details. {s.policy_notice_body}</p>
           </div>
 
           <div>
@@ -52,7 +55,7 @@ export default function TermsPage() {
 
           <div>
             <h2 className="font-serif text-2xl text-navy dark:text-[#F4F1EA] mb-4">Contact</h2>
-            <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm leading-relaxed">For questions about terms, contact us at Ferocefashionff@gmail.com.</p>
+            <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm leading-relaxed">For questions about terms, contact us at {s.contact_email}.</p>
           </div>
         </div>
       </section>
