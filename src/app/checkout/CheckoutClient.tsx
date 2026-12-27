@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCartStore } from '@/store/cart'
 import { createClient } from '@/lib/supabase/client'
+import { useStoreSettings } from '@/components/StoreSettingsContext'
 import { formatPrice } from '@/lib/types'
 import { US_STANDARD_SHIPPING_DOLLARS, WHITE_GLOVE_SHIPPING_DOLLARS } from '@/lib/shipping'
 import {
@@ -57,6 +58,7 @@ const DEMO_ITEMS: CartItem[] = [
 ]
 
 export function CheckoutClient() {
+  const s = useStoreSettings()
   const router = useRouter()
   const searchParams = useSearchParams()
   const isDemo = searchParams.get('demo') === '1'
@@ -1087,6 +1089,20 @@ export function CheckoutClient() {
                         )}
                       </button>
                     </div>
+
+                    {s.policy_banner_enabled && (
+                      <div className="rounded-[18px] bg-white dark:bg-[#0A1128] border border-gray-200/80 dark:border-gold/25 px-3.5 py-2.5 text-center space-y-1">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-navy dark:text-gold">
+                          {s.policy_short_badge}
+                        </p>
+                        <p className="text-[10px] text-navy/60 dark:text-[#F4F1EA]/65 leading-relaxed">
+                          {s.policy_notice_body}{' '}
+                          <Link href="/shipping" className="underline hover:text-gold">
+                            View Policy
+                          </Link>
+                        </p>
+                      </div>
+                    )}
 
                     <p className="text-center text-[10px] text-navy/50 dark:text-[#F4F1EA]/55 font-sans leading-relaxed">
                       By confirming, you agree to Dallas atelier craftsmanship terms. Pre-orders are bench made-to-order.
