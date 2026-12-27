@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/types'
 import { ShoppingBag, X, Plus, Minus, Trash2, ArrowRight, Sparkles, ShieldCheck } from 'lucide-react'
+import { useStoreSettings } from '@/components/StoreSettingsContext'
 
 interface MiniCartDrawerProps {
   open?: boolean
@@ -13,6 +14,7 @@ interface MiniCartDrawerProps {
 }
 
 export function MiniCartDrawer({ open: propOpen, onClose: propOnClose }: MiniCartDrawerProps = {}) {
+  const s = useStoreSettings()
   const { items, subtotal, updateQuantity, removeItem, isMiniCartOpen, closeMiniCart } = useCartStore()
   const drawerRef = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(false)
@@ -227,7 +229,15 @@ export function MiniCartDrawer({ open: propOpen, onClose: propOnClose }: MiniCar
                 </span>
               </div>
               <p className="text-[10px] text-navy/45 dark:text-[#F4F1EA]/50 leading-relaxed font-sans">
-                Taxes, atelier pre-order allocations, and express shipping calculated at checkout.
+                Taxes, atelier pre-order allocations, and shipping calculated at checkout.
+                {s.policy_banner_enabled && (
+                  <>
+                    {' '}
+                    <Link href="/shipping" onClick={onClose} className="font-semibold text-navy/75 dark:text-gold hover:underline">
+                      {s.policy_short_badge}.
+                    </Link>
+                  </>
+                )}
               </p>
 
               {/* Primary Checkout CTA */}
