@@ -7,8 +7,10 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.ferocefashionff.com/contact' },
 }
 import { ScrollReveal } from '@/components/ScrollReveal'
+import { getStoreSettings } from '@/lib/store-settings'
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const s = await getStoreSettings()
   return (
     <>
       {/* Hero */}
@@ -41,7 +43,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-[11px] font-sans uppercase tracking-[0.15em] text-navy/40 dark:text-[#F4F1EA]/45 mb-1">Email</p>
-                      <a href="mailto:Ferocefashionff@gmail.com" className="text-sm text-navy dark:text-[#F4F1EA] font-medium hover:text-gold transition-colors">Ferocefashionff@gmail.com</a>
+                      <a href={`mailto:${s.contact_email}`} className="text-sm text-navy dark:text-[#F4F1EA] font-medium hover:text-gold transition-colors">{s.contact_email}</a>
                     </div>
                   </div>
 
@@ -51,7 +53,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-[11px] font-sans uppercase tracking-[0.15em] text-navy/40 dark:text-[#F4F1EA]/45 mb-1">Instagram</p>
-                      <a href="https://www.instagram.com/ferocefashion_ff" target="_blank" rel="noopener noreferrer" className="text-sm text-navy dark:text-[#F4F1EA] font-medium hover:text-gold transition-colors">@ferocefashion_ff</a>
+                      <a href="https://www.instagram.com/ferocefashion_ff" target="_blank" rel="noopener noreferrer" className="text-sm text-navy dark:text-[#F4F1EA] font-medium hover:text-gold transition-colors">{s.instagram_handle}</a>
                       <p className="text-[10px] text-navy/40 dark:text-[#F4F1EA]/45 mt-0.5">DM for purchase</p>
                     </div>
                   </div>
@@ -125,7 +127,7 @@ export default function ContactPage() {
             <p className="label mb-3 text-gold">Common Questions</p>
             <h2 className="font-serif text-2xl md:text-3xl font-semibold text-navy dark:text-[#F4F1EA] mb-10">Frequently Asked</h2>
             <div className="space-y-4 text-left">
-              {[{q:"How long does shipping take?",a:"Standard shipping is 5-7 business days. Express shipping (2-3 business days) is available at checkout. We ship internationally."},{q:"What is your return policy?",a:"All sales are final. We do not accept refunds, returns, or exchanges."},{q:"How do I care for my bag?",a:"Store in the included dust bag. Avoid prolonged sun exposure. Clean with a soft, dry cloth. Condition leather every 3-6 months."},{q:"Can I purchase via DM?",a:"Yes - DM us on Instagram @ferocefashion_ff for direct purchase options."}].map((faq,i)=>(
+              {[{q:"How long does shipping take?",a:"Standard shipping is complimentary on every US bag order (5-7 business days). Express upgrades and international shipping are available at checkout."},{q:"What is your return policy?",a:s.policy_notice_body},{q:"How do I care for my bag?",a:"Store in the included dust bag. Avoid prolonged sun exposure. Clean with a soft, dry cloth. Condition leather every 3-6 months."},{q:"Can I purchase via DM?",a:`Yes - DM us on Instagram ${s.instagram_handle} for direct purchase options.`}].map((faq,i)=>(
                 <div key={i} className="border border-line dark:border-white/10 dark:bg-[#111A36] p-5 md:p-6">
                   <h3 className="font-serif text-sm font-semibold text-navy dark:text-[#F4F1EA] mb-2">{faq.q}</h3>
                   <p className="text-xs text-navy/50 dark:text-[#F4F1EA]/55 leading-relaxed">{faq.a}</p>
