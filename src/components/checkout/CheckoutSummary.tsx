@@ -3,8 +3,10 @@
 import { formatPrice } from '@/lib/types'
 import { useCartStore } from '@/store/cart'
 import { US_STANDARD_SHIPPING_DOLLARS } from '@/lib/shipping'
+import { useStoreSettings } from '@/components/StoreSettingsContext'
 
 export function CheckoutSummary() {
+  const s = useStoreSettings()
   const { items, subtotal } = useCartStore()
 
   const subtotalDollars = subtotal()
@@ -73,12 +75,14 @@ export function CheckoutSummary() {
 
       {/* Trust signals */}
       <div className="mt-6 space-y-2.5">
-        <div className="flex items-center gap-2.5">
-          <svg viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 text-gold flex-shrink-0">
-            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-          </svg>
-          <span className="text-[10px] text-navy/50 dark:text-[#F4F1EA]/55">All sales are final — no refunds, returns, or exchanges</span>
-        </div>
+        {s.policy_banner_enabled && (
+          <div className="flex items-center gap-2.5">
+            <svg viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 text-gold flex-shrink-0">
+              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+            </svg>
+            <span className="text-[10px] text-navy/65 dark:text-[#F4F1EA]/70 font-medium">{s.policy_short_badge}</span>
+          </div>
+        )}
         <div className="flex items-center gap-2.5">
           <svg viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 text-gold flex-shrink-0">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
