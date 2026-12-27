@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowRight, Sparkles, Tag, Truck, X } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
+import { useStoreSettings } from '@/components/StoreSettingsContext'
 
 const DISMISS_KEY = 'feroce_auth_modal_dismissed'
 const SUPPRESSED_PREFIXES = ['/login', '/register', '/forgot-password', '/auth', '/checkout', '/admin']
@@ -14,11 +15,14 @@ const SUPPRESSED_PREFIXES = ['/login', '/register', '/forgot-password', '/auth',
  * account so they can unlock member-only promo offers and order tracking.
  */
 export function WelcomeAuthModal() {
+  const s = useStoreSettings()
   const pathname = usePathname()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const headingId = useId()
 
-  const isSuppressedRoute = SUPPRESSED_PREFIXES.some((prefix) => pathname.startsWith(prefix))
+  const isSuppressedRoute =
+    !s.welcome_modal_enabled ||
+    SUPPRESSED_PREFIXES.some((prefix) => pathname.startsWith(prefix))
 
   const markDismissed = () => {
     try {
@@ -159,20 +163,17 @@ export function WelcomeAuthModal() {
           id={headingId}
           className="font-sans font-bold text-2xl sm:text-3xl text-navy dark:text-[#F4F1EA] tracking-[-0.035em] leading-tight"
         >
-          Welcome to FÉROCE Fashion
+          {s.welcome_modal_title}
         </h1>
 
         <p className="mt-3 text-xs sm:text-sm text-navy/65 dark:text-[#F4F1EA]/70 leading-relaxed max-w-sm mx-auto">
-          Sign in or create an account to unlock member-only promo offers, save your favorite bags, and track orders.
+          {s.welcome_modal_subtitle}
         </p>
 
         {/* Highlight Promo Callout */}
         <div className="mt-5 rounded-2xl bg-[#F6F6F8] dark:bg-[#111A36] border border-gray-200/80 dark:border-gold/25 px-4 py-3 flex items-center justify-center gap-2 text-xs text-navy dark:text-[#F4F1EA]">
           <Tag size={14} className="text-gold shrink-0" />
-          <span>
-            Signed-in members unlock <strong className="font-bold">10% off</strong> Naji Fur Bags with{' '}
-            <strong className="font-mono text-gold">HANDMADE</strong>
-          </span>
+          <span>{s.welcome_modal_promo_text}</span>
         </div>
 
         <div className="mt-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-400/25 px-4 py-3 flex items-center justify-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
