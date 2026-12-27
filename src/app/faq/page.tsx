@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { FaqJsonLd } from '@/components/seo/JsonLd'
 import Link from 'next/link'
+import { getStoreSettings } from '@/lib/store-settings'
 
 export const metadata: Metadata = {
   title: 'FAQ | Feroce',
@@ -43,8 +44,24 @@ const faqs = [
   },
 ]
 
-export default function FAQPage() {
-  const faqItems = faqs.map((f) => ({ question: f.q, answer: f.a }))
+export default async function FAQPage() {
+  const s = await getStoreSettings()
+  const dynamicFaqs = faqs.map((f) => {
+    if (f.q === 'What is your return policy?') {
+      return {
+        q: f.q,
+        a: `${s.policy_notice_body} If you have any concerns about your order, please contact us at ${s.contact_email}.`,
+      }
+    }
+    if (f.q === 'How can I contact you?') {
+      return {
+        q: f.q,
+        a: `You can email us at ${s.contact_email}, DM us on Instagram (${s.instagram_handle}), or visit our Contact page. We typically respond within 24 hours.`,
+      }
+    }
+    return f
+  })
+  const faqItems = dynamicFaqs.map((f) => ({ question: f.q, answer: f.a }))
 
   return (
     <>
@@ -62,7 +79,7 @@ export default function FAQPage() {
 
       <section className="max-w-3xl mx-auto px-6 py-16 md:py-24">
         <div className="space-y-0">
-          {faqs.map((faq, i) => (
+          {dynamicFaqs.map((faq, i) => (
             <details key={i} className="group border-b border-line dark:border-white/10">
               <summary className="flex items-center justify-between py-6 cursor-pointer list-none">
                 <h3 className="font-serif text-lg md:text-xl text-navy dark:text-[#F4F1EA] pr-4">{faq.q}</h3>
