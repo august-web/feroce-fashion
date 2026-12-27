@@ -5,12 +5,14 @@ import Link from 'next/link'
 import { formatPrice } from '@/lib/types'
 import { useCartStore } from '@/store/cart'
 import { createClient } from '@/lib/supabase/client'
-import { ArrowRight, ShieldCheck, Check, Sparkles, Lock, X } from 'lucide-react'
+import { ArrowRight, ShieldCheck, Check, Sparkles, Lock, X, ShieldAlert } from 'lucide-react'
 import { US_STANDARD_SHIPPING_DOLLARS } from '@/lib/shipping'
+import { useStoreSettings } from '@/components/StoreSettingsContext'
 
 import type { CartItem } from '@/lib/types'
 
 export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) {
+  const s = useStoreSettings()
   const { items: storeItems, subtotal, promoCode: storedPromoCode, setPromoCode: setStoredPromoCode } = useCartStore()
   const items = propItems || storeItems
   const [promoInput, setPromoInput] = useState(storedPromoCode || '')
@@ -344,6 +346,15 @@ export function OrderSummary({ items: propItems }: { items?: CartItem[] } = {}) 
 
       {/* Trust & Guarantee */}
       <div className="pt-4 border-t border-gray-200/80 dark:border-white/10 space-y-2.5">
+        {s.policy_banner_enabled && (
+          <Link
+            href="/shipping"
+            className="flex items-center gap-2 text-navy/80 dark:text-gold text-[11px] font-semibold font-sans hover:underline"
+          >
+            <ShieldAlert size={14} className="text-gold shrink-0" />
+            <span>{s.policy_short_badge}</span>
+          </Link>
+        )}
         <div className="flex items-center gap-2 text-navy/60 dark:text-[#F4F1EA]/65 text-[11px] font-sans">
           <ShieldCheck size={14} className="text-gold shrink-0" />
           <span>256-Bit Encrypted Atelier Checkout</span>
