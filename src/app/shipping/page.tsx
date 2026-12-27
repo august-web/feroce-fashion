@@ -1,12 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { getStoreSettings } from '@/lib/store-settings'
 
 export const metadata: Metadata = {
   title: 'Shipping & Returns | Feroce',
   description: 'Shipping policies and return information for Feroce handbags.',
 }
 
-export default function ShippingPage() {
+export default async function ShippingPage() {
+  const s = await getStoreSettings()
+
   return (
     <main className="min-h-screen bg-white dark:bg-[#070C1B]">
       <section className="relative h-[40vh] min-h-[280px] flex items-end">
@@ -39,7 +42,30 @@ export default function ShippingPage() {
 
       <section className="bg-cream dark:bg-[#0A1128] px-6 py-16 md:py-20">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-serif text-2xl md:text-3xl text-navy dark:text-[#F4F1EA] mb-8">Returns & Exchanges Policy</h2><div className="space-y-6">  <div className="bg-white dark:bg-[#111A36] border border-line dark:border-white/10 p-6">    <h3 className="text-navy dark:text-[#F4F1EA] font-serif text-lg mb-3">All Sales Are Final</h3>    <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm leading-relaxed mb-4">Due to the handcrafted nature of our products and our commitment to quality, <strong className="text-navy dark:text-[#F4F1EA]">all sales are final</strong>. We do not accept refunds, returns, or exchanges.</p>    <ul className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm space-y-2 ml-4">      <li>No refunds will be issued for any purchase</li>      <li>No returns are accepted once an order has been delivered</li>      <li>No exchanges for different sizes, colors, or styles</li>    </ul>  </div>  <div>    <h3 className="text-navy dark:text-[#F4F1EA] font-serif text-lg mb-2">Damaged or Defective Items</h3>    <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm">If your item arrives damaged or defective, please contact us within 48 hours of delivery at Ferocefashionff@gmail.com with your order number and photos of the damage. We will review on a case-by-case basis.</p>  </div>  <div>    <h3 className="text-navy dark:text-[#F4F1EA] font-serif text-lg mb-2">Questions?</h3>    <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm">If you have any concerns about your order, please reach out to us via email at Ferocefashionff@gmail.com or DM us on Instagram (@ferocefashion_ff). We are committed to ensuring your satisfaction.</p>  </div></div>
+          <h2 className="font-serif text-2xl md:text-3xl text-navy dark:text-[#F4F1EA] mb-8">Returns &amp; Exchanges Policy</h2>
+          <div className="space-y-6">
+            <div className="bg-white dark:bg-[#111A36] border border-line dark:border-white/10 p-6">
+              <h3 className="text-navy dark:text-[#F4F1EA] font-serif text-lg mb-3">{s.policy_notice_title}</h3>
+              <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm leading-relaxed mb-4">
+                {s.policy_notice_body}
+              </p>
+              <ul className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm space-y-2 ml-4 list-disc">
+                {s.policy_bullets.map((bullet, i) => (
+                  <li key={i}>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-navy dark:text-[#F4F1EA] font-serif text-lg mb-2">Damaged or Defective Items</h3>
+              <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm">{s.policy_damage_note}</p>
+            </div>
+            <div>
+              <h3 className="text-navy dark:text-[#F4F1EA] font-serif text-lg mb-2">Questions?</h3>
+              <p className="text-[#6b6b6b] dark:text-[#F4F1EA]/70 text-sm">
+                If you have any concerns about your order, please reach out to us via email at {s.contact_email} or DM us on Instagram ({s.instagram_handle}). We are committed to ensuring your satisfaction.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
