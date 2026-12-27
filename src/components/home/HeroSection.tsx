@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ShoppingBag, ArrowUpRight, Sparkles } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
+import { useStoreSettings } from '@/components/StoreSettingsContext'
 
 const FEATURED_HERO_PRODUCTS = [
   {
@@ -42,6 +43,7 @@ const CLIENT_AVATARS = [
 ]
 
 export function HeroSection() {
+  const s = useStoreSettings()
   const addItem = useCartStore((s) => s.addItem)
   const openMiniCart = useCartStore((s) => s.openMiniCart)
 
@@ -68,17 +70,17 @@ export function HeroSection() {
           {/* Left Column: Bold Modern Sans-serif Headline with Inline CTA Capsule */}
           <div className="lg:col-span-8">
             <h1 className="font-sans text-3xl sm:text-6xl lg:text-[72px] font-bold tracking-tight leading-[1.1] sm:leading-[1.08] text-navy dark:text-[#F4F1EA]">
-              <span>Elevated</span>
+              <span>{s.hero_headline_line1}</span>
               <br />
-              <span>Style. Luxury with</span>
+              <span>{s.hero_headline_line2}</span>
               <br />
               <span className="inline-flex items-center flex-wrap gap-3 sm:gap-5 mt-2">
-                <span>FÉROCE</span>
+                <span>{s.hero_brand_word}</span>
                 <Link
-                  href="/shop"
+                  href={s.hero_cta_href}
                   className="group inline-flex items-center gap-2 bg-[#4A4D52] hover:bg-navy dark:bg-gold dark:hover:bg-[#F4F1EA] text-white dark:text-navy px-4 sm:px-6 py-2 sm:py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-normal transition-all duration-300 shadow-sm"
                 >
-                  <span>Explore Products</span>
+                  <span>{s.hero_cta_label}</span>
                   <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </Link>
               </span>
@@ -101,7 +103,7 @@ export function HeroSection() {
               </div>
               <div>
                 <p className="font-sans text-xs sm:text-sm font-bold text-navy dark:text-[#F4F1EA] tracking-tight">
-                  15K++ Positive Reviews
+                  {s.hero_reviews_label}
                 </p>
               </div>
             </div>
@@ -110,7 +112,7 @@ export function HeroSection() {
             <div className="mt-4 pt-3 flex items-start gap-4">
               <div className="w-12 h-px bg-gray-300 dark:bg-gold/40 mt-2 shrink-0" />
               <p className="font-sans text-xs text-navy/60 dark:text-[#F4F1EA]/70 leading-relaxed max-w-xs font-normal">
-                Fierce elegance, structured utility. Sculpted silhouettes, custom gold-plated monogramming, and unyielding Dallas swagger.
+                {s.hero_statement}
               </p>
             </div>
           </div>
