@@ -19,6 +19,7 @@ import {
   X,
   Sparkles,
   ExternalLink,
+  SlidersHorizontal,
 } from 'lucide-react'
 
 const NAV_ITEMS = [
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
   { label: 'Orders & Pre-Orders', href: '/admin/orders', icon: ShoppingBag },
   { label: 'Customers', href: '/admin/customers', icon: Users },
   { label: 'Discounts', href: '/admin/discounts', icon: Tag },
+  { label: 'Storefront & Policies', href: '/admin/customize', icon: SlidersHorizontal, tab: false },
   { label: 'Emails & Broadcasts', href: '/admin/emails', icon: Mail, tab: false },
   { label: 'Key Access & Settings', href: '/admin/settings', icon: Settings, tab: false },
 ]
