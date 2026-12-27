@@ -1,6 +1,9 @@
+'use client'
+
 import Link from 'next/link'
 import { NewsletterForm } from './NewsletterForm'
-import { Sparkles, ShieldCheck, Truck, Clock, Lock, ArrowUpRight } from 'lucide-react'
+import { Sparkles, ShieldCheck, Truck, Clock, Lock, ShieldAlert } from 'lucide-react'
+import { useStoreSettings } from '@/components/StoreSettingsContext'
 
 const VALUE_PILLARS = [
   {
@@ -53,6 +56,7 @@ const FOOTER_LINKS = {
 }
 
 export function Footer() {
+  const s = useStoreSettings()
   return (
     <footer className="border-t border-[#EAE6DF] dark:border-white/10 bg-[#FAF9F6] dark:bg-[#070C1B] relative z-20 font-sans text-navy dark:text-[#F4F1EA] transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 py-12 sm:py-16 md:py-20">
@@ -71,12 +75,12 @@ export function Footer() {
 
             {/* Headline */}
             <h3 className="font-serif text-2xl sm:text-4xl font-bold text-white tracking-tight mb-2.5">
-              Stay in the Inner Circle
+              {s.footer_dispatch_title}
             </h3>
 
             {/* Description */}
             <p className="text-xs sm:text-sm text-white/75 max-w-md mx-auto leading-relaxed mb-6 font-light">
-              Receive exclusive drop alerts, private Dallas studio pre-orders, and invitation-only releases.
+              {s.footer_dispatch_description}
             </p>
 
             {/* Form */}
@@ -272,9 +276,22 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Policy Reminder Pill (CMS-controlled) */}
+        {s.policy_banner_enabled && (
+          <div className="mt-8 flex justify-center">
+            <Link
+              href="/shipping"
+              className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#111A36] border border-[#EAE6DF] dark:border-gold/30 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-navy/80 dark:text-[#F4F1EA]/85 hover:border-gold transition-colors shadow-2xs"
+            >
+              <ShieldAlert size={12} className="text-gold shrink-0" />
+              <span>{s.policy_short_badge}</span>
+            </Link>
+          </div>
+        )}
+
         {/* Copyright */}
-        <div className="mt-8 text-center text-[11px] text-navy/50 dark:text-[#F4F1EA]/50 font-sans tracking-wide">
-          © {new Date().getFullYear()} FÉROCE Fashion LLC. All rights reserved. Handcrafted luxury designed in Dallas, Texas.
+        <div className="mt-5 text-center text-[11px] text-navy/50 dark:text-[#F4F1EA]/50 font-sans tracking-wide">
+          © {new Date().getFullYear()} FÉROCE Fashion LLC. All rights reserved. Concierge: {s.contact_email}
         </div>
       </div>
     </footer>
