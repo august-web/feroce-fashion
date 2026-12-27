@@ -2,8 +2,10 @@
 
 import Link from 'next/link'
 import { Sparkles, ArrowUpRight, ShieldCheck, Truck, Clock } from 'lucide-react'
+import { useStoreSettings } from '@/components/StoreSettingsContext'
 
 export function DropShowcase() {
+  const s = useStoreSettings()
   return (
     <section className="bg-white dark:bg-[#0A1128] py-12 sm:py-20 border-b border-gray-100 dark:border-white/10 transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
@@ -45,15 +47,15 @@ export function DropShowcase() {
             <div className="lg:col-span-5 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white dark:bg-[#0A1128] border border-gray-200 dark:border-white/15 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider text-navy dark:text-[#F4F1EA] shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Now In Stock • Ready to Ship</span>
+                <span>{s.spotlight_badge}</span>
               </div>
 
               <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-navy dark:text-[#F4F1EA] leading-[1.1] tracking-tight">
-                The Denim De Ville Series.
+                {s.spotlight_title}
               </h2>
 
               <p className="font-sans text-xs sm:text-sm text-navy/70 dark:text-[#F4F1EA]/75 leading-relaxed font-normal">
-                Street-luxury reimagined with custom gold-plated monogram hardware and artisanal quilted jacquard denim. Seamlessly transitions from double-strap shoulder carry to an urban crossbody silhouette.
+                {s.spotlight_description}
               </p>
 
               {/* Specification Highlights */}
@@ -75,10 +77,10 @@ export function DropShowcase() {
               {/* Action Button */}
               <div className="pt-4 flex flex-col sm:flex-row items-center gap-4">
                 <Link
-                  href="/product/denim-de-ville-cream-gold"
+                  href={s.spotlight_cta_href}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-navy hover:bg-gold dark:bg-gold dark:hover:bg-[#F4F1EA] text-white dark:text-navy hover:text-navy px-8 py-4 rounded-full text-xs font-sans font-semibold uppercase tracking-wider transition-all duration-300 shadow-sm"
                 >
-                  <span>Order Now ($350.00)</span>
+                  <span>{s.spotlight_cta_label}</span>
                   <ArrowUpRight size={16} />
                 </Link>
                 <Link
