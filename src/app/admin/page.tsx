@@ -12,6 +12,7 @@ import {
   ArrowRight,
   Truck,
   CheckCircle2,
+  SlidersHorizontal,
 } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
@@ -170,13 +171,23 @@ export default async function AdminDashboard() {
             </span>
           </div>
 
-          <Link
-            href="/admin/products"
-            className="inline-flex items-center gap-2 bg-[#4A4D52] hover:bg-navy dark:bg-gold dark:text-navy dark:hover:bg-[#F4F1EA] text-white text-xs font-semibold uppercase tracking-wider rounded-full px-6 py-2.5 transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01]"
-          >
-            <Package size={14} className="text-gold dark:text-navy" />
-            <span>Manage Catalog</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/admin/customize"
+              className="inline-flex items-center gap-2 bg-white dark:bg-[#111A36] hover:bg-[#F6F6F8] dark:hover:bg-[#172347] border border-gray-200/80 dark:border-white/15 text-navy dark:text-[#F4F1EA] text-xs font-semibold uppercase tracking-wider rounded-full px-5 py-2.5 transition-all duration-300 shadow-xs"
+            >
+              <SlidersHorizontal size={14} className="text-gold" />
+              <span>Customize Site &amp; Policies</span>
+            </Link>
+
+            <Link
+              href="/admin/products"
+              className="inline-flex items-center gap-2 bg-[#4A4D52] hover:bg-navy dark:bg-gold dark:text-navy dark:hover:bg-[#F4F1EA] text-white text-xs font-semibold uppercase tracking-wider rounded-full px-6 py-2.5 transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01]"
+            >
+              <Package size={14} className="text-gold dark:text-navy" />
+              <span>Manage Catalog</span>
+            </Link>
+          </div>
         </div>
       </div>
 
